@@ -8,46 +8,49 @@ ton frère et le formulaire grâce à **Firebase** (gratuit, temps réel).
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Le tableau de bord (toi + ton frère) : calendrier, événements, stock, **livraisons** et **réappro/créneaux (carte Côte d'Azur)** |
-| `formulaire.html` | Le formulaire de demande (devis) à partager aux clients |
-| `reservation.html` | **NOUVEAU** — outil léger pour que les clients réservent un **créneau de livraison / réapprovisionnement** pendant les salons |
+| `index.html` | Le tableau de bord (toi + ton frère) : calendrier, événements **par commande (organisateur → ses clients)**, stock, livraisons, devis |
+| `formulaire.html` | **Le** formulaire de commande à envoyer aux clients (FR/EN) : multi-clients, catalogue, prix, réassort |
 | `firebase-config.js` | Tes clés Firebase (à remplir **une seule fois**) |
 | `firebase-rules.json` | Les règles de sécurité de la base (à publier dans Firebase) |
 | `GUIDE_INSTALLATION.md` | **Commence ici** : le pas-à-pas complet |
 
-## 🆕 Réservation de créneaux (réappro pendant les salons)
+## 🆕 Formulaire de commande unique (multi-clients)
 
-`reservation.html` est un 3ᵉ outil **indépendant et ultra-simple** à envoyer aux clients
-sur place (QR code, SMS, email). En 30 secondes le client indique **qui / où (lieu Côte
-d'Azur) / quoi / quand**.
+`formulaire.html` remplace l'ancien formulaire **et** l'ancienne réservation. Il est pensé
+pour les traiteurs / organisateurs qui commandent pour **plusieurs clients** sur un salon :
 
-- **Produits de réappro** : café (nombre de capsules de **50 à illimité**), **bonbonnes
-  d'eau**, **fontaine à eau**, et **machine à café** (Nespresso Zenius, Nespresso Gemini,
-  Covim, Lavazza, machine à grains, machine à bar) — plus un champ « autre besoin ».
-- **Créneaux horaires connectés** : pas de 30 min de **9h à minuit**. Un créneau **déjà
-  réservé s'affiche « Réservé »** et ne peut pas être repris (deux clients ne peuvent pas
-  prendre la même heure). Le planning est **par jour** : chaque jour repart à neuf, et un
-  créneau **se libère** dès que la livraison est marquée **Livrée** (ou annulée) dans le
-  tableau de bord.
-- La demande arrive **en direct** dans le tableau de bord → onglet **« Réappro / Créneaux »**
-  (📍 dans le menu), avec une **carte de la Côte d'Azur**, le planning du jour et la liste.
-- Tu **assignes un livreur**, changes le statut, ou **crées la livraison en 1 clic**
-  (elle bascule dans l'onglet « Livraisons » avec son bon PDF).
-- L'équipe est **notifiée par email** à chaque demande, et le client reçoit une **confirmation**.
-- Le message rappelle que vous restez **joignables par téléphone** pour les urgences.
+1. L'organisateur renseigne sa société, son téléphone et son e-mail (SIRET/TVA et adresse de
+   facturation facultatifs) puis l'événement (ponctuel ou mensuel).
+2. Il ajoute ses **clients un par un** : entreprise, stand, emplacement, contact sur place,
+   produits, réassort éventuel (nombre, date, quantités, suppléments) → **Valider ce client**
+   → **Ajouter un client**.
+3. Chaque client devient **une fiche** dans le dashboard, reliée aux autres par un numéro de
+   commande. Onglet **Événements → « Par commande »** : l'organisateur et tous ses clients,
+   avec le matériel de chacun, le total estimé et le statut de toute la commande.
 
-> ⚠️ **Important — à faire une seule fois** : pour que les clients puissent envoyer une
-> réservation **et voir les créneaux disponibles**, republie les règles de sécurité.
-> Console Firebase → Realtime Database → **Règles** → colle le contenu de
-> `firebase-rules.json` (en remplaçant `UID_1`/`UID_2` par vos deux UID comme pour
-> l'installation) → **Publier**. Les blocs `reservations` et `slots` ont été ajoutés à ce
-> fichier. Pense aussi à activer **Authentification anonyme** (Console Firebase →
-> Authentication → Sign-in method → Anonyme), sans quoi l'affichage des créneaux pris ne
-> fonctionnera pas. Sans ces étapes, l'équipe est quand même prévenue par email, mais la
-> demande ne s'affiche pas sur la carte.
->
-> 📞 Pense aussi à remplacer le numéro `+33 6 00 00 00 00` dans `reservation.html`
-> (3 endroits) par ton vrai numéro.
+Le formulaire **n'affiche aucun prix** (tout est « Sur devis ») : les tarifs dépendent de chaque client.
+Le catalogue est le tableau `ITEMS` de `formulaire.html`.
+### Devis / facture d'une commande
+Dans **Événements → Par commande**, le bouton **Devis / Facture** ouvre un éditeur : lignes par client
+(désignation, quantité, prix modifiables), lignes générales (installation, remise…), remise globale,
+livraison, TVA, remarque. Les prix partent du tarif du client enregistré (Clients & Tarifs), sinon du tarif
+de base, sinon des tarifs de référence (`REF_PRICES` dans `index.html`). **PDF / Imprimer** génère le document
+(pas de numéro de devis ni de signature ; numéro facultatif pour une facture), **Ouvrir l'e-mail** prépare le
+message, **Marquer envoyé** met la commande à jour. Tout est enregistré sur la commande.
+
+### Suivi des commandes (onglet Événements)
+Six statuts, dans cet ordre : **Devis à envoyer → À livrer → Livré → À facturer → Non payé → Payé**.
+Le haut de l'onglet affiche une tuile par statut avec le nombre de commandes (un clic filtre). La vue
+« En cours » classe les commandes par étape, la vue d'une étape les classe par échéance (en retard,
+aujourd'hui, demain…). Chaque commande a un bouton **étape suivante**, et on peut en cocher plusieurs pour
+changer leur statut d'un coup. Il n'y a plus d'onglet Livraisons (ni livreurs, ni bons, ni carte).
+Les anciens statuts « Devis envoyé » et « Confirmé » sont lus comme « À livrer ».
+
+Le système « Réappro / Créneaux » (carte, créneaux horaires) a été supprimé : le réassort se
+demande désormais directement dans le formulaire, client par client.
+
+> 🔧 Les blocs `reservations` et `slots` de `firebase-rules.json` ont été retirés : tu peux
+> republier les règles (facultatif, ils ne sont plus utilisés).
 
 > 📧 **Accusé de réception client (email propre)** : le client reçoit son propre
 > accusé via un **modèle EmailJS dédié**. Crée un 2ᵉ modèle sur EmailJS (To = `{{to_email}}`,
@@ -58,7 +61,7 @@ d'Azur) / quoi / quand**.
 ## Comment ça marche
 
 1. Un client remplit `formulaire.html` → sa demande arrive **automatiquement** dans
-   ton tableau de bord (statut « confirmé »).
+   ton tableau de bord (statut « Devis à envoyer »).
 2. Toi et ton frère ouvrez la **même URL** (`index.html`) : toute modification
    (statut, matériel, nouvel événement) est visible **en temps réel** des deux côtés.
 3. Le **stock** se recalcule tout seul : le matériel des événements non « rendus »
