@@ -3,7 +3,7 @@
    But : rendre l'app installable et utilisable hors-ligne (coquille),
    SANS jamais interférer avec Firebase (temps réel) ni EmailJS.
    ============================================================ */
-const CACHE = 'events-cafe-v20';
+const CACHE = 'events-cafe-v21';
 const APP_SHELL = [
   './',
   './index.html',
@@ -24,9 +24,13 @@ self.addEventListener('install', event => {
 // Activation : on nettoie les anciens caches
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-    )
+    caches.keys().then(keys => {
+      const isUpdate = keys.some(k => k !== CACHE);
+      return Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))).then(() => {
+        // Mise à jour de l'app : on recharge les pages ouvertes pour afficher la nouvelle version
+        if (isUpdate) return self.clients.matchAll({ type: 'window' }).then(list => list.forEach(c => { try { c.navigate(c.url); } catch (e) {} }));
+      });
+    })
   );
   self.clients.claim();
 });
@@ -46,7 +50,7 @@ self.addEventListener('fetch', event => {
   // on ne veut jamais servir une version périmée depuis le cache).
   if (url.pathname.endsWith('firebase-config.js')) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {}); return res; })
         .catch(() => caches.match(req))
     );
@@ -56,7 +60,7 @@ self.addEventListener('fetch', event => {
   // Navigation (ouverture de page) : réseau d'abord, cache en secours (hors-ligne)
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })   // revalide toujours auprès du serveur : jamais une vieille page
         .then(res => {
           const copy = res.clone();
           caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
