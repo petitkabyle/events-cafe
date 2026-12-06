@@ -38,6 +38,14 @@ de base, sinon des tarifs de référence (`REF_PRICES` dans `index.html`). **PDF
 (pas de numéro de devis ni de signature ; numéro facultatif pour une facture), **Ouvrir l'e-mail** prépare le
 message, **Marquer envoyé** met la commande à jour. Tout est enregistré sur la commande.
 
+### Devis personnalisé
+Le bouton **Devis / Facture** ouvre un éditeur avec aperçu en direct : couleurs du document (bleu eau, bleu nuit,
+orange café), prix unitaires affichés ou non, détail par stand, conditions à cocher (livraison, acompte…), remarque.
+Le document PDF est aux couleurs EauService Events, sans numéro de devis ni signature.
+
+### Accusé de réception au client
+Désactivé pour l'instant : dans `formulaire.html`, `SEND_CLIENT_ACK=false`. Passer à `true` pour le réactiver.
+
 ### Suivi des commandes (onglet Événements)
 Six statuts, dans cet ordre : **Devis à envoyer → À livrer → Livré → À facturer → Non payé → Payé**.
 Le haut de l'onglet affiche une tuile par statut avec le nombre de commandes (un clic filtre). La vue

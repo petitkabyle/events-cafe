@@ -551,6 +551,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none;}
 .pipe-t:hover{background:var(--bg3);color:var(--text1)}
 .pipe-t.on{background:var(--bg3);border-color:var(--c,var(--accent));box-shadow:0 0 0 2px color-mix(in srgb,var(--c,var(--accent)) 35%,transparent);color:var(--text1)}
 .pipe-l{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.pipe-e{font-style:normal;font-size:15px;line-height:1}
 .pipe-l i{font-style:normal;font-size:9.5px;width:16px;height:16px;border-radius:50%;background:var(--c);color:#0a0b0e;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
 .pipe-t b{display:block;font-family:var(--font-head);font-size:24px;line-height:1.15;margin-top:4px;color:var(--text1)}
 .stg-h{display:flex;align-items:center;gap:8px;margin:20px 0 8px;font-family:var(--font-head);font-size:13px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--c)}
@@ -573,6 +574,25 @@ html,body{max-width:100%;overflow-x:clip}
 @media(max-width:640px){.og-act{width:100%}.og-act .status-sel{flex:1;min-width:0}.og-act .btn-next,.og-act .btn-xs{flex:0 0 auto}.filter-input{min-width:0;flex:1 1 100%}.filters-row>*{min-width:0}}
 .og-sel{-webkit-appearance:none;appearance:none;width:20px;height:20px;border:1.5px solid var(--border3);border-radius:6px;background:var(--bg1);position:relative;cursor:pointer;flex-shrink:0}
 .og-sel:checked{background:var(--gold);border-color:var(--gold)}.og-sel:checked::after{content:'';position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #0a0b0e;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.evv-row .evv-btn{padding:8px 10px}.evv-row .btn-xs{white-space:nowrap;padding:6px 9px}
+
+/* ===== DEVIS : personnalisation + aperçu ===== */
+.oq-wrap{display:block}.oq-prev{display:none}
+.oq-perso{margin-top:14px;border:1px solid var(--border2);background:var(--bg2);border-radius:12px;padding:12px 14px}
+.oq-perso-t{font-family:var(--font-head);font-size:13.5px;font-weight:700;margin-bottom:8px}
+.oq-perso-r{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--border)}.oq-perso-r.col{flex-direction:column;align-items:flex-start;gap:8px}
+.oq-perso-r>span{font-size:12px;font-weight:600;color:var(--text2);min-width:74px}.oq-perso-r em{font-style:normal;font-weight:400;color:var(--text3)}
+.oq-ths{display:flex;gap:8px;flex-wrap:wrap}.oq-th{display:flex;align-items:center;gap:7px;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);border-radius:20px;padding:5px 12px 5px 6px;font:600 12px var(--font-body);cursor:pointer}
+.oq-th i{width:18px;height:18px;border-radius:50%;display:block}.oq-th.on{border-color:var(--gold);color:var(--text1);box-shadow:0 0 0 2px rgba(245,158,11,.25)}
+.oq-tg{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px}.oq-tg label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.oq-cds{display:flex;gap:6px;flex-wrap:wrap}.oq-cd{border:1px dashed var(--border3);background:transparent;color:var(--text2);border-radius:20px;padding:5px 12px;font:500 12px var(--font-body);cursor:pointer;text-align:left}
+.oq-cd.on{border-style:solid;border-color:var(--green);background:rgba(16,185,129,.12);color:var(--green2)}.oq-cd.on::before{content:'✓ '}
+@media(min-width:1100px){
+  .oq-modal{width:1240px!important;max-width:97vw!important}
+  .oq-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:20px;align-items:start}
+  .oq-prev{display:block;position:sticky;top:0}.oq-prev-h{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
+  .oq-prev iframe{width:100%;height:calc(100vh - 230px);min-height:480px;border:1px solid var(--border2);border-radius:10px;background:#fff}
+}
 </style>
 </head>
 <body>
@@ -590,16 +610,16 @@ html,body{max-width:100%;overflow-x:clip}
     <div style="text-align:center;font-size:12px;color:var(--text3);margin-bottom:22px;">Accès réservé — connecte-toi pour gérer tes événements</div>
     <div class="config-panel" style="background:var(--bg2);">
       <div class="cfg-group" style="margin-bottom:12px;">
-        <label class="cfg-label">@ Email</label>
+        <label class="cfg-label">📧 Email</label>
         <input class="cfg-input" id="login-email" type="email" autocomplete="username" placeholder="ton@email.com" onkeydown="if(event.key==='Enter')doLogin()">
       </div>
       <div class="cfg-group" style="margin-bottom:12px;">
-        <label class="cfg-label">▪ Mot de passe</label>
+        <label class="cfg-label">🔒 Mot de passe</label>
         <input class="cfg-input" id="login-pass" type="password" autocomplete="current-password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
       </div>
       <button class="btn btn-primary" id="login-btn" onclick="doLogin()" style="width:100%;justify-content:center;">Se connecter</button>
       <div id="login-error" style="font-size:12px;color:#fca5a5;margin-top:10px;text-align:center;display:none;"></div>
-      <div style="font-size:11px;color:var(--text3);margin-top:12px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px;">▪ Tu resteras connecté sur cet appareil — pas besoin de te reconnecter à chaque fois.</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:12px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px;">🔒 Tu resteras connecté sur cet appareil — pas besoin de te reconnecter à chaque fois.</div>
     </div>
     <div style="font-size:11px;color:var(--text3);text-align:center;margin-top:14px;line-height:1.6;">
       Comptes gérés dans Firebase → Authentication.<br>Mot de passe oublié ? <a href="#" onclick="doResetPassword();return false;" style="color:var(--accent2);">Réinitialiser par email</a>
@@ -617,13 +637,13 @@ html,body{max-width:100%;overflow-x:clip}
       <div class="logo-sub">Gestion Événements</div>
     </div>
     <div class="nav-section">Navigation</div>
-    <div class="nav-item active" data-tab="calendar" onclick="showTab('calendar')"><span class="nav-icon">▪</span><span>Calendrier</span><span class="nav-badge" id="nav-badge-cal">0</span></div>
-    <div class="nav-item" data-tab="events" onclick="showTab('events')"><span class="nav-icon">▪</span><span>Événements</span></div>
-    <div class="nav-item" data-tab="stock" onclick="showTab('stock')"><span class="nav-icon">■</span><span>Stock</span><span class="nav-badge warn" id="nav-badge-stock" style="display:none">!</span></div>
-    <div class="nav-item nav-more" id="more-nav-btn-desktop" onclick="openMore()"><span class="nav-icon">≡</span><span>PLUS</span><span class="nav-badge red" id="nav-badge-more" style="display:none">0</span></div>
+    <div class="nav-item active" data-tab="calendar" onclick="showTab('calendar')"><span class="nav-icon">📅</span><span>Calendrier</span><span class="nav-badge" id="nav-badge-cal">0</span></div>
+    <div class="nav-item" data-tab="events" onclick="showTab('events')"><span class="nav-icon">🗂️</span><span>Événements</span></div>
+    <div class="nav-item" data-tab="stock" onclick="showTab('stock')"><span class="nav-icon">📦</span><span>Stock</span><span class="nav-badge warn" id="nav-badge-stock" style="display:none">!</span></div>
+    <div class="nav-item nav-more" id="more-nav-btn-desktop" onclick="openMore()"><span class="nav-icon">☰</span><span>PLUS</span><span class="nav-badge red" id="nav-badge-more" style="display:none">0</span></div>
     <div class="sidebar-bottom">
       <div class="sync-status"><div class="sync-dot js-sync-dot" id="sync-dot"></div><span class="js-sync-label" id="sync-label">Connexion...</span></div>
-      <div style="font-size:10px;color:var(--text3);margin-top:6px;">Version 21 · 5 déc. 2026</div>
+      <div style="font-size:10px;color:var(--text3);margin-top:6px;">Version 23 · 6 déc. 2026</div>
       <div style="font-size:10px;color:var(--text3);margin-top:4px;" id="last-sync">—</div>
     </div>
   </div>
@@ -632,16 +652,16 @@ html,body{max-width:100%;overflow-x:clip}
   <div class="main">
     <div class="topbar">
       <div class="topbar-left">
-        <div class="topbar-title" id="page-title">▪ Calendrier</div>
+        <div class="topbar-title" id="page-title">📅 Calendrier</div>
         <div class="sync-status sync-top"><div class="sync-dot js-sync-dot"></div><span class="js-sync-label">Connexion...</span></div>
       </div>
       <div class="topbar-actions">
-        <button class="queue-pill js-queue-badge" style="display:none" onclick="showTab('config')" title="Modifications en attente d'envoi"><span class="qp-ico">×</span><span class="qp-n">0</span></button>
+        <button class="queue-pill js-queue-badge" style="display:none" onclick="showTab('config')" title="Modifications en attente d'envoi"><span class="qp-ico">📴</span><span class="qp-n">0</span></button>
         <div class="notif-btn-wrap">
-          <button class="btn btn-ghost" onclick="toggleNotifPanel()">● <span class="btn-label">Alertes</span></button>
+          <button class="btn btn-ghost" onclick="toggleNotifPanel()">🔔 <span class="btn-label">Alertes</span></button>
           <div class="notif-red-dot" id="notif-red-dot"></div>
         </div>
-        <button class="btn btn-ghost" onclick="copyFormLink()">→ <span class="btn-label">Formulaire</span></button>
+        <button class="btn btn-ghost" onclick="copyFormLink()">🔗 <span class="btn-label">Formulaire</span></button>
         <button class="btn btn-gold" onclick="openAddModal()">+ <span class="btn-label">Nouvel événement</span></button>
       </div>
     </div>
@@ -668,17 +688,17 @@ html,body{max-width:100%;overflow-x:clip}
       <!-- EVENTS -->
       <div id="tab-events" class="section">
         <div class="pipe" id="pipe"></div>
-        <select id="filter-status" style="display:none" onchange="evLimit=40;applyFilters()"><option value="actifs">En cours</option><option value="devis_a_envoyer">@ Devis à envoyer</option><option value="a_livrer">→ À livrer</option><option value="livré">✓ Livré</option><option value="attente_facturation">≡ À facturer</option><option value="non_payé">▪ Non payé</option><option value="payé">€ Payé</option><option value="all">Tout afficher</option></select>
+        <select id="filter-status" style="display:none" onchange="evLimit=40;applyFilters()"><option value="actifs">En cours</option><option value="devis_a_envoyer">📨 Devis à envoyer</option><option value="a_livrer">🚚 À livrer</option><option value="livré">✅ Livré</option><option value="attente_facturation">🧾 À facturer</option><option value="non_payé">⏳ Non payé</option><option value="payé">💶 Payé</option><option value="all">Tout afficher</option></select>
         <div class="filters-row">
           <input class="filter-input" type="text" placeholder="Rechercher : client, salon, stand, organisateur…" id="search-input" oninput="evLimit=40;applyFilters()">
           <button class="btn btn-ghost fbtn" style="font-size:12px;padding:8px 14px;" onclick="document.getElementById('ev-more').classList.toggle('show')">Filtres</button>
         </div>
         <div class="filters-row ev-more" id="ev-more" style="margin-top:-6px;">
           <select class="filter-sel" id="filter-type" onchange="applyFilters()"><option value="">Tous les types</option><option>Location ponctuelle</option><option>Location mensuelle</option></select>
-          <select class="filter-sel" id="filter-salon" onchange="applyFilters()"><option value="">Tous les événements / salons</option></select>
-          <select class="filter-sel" id="filter-ville" onchange="applyFilters()"><option value="">Toutes les villes</option></select>
-          <select class="filter-sel" id="filter-client" onchange="applyFilters()"><option value="">Tous les clients</option></select>
-          <button class="btn btn-ghost" style="font-size:12px;padding:7px 12px;" onclick="resetEventFilters()">× Réinitialiser</button>
+          <select class="filter-sel" id="filter-salon" onchange="applyFilters()"><option value="">🎪 Tous les événements / salons</option></select>
+          <select class="filter-sel" id="filter-ville" onchange="applyFilters()"><option value="">📍 Toutes les villes</option></select>
+          <select class="filter-sel" id="filter-client" onchange="applyFilters()"><option value="">👤 Tous les clients</option></select>
+          <button class="btn btn-ghost" style="font-size:12px;padding:7px 12px;" onclick="resetEventFilters()">✕ Réinitialiser</button>
         </div>
         <div class="evv-row"><div class="evv"><button class="evv-btn" data-v="orders" onclick="setEvView('orders')">Par commande</button><button class="evv-btn" data-v="fiches" onclick="setEvView('fiches')">Toutes les fiches</button></div>
           <button class="btn-xs" onclick="toggleAllOrders(true)">Déplier</button><button class="btn-xs" onclick="toggleAllOrders(false)">Replier</button></div>
@@ -701,7 +721,7 @@ html,body{max-width:100%;overflow-x:clip}
       <div id="tab-activity" class="section">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px;">
           <div style="font-family:var(--font-head);font-size:15px;font-weight:600">Journal d'activité</div>
-          <button class="btn btn-ghost" style="font-size:11px;padding:5px 12px;" onclick="clearActivity()">× Effacer tout</button>
+          <button class="btn btn-ghost" style="font-size:11px;padding:5px 12px;" onclick="clearActivity()">🗑 Effacer tout</button>
         </div>
         <div id="activity-list"></div>
       </div>
@@ -709,29 +729,29 @@ html,body{max-width:100%;overflow-x:clip}
       <!-- PLANNING / HEURES -->
       <div id="tab-planning" class="section">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
-          <div style="font-family:var(--font-head);font-size:15px;font-weight:600">▪ Mes heures de travail</div>
+          <div style="font-family:var(--font-head);font-size:15px;font-weight:600">⏱️ Mes heures de travail</div>
           <div style="font-size:12px;color:var(--text3)">Note tes missions &amp; heures pour ta facture</div>
         </div>
 
         <div class="stats-row" id="plan-summary" style="margin-bottom:16px;grid-template-columns:repeat(3,1fr);max-width:780px;"></div>
 
         <div class="config-panel">
-          <div class="config-title" id="plan-form-title">+ Ajouter des heures</div>
+          <div class="config-title" id="plan-form-title">➕ Ajouter des heures</div>
           <div class="plan-form-grid">
-            <div class="cfg-group"><label class="cfg-label">▪ Date</label><input class="cfg-input" id="h-date" type="date"></div>
-            <div class="cfg-group"><label class="cfg-label">◦ Intervenant</label><input class="cfg-input" id="h-worker" list="h-worker-list" placeholder="ex: Soane"><datalist id="h-worker-list"></datalist></div>
-            <div class="cfg-group"><label class="cfg-label">▪ Nombre d'heures</label><input class="cfg-input" id="h-hours" type="number" min="0" step="0.25" placeholder="ex: 3.5"></div>
-            <div class="cfg-group"><label class="cfg-label">€ Taux €/h (optionnel)</label><input class="cfg-input" id="h-rate" type="number" min="0" step="0.5" placeholder="ex: 15"></div>
-            <div class="cfg-group" style="grid-column:1/-1"><label class="cfg-label">≡ Mission effectuée</label><input class="cfg-input" id="h-mission" list="h-mission-list" placeholder="ex: Livraison + montage du stand"><datalist id="h-mission-list"><option>Livraison</option><option>Montage</option><option>Démontage</option><option>Récupération matériel</option><option>Installation</option><option>Maintenance / dépannage</option><option>Déplacement / route</option><option>Préparation matériel</option></datalist></div>
-            <div class="cfg-group" style="grid-column:1/-1"><label class="cfg-label">■ Événement lié (optionnel)</label><input class="cfg-input" id="h-event" list="h-event-list" placeholder="ex: Festival de Cannes"><datalist id="h-event-list"></datalist></div>
+            <div class="cfg-group"><label class="cfg-label">📅 Date</label><input class="cfg-input" id="h-date" type="date"></div>
+            <div class="cfg-group"><label class="cfg-label">👤 Intervenant</label><input class="cfg-input" id="h-worker" list="h-worker-list" placeholder="ex: Soane"><datalist id="h-worker-list"></datalist></div>
+            <div class="cfg-group"><label class="cfg-label">⏱️ Nombre d'heures</label><input class="cfg-input" id="h-hours" type="number" min="0" step="0.25" placeholder="ex: 3.5"></div>
+            <div class="cfg-group"><label class="cfg-label">💶 Taux €/h (optionnel)</label><input class="cfg-input" id="h-rate" type="number" min="0" step="0.5" placeholder="ex: 15"></div>
+            <div class="cfg-group" style="grid-column:1/-1"><label class="cfg-label">🛠️ Mission effectuée</label><input class="cfg-input" id="h-mission" list="h-mission-list" placeholder="ex: Livraison + montage du stand"><datalist id="h-mission-list"><option>Livraison</option><option>Montage</option><option>Démontage</option><option>Récupération matériel</option><option>Installation</option><option>Maintenance / dépannage</option><option>Déplacement / route</option><option>Préparation matériel</option></datalist></div>
+            <div class="cfg-group" style="grid-column:1/-1"><label class="cfg-label">🎪 Événement lié (optionnel)</label><input class="cfg-input" id="h-event" list="h-event-list" placeholder="ex: Festival de Cannes"><datalist id="h-event-list"></datalist></div>
             <div class="cfg-group" style="grid-column:1/-1">
-              <label class="cfg-label">≡ Frais avancés à rembourser (péage, parking, carburant…)</label>
+              <label class="cfg-label">🧾 Frais avancés à rembourser (péage, parking, carburant…)</label>
               <div id="h-expenses-list"></div>
               <button type="button" class="btn btn-ghost" onclick="addExpenseRow()" style="font-size:12px;padding:6px 12px;margin-top:6px;align-self:flex-start;">+ Ajouter un frais</button>
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-            <button class="btn btn-primary" id="h-save-btn" onclick="addOrUpdateHour()">+ Ajouter</button>
+            <button class="btn btn-primary" id="h-save-btn" onclick="addOrUpdateHour()">➕ Ajouter</button>
             <button class="btn btn-ghost" id="h-cancel-btn" onclick="cancelHourEdit()" style="display:none">Annuler</button>
           </div>
         </div>
@@ -739,8 +759,8 @@ html,body{max-width:100%;overflow-x:clip}
         <div class="filters-row">
           <input class="filter-input" type="month" id="plan-month" onchange="renderPlanning()" style="flex:0 0 auto;">
           <select class="filter-sel" id="plan-worker" onchange="renderPlanning()"><option value="">Tous les intervenants</option></select>
-          <button class="btn btn-ghost" style="font-size:12px;padding:7px 12px;" onclick="copyPlanningSummary()">≡ Copier le récap</button>
-          <button class="btn btn-gold" style="font-size:12px;padding:7px 14px;" onclick="openInvoiceModal()">▪ Générer une facture</button>
+          <button class="btn btn-ghost" style="font-size:12px;padding:7px 12px;" onclick="copyPlanningSummary()">📋 Copier le récap</button>
+          <button class="btn btn-gold" style="font-size:12px;padding:7px 14px;" onclick="openInvoiceModal()">📄 Générer une facture</button>
         </div>
         <div id="plan-list"></div>
       </div>
@@ -748,23 +768,23 @@ html,body{max-width:100%;overflow-x:clip}
       <!-- STATISTIQUES -->
       <div id="tab-stats" class="section">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
-          <div style="font-family:var(--font-head);font-size:15px;font-weight:600">▪ Statistiques &amp; bilan</div>
+          <div style="font-family:var(--font-head);font-size:15px;font-weight:600">📊 Statistiques &amp; bilan</div>
           <select class="filter-sel" id="stats-year" onchange="renderAnalytics()"></select>
         </div>
         <div class="stats-row" id="stats-kpis" style="margin-bottom:16px;"></div>
-        <div class="config-panel"><div class="config-title">€ Chiffre d'affaires par mois</div><div id="stats-ca-month"></div></div>
-        <div class="config-panel"><div class="config-title">▪ Heures travaillées par mois</div><div id="stats-hours-month"></div></div>
-        <div class="config-panel"><div class="config-title">■ Matériel le plus loué</div><div id="stats-material"></div></div>
-        <div class="config-panel"><div class="config-title">○ Répartition par type d'événement</div><div id="stats-type"></div></div>
-        <div class="config-panel"><div class="config-title">◦ Meilleurs clients (par CA)</div><div id="stats-clients"></div></div>
-        <div class="config-panel"><div class="config-title">● Répartition par statut</div><div id="stats-status"></div></div>
+        <div class="config-panel"><div class="config-title">💶 Chiffre d'affaires par mois</div><div id="stats-ca-month"></div></div>
+        <div class="config-panel"><div class="config-title">⏱️ Heures travaillées par mois</div><div id="stats-hours-month"></div></div>
+        <div class="config-panel"><div class="config-title">📦 Matériel le plus loué</div><div id="stats-material"></div></div>
+        <div class="config-panel"><div class="config-title">🏷️ Répartition par type d'événement</div><div id="stats-type"></div></div>
+        <div class="config-panel"><div class="config-title">👥 Meilleurs clients (par CA)</div><div id="stats-clients"></div></div>
+        <div class="config-panel"><div class="config-title">🚦 Répartition par statut</div><div id="stats-status"></div></div>
       </div>
 
       <!-- CATALOGUE PRODUITS -->
       <div id="tab-catalogue" class="section">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
           <div>
-            <div style="font-family:var(--font-head);font-size:16px;font-weight:600">≡ Catalogue produits</div>
+            <div style="font-family:var(--font-head);font-size:16px;font-weight:600">🛠️ Catalogue produits</div>
             <div style="font-size:12px;color:var(--text3);margin-top:2px;">Ajoutez, modifiez ou désactivez vos produits. Les changements s'appliquent partout : stock, événements, formulaire client.</div>
           </div>
           <button class="btn btn-gold" onclick="openCatModal()">+ Nouveau produit</button>
@@ -772,7 +792,7 @@ html,body{max-width:100%;overflow-x:clip}
 
         <!-- Filtres catalogue -->
         <div class="filters-row" style="margin-bottom:12px;">
-          <input class="filter-input" type="text" id="cat-search" placeholder="Rechercher un produit..." oninput="renderCatalogue()">
+          <input class="filter-input" type="text" id="cat-search" placeholder="🔍 Rechercher un produit..." oninput="renderCatalogue()">
           <select class="filter-sel" id="cat-filter-cat" onchange="renderCatalogue()">
             <option value="">Toutes les catégories</option>
           </select>
@@ -787,10 +807,10 @@ html,body{max-width:100%;overflow-x:clip}
         <div id="catalogue-list"></div>
 
         <div style="margin-top:16px;padding:12px 14px;background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.15);border-radius:10px;font-size:12px;color:var(--text2);">
-          • <strong style="color:var(--accent2)">Astuce :</strong> Les produits <em>inactifs</em> n'apparaissent plus dans la fiche de location ni dans le formulaire client, mais l'historique reste intact. Tu peux les réactiver à tout moment.
+          💡 <strong style="color:var(--accent2)">Astuce :</strong> Les produits <em>inactifs</em> n'apparaissent plus dans la fiche de location ni dans le formulaire client, mais l'historique reste intact. Tu peux les réactiver à tout moment.
         </div>
         <div style="margin-top:8px;padding:12px 14px;background:rgba(16,185,129,.05);border:1px solid rgba(16,185,129,.15);border-radius:10px;font-size:12px;color:var(--text2);">
-          <strong style="color:var(--green2)">Synchronisation automatique :</strong> Chaque modification du catalogue (ajout, désactivation, renommage) est <em>instantanément reflétée</em> dans le formulaire client — zéro action manuelle requise.
+          🔄 <strong style="color:var(--green2)">Synchronisation automatique :</strong> Chaque modification du catalogue (ajout, désactivation, renommage) est <em>instantanément reflétée</em> dans le formulaire client — zéro action manuelle requise.
         </div>
       </div>
 
@@ -798,7 +818,7 @@ html,body{max-width:100%;overflow-x:clip}
       <div id="tab-clients" class="section">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
           <div>
-            <div style="font-family:var(--font-head);font-size:16px;font-weight:600">◦ Clients &amp; Tarifs personnalisés</div>
+            <div style="font-family:var(--font-head);font-size:16px;font-weight:600">👥 Clients &amp; Tarifs personnalisés</div>
             <div style="font-size:12px;color:var(--text3);margin-top:2px;">Enregistrez vos clients avec leurs tarifs sur mesure. Quand ils remplissent le formulaire, le devis est calculé automatiquement avec leurs prix.</div>
           </div>
           <button class="btn btn-gold" onclick="openClientModal()">+ Nouveau client</button>
@@ -808,31 +828,31 @@ html,body{max-width:100%;overflow-x:clip}
         <div class="config-panel">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <div>
-              <div class="config-title">○ Tarif de base (par défaut)</div>
+              <div class="config-title">🏷️ Tarif de base (par défaut)</div>
               <div class="config-sub">Appliqué à tout client inconnu ou sans tarif personnalisé. C'est ta grille « standard ».</div>
             </div>
-            <button class="btn btn-ghost" onclick="openBasePricingModal()">Modifier la grille de base</button>
+            <button class="btn btn-ghost" onclick="openBasePricingModal()">✏️ Modifier la grille de base</button>
           </div>
           <div id="base-pricing-preview" style="margin-top:6px;"></div>
         </div>
 
         <!-- Filtres clients -->
         <div class="filters-row" style="margin-bottom:12px;">
-          <input class="filter-input" type="text" id="cli-search" placeholder="Rechercher un client..." oninput="renderClients()">
+          <input class="filter-input" type="text" id="cli-search" placeholder="🔍 Rechercher un client..." oninput="renderClients()">
           <select class="filter-sel" id="cli-filter-type" onchange="renderClients()">
             <option value="">Tous les types</option>
-            <option value="association">■ Association</option>
-            <option value="entreprise">▪ Entreprise</option>
-            <option value="fidele">★ Client fidèle</option>
-            <option value="vip">★ VIP</option>
-            <option value="autre">▪ Autre</option>
+            <option value="association">🤝 Association</option>
+            <option value="entreprise">🏢 Entreprise</option>
+            <option value="fidele">⭐ Client fidèle</option>
+            <option value="vip">👑 VIP</option>
+            <option value="autre">📁 Autre</option>
           </select>
         </div>
 
         <div id="clients-list"></div>
 
         <div style="margin-top:16px;padding:12px 14px;background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.18);border-radius:10px;font-size:12px;color:var(--text2);">
-          • <strong style="color:#c4b5fd">Comment ça marche :</strong> le système reconnaît le client par le <strong>nom de sa société</strong> (saisi dans le formulaire). S'il correspond à un client enregistré ici, ses tarifs perso + ses frais de livraison + sa remise sont appliqués automatiquement au devis. Sinon → tarif de base.
+          💡 <strong style="color:#c4b5fd">Comment ça marche :</strong> le système reconnaît le client par le <strong>nom de sa société</strong> (saisi dans le formulaire). S'il correspond à un client enregistré ici, ses tarifs perso + ses frais de livraison + sa remise sont appliqués automatiquement au devis. Sinon → tarif de base.
         </div>
       </div>
 
@@ -841,48 +861,48 @@ html,body{max-width:100%;overflow-x:clip}
         <div class="config-panel" id="account-panel" style="display:none;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <div>
-              <div class="config-title">◦ Compte connecté</div>
+              <div class="config-title">👤 Compte connecté</div>
               <div class="config-sub" id="account-email">—</div>
             </div>
-            <button class="btn btn-ghost" onclick="logout()">□ Se déconnecter</button>
+            <button class="btn btn-ghost" onclick="logout()">🚪 Se déconnecter</button>
           </div>
         </div>
         <div class="config-panel">
-          <div class="config-title">▲ Connexion Firebase</div>
+          <div class="config-title">🔥 Connexion Firebase</div>
           <div class="config-sub">Les données sont partagées en temps réel entre toi, ton frère et le formulaire client.</div>
           <div id="fb-status-box"></div>
           <div class="cfg-note">
-            ≡ <strong>Comment connecter (une seule fois) :</strong><br>
+            📋 <strong>Comment connecter (une seule fois) :</strong><br>
             1. Crée un projet gratuit sur <a href="https://console.firebase.google.com" target="_blank">console.firebase.google.com</a><br>
             2. Active <strong>Realtime Database</strong> (mode test)<br>
             3. Copie tes clés dans le fichier <strong>firebase-config.js</strong><br>
-            4. Recharge la page — le voyant passe au vert ✓
+            4. Recharge la page — le voyant passe au vert ✅
           </div>
         </div>
 
         <div class="config-panel">
-          <div class="config-title">× Mode hors-ligne</div>
+          <div class="config-title">📴 Mode hors-ligne</div>
           <div class="config-sub">L'application fonctionne <strong>même sans connexion</strong> (sur les salons, en livraison…). Toutes vos modifications sont enregistrées sur l'appareil et <strong>envoyées automatiquement à tout le monde</strong> dès le retour d'internet.</div>
           <div id="queue-status-box"></div>
         </div>
 
         <div class="config-panel">
-          <div class="config-title">Diagnostic de synchronisation</div>
+          <div class="config-title">🔄 Diagnostic de synchronisation</div>
           <div class="config-sub">Vérifie que <strong>chaque type de donnée</strong> se synchronise bien entre les appareils. Un voyant vert « connecté » ne suffit pas : chaque module a son propre canal, et les règles Firebase doivent autoriser tous les nœuds.</div>
           <div id="sync-diag-box" style="margin-bottom:12px;"></div>
-          <button class="btn btn-primary" onclick="runSyncDiagnostic()">○ Tester la synchronisation</button>
+          <button class="btn btn-primary" onclick="runSyncDiagnostic()">🧪 Tester la synchronisation</button>
           <div class="cfg-note" style="margin-top:12px;">
-            ▲ <strong>Si un nœud est « bloqué »</strong> : va dans la console Firebase → Realtime Database → <strong>Règles</strong>, et mets :
+            ⚠️ <strong>Si un nœud est « bloqué »</strong> : va dans la console Firebase → Realtime Database → <strong>Règles</strong>, et mets :
             <br><code style="color:var(--gold2)">{ "rules": { ".read": true, ".write": true } }</code><br>
             puis <strong>Publier</strong>. Cela autorise tous les modules (clients, tarifs, livraisons…) d'un coup. Détails dans <strong>GUIDE_INSTALLATION.md</strong>.
           </div>
         </div>
 
         <div class="config-panel">
-          <div class="config-title">● Notifications par email</div>
+          <div class="config-title">🔔 Notifications par email</div>
           <div class="config-sub">Recevez un email sur <strong>deux adresses</strong> quand un client remplit le formulaire, ou quand un événement est créé / modifié. Via EmailJS (gratuit, 200 emails/mois).</div>
           <div class="cfg-note" style="margin-bottom:14px;">
-            ≡ <strong>Setup EmailJS (5 min, gratuit) :</strong><br>
+            📋 <strong>Setup EmailJS (5 min, gratuit) :</strong><br>
             1. <a href="https://www.emailjs.com" target="_blank">emailjs.com</a> → Créer un compte gratuit<br>
             2. <strong>Email Services</strong> → Connecter Gmail ou Outlook → copier le <strong>Service ID</strong><br>
             3. <strong>Email Templates</strong> → dans le champ <strong>"To Email"</strong> mets <code style="color:var(--gold2)">{{to_email}}</code>, puis utilise dans le contenu : <code style="color:var(--gold2)">{{subject}}</code> <code style="color:var(--gold2)">{{message}}</code> <code style="color:var(--gold2)">{{to_name}}</code> <code style="color:var(--gold2)">{{time}}</code> → copier le <strong>Template ID</strong><br>
@@ -893,30 +913,30 @@ html,body{max-width:100%;overflow-x:clip}
             <div class="cfg-group"><label class="cfg-label">Service ID</label><input class="cfg-input" id="cfg-ejs-service" placeholder="service_xxxxxxx"></div>
             <div class="cfg-group" style="grid-column:1/-1"><label class="cfg-label">Template ID</label><input class="cfg-input" id="cfg-ejs-template" placeholder="template_xxxxxxx"></div>
           </div>
-          <div class="cfg-divider">@ Adresses email de réception</div>
+          <div class="cfg-divider">📬 Adresses email de réception</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
             <div class="email-block">
-              <div class="email-block-title">◦ Email n°1 (toi)</div>
+              <div class="email-block-title">👤 Email n°1 (toi)</div>
               <div class="cfg-group"><label class="cfg-label">Prénom / Nom</label><input class="cfg-input" id="cfg-email1-name" placeholder="ex: Marc" style="margin-bottom:6px;"></div>
               <div class="cfg-group"><label class="cfg-label">Adresse email</label><input class="cfg-input" id="cfg-email1" placeholder="toi@email.com" type="email"></div>
             </div>
             <div class="email-block">
-              <div class="email-block-title">◦ Email n°2 (ton frère)</div>
+              <div class="email-block-title">👤 Email n°2 (ton frère)</div>
               <div class="cfg-group"><label class="cfg-label">Prénom / Nom</label><input class="cfg-input" id="cfg-email2-name" placeholder="ex: Kevin" style="margin-bottom:6px;"></div>
               <div class="cfg-group"><label class="cfg-label">Adresse email</label><input class="cfg-input" id="cfg-email2" placeholder="frere@email.com" type="email"></div>
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-primary" onclick="saveEmailConfig()">▪ Sauvegarder</button>
-            <button class="btn btn-ghost" onclick="testEmail()" style="font-size:12px;">@ Envoyer email de test</button>
+            <button class="btn btn-primary" onclick="saveEmailConfig()">💾 Sauvegarder</button>
+            <button class="btn btn-ghost" onclick="testEmail()" style="font-size:12px;">📧 Envoyer email de test</button>
           </div>
         </div>
 
         <div class="config-panel">
-          <div class="config-title">■ Stock total (modifiable)</div>
+          <div class="config-title">📦 Stock total (modifiable)</div>
           <div class="config-sub">Définis tes quantités totales. Partagées entre toi et ton frère via Firebase.</div>
           <div id="stock-config-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;"></div>
-          <button class="btn btn-primary" onclick="saveStockConfig()">▪ Mettre à jour le stock</button>
+          <button class="btn btn-primary" onclick="saveStockConfig()">💾 Mettre à jour le stock</button>
         </div>
       </div>
     </div>
@@ -925,9 +945,9 @@ html,body{max-width:100%;overflow-x:clip}
 
 <!-- BARRE DE NAVIGATION DU BAS (mobile uniquement) -->
 <nav class="bottom-nav" id="bottom-nav">
-  <button class="bottom-nav-item active" data-tab="calendar" onclick="showTab('calendar')"><span class="bn-ico">▪</span>Agenda</button>
-  <button class="bottom-nav-item" data-tab="events" onclick="showTab('events')"><span class="bn-ico">▪</span>Events</button>
-  <button class="bottom-nav-item" data-tab="stock" onclick="showTab('stock')"><span class="bn-ico">■</span>Stock</button>
+  <button class="bottom-nav-item active" data-tab="calendar" onclick="showTab('calendar')"><span class="bn-ico">📅</span>Agenda</button>
+  <button class="bottom-nav-item" data-tab="events" onclick="showTab('events')"><span class="bn-ico">🗂️</span>Events</button>
+  <button class="bottom-nav-item" data-tab="stock" onclick="showTab('stock')"><span class="bn-ico">📦</span>Stock</button>
   <button class="bottom-nav-item" id="more-nav-btn" onclick="openMore()"><span class="bn-ico">…</span>Plus<span class="bn-badge" id="bn-badge-activity">0</span></button>
 </nav>
 
@@ -937,12 +957,12 @@ html,body{max-width:100%;overflow-x:clip}
   <div class="more-sheet-grip"></div>
   <div class="more-sheet-title">Menu — toutes les sections</div>
   <div class="more-grid">
-    <button class="more-item" onclick="showTab('clients');closeMore()"><span class="mi-ico">◦</span><span>Clients &amp; Tarifs</span></button>
-    <button class="more-item" onclick="showTab('catalogue');closeMore()"><span class="mi-ico">≡</span><span>Catalogue produits</span></button>
-    <button class="more-item" onclick="showTab('planning');closeMore()"><span class="mi-ico">▪</span><span>Planning / Heures</span></button>
-    <button class="more-item" onclick="showTab('stats');closeMore()"><span class="mi-ico">▪</span><span>Statistiques</span></button>
-    <button class="more-item" onclick="markAllRead();showTab('activity');closeMore()"><span class="mi-ico">≡</span><span>Activité</span><span class="mi-badge" id="more-badge-activity" style="display:none">0</span></button>
-    <button class="more-item" onclick="showTab('config');closeMore()"><span class="mi-ico">≡</span><span>Configuration</span></button>
+    <button class="more-item" onclick="showTab('clients');closeMore()"><span class="mi-ico">👥</span><span>Clients &amp; Tarifs</span></button>
+    <button class="more-item" onclick="showTab('catalogue');closeMore()"><span class="mi-ico">🛠️</span><span>Catalogue produits</span></button>
+    <button class="more-item" onclick="showTab('planning');closeMore()"><span class="mi-ico">⏱️</span><span>Planning / Heures</span></button>
+    <button class="more-item" onclick="showTab('stats');closeMore()"><span class="mi-ico">📊</span><span>Statistiques</span></button>
+    <button class="more-item" onclick="markAllRead();showTab('activity');closeMore()"><span class="mi-ico">📋</span><span>Activité</span><span class="mi-badge" id="more-badge-activity" style="display:none">0</span></button>
+    <button class="more-item" onclick="showTab('config');closeMore()"><span class="mi-ico">⚙️</span><span>Configuration</span></button>
   </div>
   <button class="more-close-btn" onclick="closeMore()">Fermer</button>
 </div>
@@ -951,8 +971,8 @@ html,body{max-width:100%;overflow-x:clip}
 <div class="notif-overlay" id="notif-overlay" onclick="closeNotifPanel()"></div>
 <div class="notif-panel" id="notif-panel">
   <div class="notif-panel-head">
-    <span class="notif-panel-title">● Notifications</span>
-    <button class="notif-close" onclick="closeNotifPanel()">×</button>
+    <span class="notif-panel-title">🔔 Notifications</span>
+    <button class="notif-close" onclick="closeNotifPanel()">✕</button>
   </div>
   <div class="notif-scroll">
     <div class="notif-section">Alertes actives</div>
@@ -962,7 +982,7 @@ html,body{max-width:100%;overflow-x:clip}
     <div class="toggle-row">Stock critique <label class="toggle"><input type="checkbox" id="tog-stock" checked onchange="saveNotifPrefs()"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
     <div class="toggle-row">Matériel rendu <label class="toggle"><input type="checkbox" id="tog-rendu" checked onchange="saveNotifPrefs()"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
     <div class="notif-section" style="margin-top:16px;">Notifications navigateur (push)</div>
-    <button class="push-btn" id="push-btn" onclick="requestPush()">● Activer les notifications push</button>
+    <button class="push-btn" id="push-btn" onclick="requestPush()">🔔 Activer les notifications push</button>
     <div style="font-size:11px;color:var(--text3);margin-bottom:8px;">Recevez des alertes même quand l'onglet est en arrière-plan, sur ordinateur et téléphone.</div>
     <div class="notif-section" style="margin-top:16px;">Historique récent</div>
     <div id="notif-history"></div>
@@ -975,17 +995,17 @@ html,body{max-width:100%;overflow-x:clip}
 <!-- MODAL CLIENT (Clients & Tarifs) -->
 <div class="overlay" id="client-modal-overlay" style="display:none" onclick="if(event.target===this)closeClientModal()">
   <div class="modal" style="width:640px;">
-    <div class="modal-head"><span class="modal-title" id="client-modal-title">Nouveau client</span><button class="modal-close" onclick="closeClientModal()">×</button></div>
+    <div class="modal-head"><span class="modal-title" id="client-modal-title">Nouveau client</span><button class="modal-close" onclick="closeClientModal()">✕</button></div>
     <div class="modal-body">
       <div class="form-row">
         <div class="form-group"><label class="form-label">Nom de la société / organisation *</label><input class="form-input" id="cl-company" type="text" placeholder="ex: Mairie de Cannes" oninput="renderClientPricingRows()"></div>
         <div class="form-group"><label class="form-label">Type</label>
           <select class="form-select" id="cl-type">
-            <option value="entreprise">▪ Entreprise</option>
-            <option value="association">■ Association</option>
-            <option value="fidele">★ Client fidèle</option>
-            <option value="vip">★ VIP</option>
-            <option value="autre">▪ Autre</option>
+            <option value="entreprise">🏢 Entreprise</option>
+            <option value="association">🤝 Association</option>
+            <option value="fidele">⭐ Client fidèle</option>
+            <option value="vip">👑 VIP</option>
+            <option value="autre">📁 Autre</option>
           </select>
         </div>
       </div>
@@ -994,21 +1014,21 @@ html,body{max-width:100%;overflow-x:clip}
         <div class="form-group"><label class="form-label">Personne référente</label><input class="form-input" id="cl-ref" type="text" placeholder="ex: Marie Dupont"></div>
       </div>
       <div class="form-row single">
-        <div class="form-group"><label class="form-label">@ Emails de reconnaissance (séparés par virgule) — le + fiable</label><input class="form-input" id="cl-emails" type="text" placeholder="marie@mairie.fr, compta@mairie.fr"></div>
+        <div class="form-group"><label class="form-label">📧 Emails de reconnaissance (séparés par virgule) — le + fiable</label><input class="form-input" id="cl-emails" type="text" placeholder="marie@mairie.fr, compta@mairie.fr"></div>
       </div>
       <div class="form-row single">
         <div class="form-group"><label class="form-label">Aa Autres noms / variantes d'écriture (1 par ligne ou séparés par virgule)</label><textarea class="form-textarea" id="cl-aliases" style="min-height:46px;" placeholder="Mairie de Cannes&#10;Ville de Cannes&#10;Commune de Cannes"></textarea></div>
       </div>
       <div class="form-row">
-        <div class="form-group"><label class="form-label">○ Remise globale (%)</label><input class="form-input" id="cl-discount" type="number" min="0" max="100" step="1" value="0" placeholder="0" oninput="updateClientPricingTotals()"></div>
-        <div class="form-group"><label class="form-label">→ Frais de livraison (€)</label><input class="form-input" id="cl-delivery-fee" type="number" min="0" step="1" value="0" placeholder="0"></div>
+        <div class="form-group"><label class="form-label">🎁 Remise globale (%)</label><input class="form-input" id="cl-discount" type="number" min="0" max="100" step="1" value="0" placeholder="0" oninput="updateClientPricingTotals()"></div>
+        <div class="form-group"><label class="form-label">🚚 Frais de livraison (€)</label><input class="form-input" id="cl-delivery-fee" type="number" min="0" step="1" value="0" placeholder="0"></div>
       </div>
       <div class="form-row single">
-        <div class="form-group"><label class="form-label">Note interne (optionnel)</label><input class="form-input" id="cl-note" type="text" placeholder="ex: Toujours -20%, bonbonnes offertes..."></div>
+        <div class="form-group"><label class="form-label">📝 Note interne (optionnel)</label><input class="form-input" id="cl-note" type="text" placeholder="ex: Toujours -20%, bonbonnes offertes..."></div>
       </div>
 
       <div class="form-section-title" style="display:flex;justify-content:space-between;align-items:center;">
-        <span>€ Tarifs personnalisés par produit</span>
+        <span>💶 Tarifs personnalisés par produit</span>
         <button class="btn-xs" type="button" onclick="fillClientFromBase()" title="Repartir des tarifs de base">Copier le tarif de base</button>
       </div>
       <div style="font-size:11px;color:var(--text3);margin-bottom:10px;">Laisse vide pour utiliser le tarif de base. La remise globale s'applique en plus, à la fin.</div>
@@ -1024,17 +1044,17 @@ html,body{max-width:100%;overflow-x:clip}
 <!-- MODAL TARIF DE BASE -->
 <div class="overlay" id="base-pricing-modal-overlay" style="display:none" onclick="if(event.target===this)closeBasePricingModal()">
   <div class="modal" style="width:560px;">
-    <div class="modal-head"><span class="modal-title">○ Grille tarifaire de base</span><button class="modal-close" onclick="closeBasePricingModal()">×</button></div>
+    <div class="modal-head"><span class="modal-title">🏷️ Grille tarifaire de base</span><button class="modal-close" onclick="closeBasePricingModal()">✕</button></div>
     <div class="modal-body">
       <div style="font-size:12px;color:var(--text2);margin-bottom:14px;">Définis le prix unitaire par défaut de chaque produit. Ces tarifs servent à calculer automatiquement les devis des clients sans tarif personnalisé.</div>
       <div class="form-row single" style="margin-bottom:14px;">
-        <div class="form-group"><label class="form-label">→ Frais de livraison par défaut (€)</label><input class="form-input" id="base-delivery-fee" type="number" min="0" step="1" value="0"></div>
+        <div class="form-group"><label class="form-label">🚚 Frais de livraison par défaut (€)</label><input class="form-input" id="base-delivery-fee" type="number" min="0" step="1" value="0"></div>
       </div>
       <div id="base-pricing-rows"></div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-ghost" onclick="closeBasePricingModal()">Annuler</button>
-      <button class="btn btn-primary" onclick="saveBasePricing()">▪ Enregistrer la grille</button>
+      <button class="btn btn-primary" onclick="saveBasePricing()">💾 Enregistrer la grille</button>
     </div>
   </div>
 </div>
@@ -1042,14 +1062,14 @@ html,body{max-width:100%;overflow-x:clip}
 <!-- MODAL DEVIS -->
 <div class="overlay" id="quote-modal-overlay" style="display:none" onclick="if(event.target===this)closeQuoteModal()">
   <div class="modal" style="width:660px;">
-    <div class="modal-head"><span class="modal-title" id="quote-modal-title">@ Devis</span><button class="modal-close" onclick="closeQuoteModal()">×</button></div>
+    <div class="modal-head"><span class="modal-title" id="quote-modal-title">📨 Devis</span><button class="modal-close" onclick="closeQuoteModal()">✕</button></div>
     <div class="modal-body">
       <div id="quote-profile-banner" class="quote-banner"></div>
       <div class="quote-meta-grid">
-        <div class="form-group"><label class="form-label">▪ Validité du devis (jours)</label><input class="form-input" id="q-validity" type="number" min="1" step="1" value="15" oninput="recalcQuoteModal()"></div>
-        <div class="form-group"><label class="form-label">@ Email du client (destinataire)</label><input class="form-input" id="q-email" type="email" placeholder="client@email.com"></div>
+        <div class="form-group"><label class="form-label">📅 Validité du devis (jours)</label><input class="form-input" id="q-validity" type="number" min="1" step="1" value="15" oninput="recalcQuoteModal()"></div>
+        <div class="form-group"><label class="form-label">📧 Email du client (destinataire)</label><input class="form-input" id="q-email" type="email" placeholder="client@email.com"></div>
       </div>
-      <div class="form-section-title">≡ Détail du devis <span style="font-weight:400;color:var(--text3);text-transform:none;letter-spacing:0;">— modifie les prix unitaires si besoin</span></div>
+      <div class="form-section-title">🧾 Détail du devis <span style="font-weight:400;color:var(--text3);text-transform:none;letter-spacing:0;">— modifie les prix unitaires si besoin</span></div>
       <div id="quote-lines"></div>
       <div class="quote-totals">
         <div class="quote-tot-row"><span>Sous-total</span><span id="q-subtotal">0 €</span></div>
@@ -1058,20 +1078,20 @@ html,body{max-width:100%;overflow-x:clip}
           <span id="q-discount-amt" style="color:var(--green2)">−0 €</span>
         </div>
         <div class="quote-tot-row">
-          <span>→ Frais de livraison <input class="quote-inline-input" id="q-delivery" type="number" min="0" step="1" value="0" oninput="recalcQuoteModal()"> €</span>
+          <span>🚚 Frais de livraison <input class="quote-inline-input" id="q-delivery" type="number" min="0" step="1" value="0" oninput="recalcQuoteModal()"> €</span>
           <span id="q-delivery-disp">0 €</span>
         </div>
         <div class="quote-tot-row total"><span>TOTAL</span><span id="q-total">0 €</span></div>
       </div>
       <div class="form-row single" style="margin-top:14px;">
-        <div class="form-group"><label class="form-label">Message d'introduction (modifiable)</label><textarea class="form-textarea" id="q-intro" style="min-height:60px;"></textarea></div>
+        <div class="form-group"><label class="form-label">✏️ Message d'introduction (modifiable)</label><textarea class="form-textarea" id="q-intro" style="min-height:60px;"></textarea></div>
       </div>
       <div id="quote-sent-info" style="display:none;font-size:12px;color:var(--green2);margin-top:8px;"></div>
     </div>
     <div class="modal-footer" style="flex-wrap:wrap;">
       <button class="btn btn-ghost" onclick="closeQuoteModal()">Fermer</button>
-      <button class="btn btn-ghost" onclick="saveQuoteOnly()">▪ Enregistrer (sans envoyer)</button>
-      <button class="btn btn-gold" id="quote-send-btn" onclick="sendQuote()">@ Envoyer le devis au client</button>
+      <button class="btn btn-ghost" onclick="saveQuoteOnly()">💾 Enregistrer (sans envoyer)</button>
+      <button class="btn btn-gold" id="quote-send-btn" onclick="sendQuote()">📨 Envoyer le devis au client</button>
     </div>
   </div>
 </div>
@@ -1079,14 +1099,14 @@ html,body{max-width:100%;overflow-x:clip}
 <!-- MODAL DEVIS / FACTURE DE COMMANDE -->
 <div class="overlay" id="oq-overlay" style="display:none" onclick="if(event.target===this)closeOrderQuote()">
   <div class="modal oq-modal">
-    <div class="modal-head"><span class="modal-title" id="oq-title">Devis</span><button class="modal-close" onclick="closeOrderQuote()">×</button></div>
+    <div class="modal-head"><span class="modal-title" id="oq-title">Devis</span><button class="modal-close" onclick="closeOrderQuote()">✕</button></div>
     <div class="modal-body" id="oq-body"></div>
     <div class="modal-footer" style="flex-wrap:wrap;">
       <button class="btn btn-ghost" onclick="closeOrderQuote()">Fermer</button>
-      <button class="btn btn-ghost" onclick="oqSave()">Enregistrer</button>
-      <button class="btn btn-ghost" onclick="oqEmail()">Ouvrir l’e-mail</button>
-      <button class="btn btn-ghost" onclick="oqMarkSent()">Marquer envoyé</button>
-      <button class="btn btn-gold" onclick="oqPdf()">PDF / Imprimer</button>
+      <button class="btn btn-ghost" onclick="oqSave()">💾 Enregistrer</button>
+      <button class="btn btn-ghost" onclick="oqEmail()">✉️ Ouvrir l’e-mail</button>
+      <button class="btn btn-ghost" onclick="oqMarkSent()">✅ Marquer envoyé</button>
+      <button class="btn btn-gold" onclick="oqPdf()">📄 PDF / Imprimer</button>
     </div>
   </div>
 </div>
@@ -1094,24 +1114,24 @@ html,body{max-width:100%;overflow-x:clip}
 <!-- MODAL CATALOGUE PRODUIT -->
 <div class="overlay" id="cat-modal-overlay" style="display:none" onclick="if(event.target===this)closeCatModal()">
   <div class="modal" style="width:480px;">
-    <div class="modal-head"><span class="modal-title" id="cat-modal-title">Nouveau produit</span><button class="modal-close" onclick="closeCatModal()">×</button></div>
+    <div class="modal-head"><span class="modal-title" id="cat-modal-title">Nouveau produit</span><button class="modal-close" onclick="closeCatModal()">✕</button></div>
     <div class="modal-body">
       <div class="form-row">
         <div class="form-group"><label class="form-label">Nom du produit *</label><input class="form-input" id="cp-label" type="text" placeholder="ex: Nespresso Gemini 220"></div>
-        <div class="form-group"><label class="form-label">Symbole *</label><input class="form-input" id="cp-icon" type="text" placeholder="●" style="font-size:20px;text-align:center;" maxlength="4"></div>
+        <div class="form-group"><label class="form-label">Icône (emoji) *</label><input class="form-input" id="cp-icon" type="text" placeholder="☕" style="font-size:20px;text-align:center;" maxlength="4"></div>
       </div>
       <div class="form-row">
         <div class="form-group">
           <label class="form-label">Catégorie *</label>
           <select class="form-select" id="cp-cat" onchange="toggleCustomCat()">
-            <option value="eau">○ Eau & Boissons</option>
-            <option value="cafe">● Machines Café (capsules)</option>
-            <option value="grains">● Café Grains</option>
-            <option value="frigo">□ Réfrigération</option>
-            <option value="mobilier">□ Mobilier</option>
-            <option value="ventil">○ Ventilation</option>
-            <option value="autre">■ Autre</option>
-            <option value="__new__">Créer une nouvelle catégorie...</option>
+            <option value="eau">💧 Eau & Boissons</option>
+            <option value="cafe">☕ Machines Café (capsules)</option>
+            <option value="grains">🌰 Café Grains</option>
+            <option value="frigo">🧊 Réfrigération</option>
+            <option value="mobilier">🪑 Mobilier</option>
+            <option value="ventil">🌀 Ventilation</option>
+            <option value="autre">📦 Autre</option>
+            <option value="__new__">✏️ Créer une nouvelle catégorie...</option>
           </select>
           <input class="form-input" id="cp-cat-custom" type="text" placeholder="Nom de la nouvelle catégorie" style="display:none;margin-top:6px;" oninput="applyCustomCat()">
         </div>
@@ -1133,8 +1153,8 @@ html,body{max-width:100%;overflow-x:clip}
       <div class="form-row">
         <div class="form-group"><label class="form-label">Statut</label>
           <select class="form-select" id="cp-active">
-            <option value="1">✓ Actif — visible partout</option>
-            <option value="0">× Inactif — masqué (conservé)</option>
+            <option value="1">✅ Actif — visible partout</option>
+            <option value="0">🚫 Inactif — masqué (conservé)</option>
           </select>
         </div>
         <div class="form-group" id="cp-id-group"><label class="form-label">ID technique (auto)</label><input class="form-input" id="cp-id" type="text" placeholder="généré automatiquement" style="color:var(--text3);" readonly></div>
@@ -1150,17 +1170,17 @@ html,body{max-width:100%;overflow-x:clip}
 <!-- MODAL EVENT -->
 <div class="overlay" id="modal-overlay" style="display:none" onclick="if(event.target===this)closeModal()">
   <div class="modal">
-    <div class="modal-head"><span class="modal-title" id="modal-title-text">Nouvel événement</span><button class="modal-close" onclick="closeModal()">×</button></div>
+    <div class="modal-head"><span class="modal-title" id="modal-title-text">Nouvel événement</span><button class="modal-close" onclick="closeModal()">✕</button></div>
     <div class="modal-body">
       <div class="form-row"><div class="form-group"><label class="form-label">Client / Société *</label><input class="form-input" id="m-client" type="text" placeholder="Groupe Publicis" list="dl-clients" oninput="onClientInput()" autocomplete="off"></div><div class="form-group"><label class="form-label">Contact</label><input class="form-input" id="m-contact" type="text" placeholder="email ou tél." list="dl-contacts" autocomplete="off"></div></div>
       <div class="form-row"><div class="form-group"><label class="form-label">Nom du salon / événement *</label><input class="form-input" id="m-salon" type="text" placeholder="Festival de Cannes" list="dl-salons" autocomplete="off"></div><div class="form-group"><label class="form-label">Type d'événement</label><select class="form-select" id="m-type"><option>Festival / Cinéma</option><option>Salon professionnel</option><option>Conférence / Congrès</option><option>Sportif</option><option>Corporate / Entreprise</option><option>Autre</option></select></div></div>
       <div class="form-row"><div class="form-group"><label class="form-label">Stand(s) *</label><input class="form-input" id="m-stand" type="text" placeholder="Stand B12 - Palais"></div><div class="form-group"><label class="form-label">Ville / Lieu</label><input class="form-input" id="m-lieu" type="text" placeholder="Cannes" list="dl-lieux" autocomplete="off"></div></div>
-      <div class="form-row single"><div class="form-group"><label class="form-label">● Adresse de livraison</label><textarea class="form-textarea" id="m-delivery-address" placeholder="Adresse complète, bâtiment, hall, accès, code..." style="min-height:46px;"></textarea></div></div>
-      <div class="form-row"><div class="form-group"><label class="form-label">◦ Contact sur place</label><input class="form-input" id="m-onsite-name" type="text" placeholder="Nom du contact à appeler"></div><div class="form-group"><label class="form-label">Tél. sur place</label><input class="form-input" id="m-onsite-phone" type="tel" placeholder="+33 6 ..."></div></div>
-      <div class="form-row"><div class="form-group"><label class="form-label">■ Date de montage *</label><input class="form-input" id="m-start" type="date" onchange="if(!document.getElementById('m-end').value)document.getElementById('m-end').value=this.value"></div><div class="form-group"><label class="form-label">→ Retour matériel *</label><input class="form-input" id="m-end" type="date"></div></div>
-      <div class="form-row"><div class="form-group"><label class="form-label">Statut</label><select class="form-select" id="m-status"><option value="devis_a_envoyer">@ Devis à envoyer</option><option value="a_livrer">→ À livrer</option><option value="livré">✓ Livré</option><option value="attente_facturation">≡ À facturer</option><option value="non_payé">▪ Non payé</option><option value="payé">€ Payé</option></select></div><div class="form-group"><label class="form-label">Notes internes</label><input class="form-input" id="m-notes" type="text" placeholder="Accès, horaires..."></div></div>
-      <div class="form-row"><div class="form-group"><label class="form-label">€ Montant facturé (€)</label><input class="form-input" id="m-amount" type="number" min="0" step="0.01" placeholder="ex: 850"></div><div class="form-group"><label class="form-label">Paiement</label><select class="form-select" id="m-paid"><option value="">▪ Non payé</option><option value="1">✓ Payé</option></select></div></div>
-      <div class="form-section-title">■ Matériel loué</div>
+      <div class="form-row single"><div class="form-group"><label class="form-label">📍 Adresse de livraison</label><textarea class="form-textarea" id="m-delivery-address" placeholder="Adresse complète, bâtiment, hall, accès, code..." style="min-height:46px;"></textarea></div></div>
+      <div class="form-row"><div class="form-group"><label class="form-label">👤 Contact sur place</label><input class="form-input" id="m-onsite-name" type="text" placeholder="Nom du contact à appeler"></div><div class="form-group"><label class="form-label">📞 Tél. sur place</label><input class="form-input" id="m-onsite-phone" type="tel" placeholder="+33 6 ..."></div></div>
+      <div class="form-row"><div class="form-group"><label class="form-label">📦 Date de montage *</label><input class="form-input" id="m-start" type="date" onchange="if(!document.getElementById('m-end').value)document.getElementById('m-end').value=this.value"></div><div class="form-group"><label class="form-label">📤 Retour matériel *</label><input class="form-input" id="m-end" type="date"></div></div>
+      <div class="form-row"><div class="form-group"><label class="form-label">Statut</label><select class="form-select" id="m-status"><option value="devis_a_envoyer">📨 Devis à envoyer</option><option value="a_livrer">🚚 À livrer</option><option value="livré">✅ Livré</option><option value="attente_facturation">🧾 À facturer</option><option value="non_payé">⏳ Non payé</option><option value="payé">💶 Payé</option></select></div><div class="form-group"><label class="form-label">Notes internes</label><input class="form-input" id="m-notes" type="text" placeholder="Accès, horaires..."></div></div>
+      <div class="form-row"><div class="form-group"><label class="form-label">💶 Montant facturé (€)</label><input class="form-input" id="m-amount" type="number" min="0" step="0.01" placeholder="ex: 850"></div><div class="form-group"><label class="form-label">Paiement</label><select class="form-select" id="m-paid"><option value="">⏳ Non payé</option><option value="1">✅ Payé</option></select></div></div>
+      <div class="form-section-title">📦 Matériel loué</div>
       <div class="mat-grid" id="modal-mat-grid"></div>
       <datalist id="dl-clients"></datalist>
       <datalist id="dl-contacts"></datalist>
@@ -1175,8 +1195,8 @@ html,body{max-width:100%;overflow-x:clip}
 <div class="overlay" id="invoice-modal-overlay" style="display:none" onclick="if(event.target===this)closeInvoiceModal()">
   <div class="modal" style="width:680px;max-height:92vh;">
     <div class="modal-head">
-      <span class="modal-title">▪ Générer une facture</span>
-      <button class="modal-close" onclick="closeInvoiceModal()">×</button>
+      <span class="modal-title">📄 Générer une facture</span>
+      <button class="modal-close" onclick="closeInvoiceModal()">✕</button>
     </div>
     <div class="modal-body">
 
@@ -1200,7 +1220,7 @@ html,body{max-width:100%;overflow-x:clip}
       </div>
       <div class="form-row single">
         <div class="form-group">
-          <label class="form-label">◦ Intervenant (chacun sa fiche & sa numérotation)</label>
+          <label class="form-label">👤 Intervenant (chacun sa fiche & sa numérotation)</label>
           <input class="form-input" id="inv-worker" list="inv-worker-list" placeholder="ex: Soane" oninput="onInvoiceWorkerChange()" autocomplete="off">
           <datalist id="inv-worker-list"></datalist>
         </div>
@@ -1318,8 +1338,8 @@ html,body{max-width:100%;overflow-x:clip}
     </div>
     <div class="modal-footer" style="flex-wrap:wrap;gap:8px;">
       <button class="btn btn-ghost" onclick="closeInvoiceModal()">Annuler</button>
-      <button class="btn btn-ghost" onclick="saveInvoiceConfig();showToast('Config sauvegardée ✓','success')">▪ Sauvegarder la config</button>
-      <button class="btn btn-gold" onclick="generateInvoice()">▪ Générer la facture (PDF)</button>
+      <button class="btn btn-ghost" onclick="saveInvoiceConfig();showToast('Config sauvegardée ✓','success')">💾 Sauvegarder la config</button>
+      <button class="btn btn-gold" onclick="generateInvoice()">📄 Générer la facture (PDF)</button>
     </div>
   </div>
 </div>
@@ -1338,38 +1358,38 @@ html,body{max-width:100%;overflow-x:clip}
 // ══════════════════════════════════════════════════════
 const STOCK_META = [
   // ── Fontaines & eau ──
-  {id:'fontaine_eau',  label:'Fontaine à eau',         icon:'○', color:'#0ea5e9', cat:'eau'},
-  {id:'bonbonne',      label:'Bonbonnes',               icon:'○', color:'#0369a1', cat:'eau'},
-  {id:'gobelet',       label:'Gobelets (lot 50)',        icon:'▼', color:'#38bdf8', cat:'eau'},
+  {id:'fontaine_eau',  label:'Fontaine à eau',         icon:'💧', color:'#0ea5e9', cat:'eau'},
+  {id:'bonbonne',      label:'Bonbonnes',               icon:'🫙', color:'#0369a1', cat:'eau'},
+  {id:'gobelet',       label:'Gobelets (lot 50)',        icon:'🥤', color:'#38bdf8', cat:'eau'},
   // ── Machines café capsules ──
-  {id:'nespresso',     label:'Nespresso Pro 150',          icon:'●', color:'#8b5cf6', cat:'cafe'},
-  {id:'nespresso_g220',label:'Nespresso Gemini 220 ★',  icon:'●', color:'#a855f7', cat:'cafe'},
-  {id:'nespresso_g200',label:'Nespresso Gemini 200',    icon:'●', color:'#c084fc', cat:'cafe'},
-  {id:'covim',         label:'Machine Simply Pro 150',            icon:'●', color:'#7c3aed', cat:'cafe'},
-  {id:'lavazza',       label:'Machine Lavazza',          icon:'●', color:'#6d28d9', cat:'cafe'},
+  {id:'nespresso',     label:'Nespresso Pro 150',          icon:'☕', color:'#8b5cf6', cat:'cafe'},
+  {id:'nespresso_g220',label:'Nespresso Gemini 220 ★',  icon:'☕', color:'#a855f7', cat:'cafe'},
+  {id:'nespresso_g200',label:'Nespresso Gemini 200',    icon:'☕', color:'#c084fc', cat:'cafe'},
+  {id:'covim',         label:'Machine Simply Pro 150',            icon:'☕', color:'#7c3aed', cat:'cafe'},
+  {id:'lavazza',       label:'Machine Lavazza',          icon:'☕', color:'#6d28d9', cat:'cafe'},
   // ── Machines café grains ──
-  {id:'machine_grains',label:'Machine Café Grains',     icon:'≡', color:'#92400e', cat:'grains'},
-  {id:'cafe_grains',   label:'Café Grains (kg)',         icon:'●', color:'#a16207', cat:'grains'},
+  {id:'machine_grains',label:'Machine Café Grains',     icon:'⚙️', color:'#92400e', cat:'grains'},
+  {id:'cafe_grains',   label:'Café Grains (kg)',         icon:'🌰', color:'#a16207', cat:'grains'},
   // ── Consommables café ──
-  {id:'cafe_pods',     label:'Café Pods (boîte 50)',     icon:'■', color:'#f59e0b', cat:'cafe'},
+  {id:'cafe_pods',     label:'Café Pods (boîte 50)',     icon:'📦', color:'#f59e0b', cat:'cafe'},
   // ── Réfrigérateurs ──
-  {id:'frigo_petit',   label:'Frigo 50L',                icon:'□', color:'#14b8a6', cat:'frigo'},
-  {id:'frigo_grand',   label:'Frigo 200L',               icon:'□', color:'#0d9488', cat:'frigo'},
+  {id:'frigo_petit',   label:'Frigo 50L',                icon:'🧊', color:'#14b8a6', cat:'frigo'},
+  {id:'frigo_grand',   label:'Frigo 200L',               icon:'🧊', color:'#0d9488', cat:'frigo'},
   // ── Mobilier ──
-  {id:'table_pliante', label:'Tables pliantes',          icon:'□', color:'#64748b', cat:'mobilier'},
-  {id:'chaise_pliante',label:'Chaises pliantes',         icon:'□', color:'#475569', cat:'mobilier'},
+  {id:'table_pliante', label:'Tables pliantes',          icon:'🪑', color:'#64748b', cat:'mobilier'},
+  {id:'chaise_pliante',label:'Chaises pliantes',         icon:'🪑', color:'#475569', cat:'mobilier'},
   // ── Ventilation ──
-  {id:'ventilateur',   label:'Ventilateurs',             icon:'○', color:'#0891b2', cat:'ventil'},
+  {id:'ventilateur',   label:'Ventilateurs',             icon:'🌀', color:'#0891b2', cat:'ventil'},
 ];
 const EV_COLORS = ['c1','c2','c3','c4','c5','c6','c7','c8'];
 // Workflow de statuts orienté devis → facturation → paiement
 const STATUSES = [
-  {id:'devis_a_envoyer',     label:'Devis à envoyer',  badge:'badge-purple', card:'devis',    icon:'@'},
-  {id:'a_livrer',            label:'À livrer',         badge:'badge-blue',   card:'alivrer',  icon:'→'},
-  {id:'livré',               label:'Livré',            badge:'badge-gold',   card:'livre',    icon:'✓'},
-  {id:'attente_facturation', label:'À facturer',       badge:'badge-orange', card:'attente',  icon:'≡'},
-  {id:'non_payé',            label:'Non payé',         badge:'badge-red',    card:'nonpaye',  icon:'▪'},
-  {id:'payé',                label:'Payé',             badge:'badge-green',  card:'paye',     icon:'€'},
+  {id:'devis_a_envoyer',     label:'Devis à envoyer',  badge:'badge-purple', card:'devis',    icon:'📨'},
+  {id:'a_livrer',            label:'À livrer',         badge:'badge-blue',   card:'alivrer',  icon:'🚚'},
+  {id:'livré',               label:'Livré',            badge:'badge-gold',   card:'livre',    icon:'✅'},
+  {id:'attente_facturation', label:'À facturer',       badge:'badge-orange', card:'attente',  icon:'🧾'},
+  {id:'non_payé',            label:'Non payé',         badge:'badge-red',    card:'nonpaye',  icon:'⏳'},
+  {id:'payé',                label:'Payé',             badge:'badge-green',  card:'paye',     icon:'💶'},
 ];
 const STATUS_MAP = {}; STATUSES.forEach(s=>STATUS_MAP[s.id]=s);
 // Convertit les anciens statuts vers les nouveaux (non destructif, à la lecture)
@@ -1505,12 +1525,12 @@ function startRealtime(){
         if(!old){
           const isForm = ev.origin==='formulaire' || ev.source==='formulaire';
           if(isForm && notifPrefs.form){
-            if(ev.orderId){ if(window._notifiedOrders[ev.orderId]) return; window._notifiedOrders[ev.orderId]=1; pushNotif('≡','Nouvelle commande client',`${ev.organizer||ev.client} — ${ev.salon} · ${ev.clientCount||1} client(s)`,'form'); }
-            else pushNotif('≡','Nouveau formulaire client',`${ev.client} — ${ev.salon} (${formatDate(ev.start)} → ${formatDate(ev.end)})`,'form');
-            // @ L'email "formulaire" est envoyé directement par formulaire.html (fiable même dashboard fermé)
+            if(ev.orderId){ if(window._notifiedOrders[ev.orderId]) return; window._notifiedOrders[ev.orderId]=1; pushNotif('📋','Nouvelle commande client',`${ev.organizer||ev.client} — ${ev.salon} · ${ev.clientCount||1} client(s)`,'form'); }
+            else pushNotif('📋','Nouveau formulaire client',`${ev.client} — ${ev.salon} (${formatDate(ev.start)} → ${formatDate(ev.end)})`,'form');
+            // 📧 L'email "formulaire" est envoyé directement par formulaire.html (fiable même dashboard fermé)
           } else if(!isForm && notifPrefs.new){
-            pushNotif('+','Nouvel événement',`${ev.client} — ${ev.salon} ajouté`,'new');
-            // @ L'email "nouvel événement" est envoyé par saveEvent() (au moment de la création)
+            pushNotif('➕','Nouvel événement',`${ev.client} — ${ev.salon} ajouté`,'new');
+            // 📧 L'email "nouvel événement" est envoyé par saveEvent() (au moment de la création)
           }
         } else {
           const changed = JSON.stringify(old) !== JSON.stringify(ev);
@@ -1518,15 +1538,15 @@ function startRealtime(){
             if(ev.status !== old.status){
               const msg = `${ev.client} — statut : "${statusLabel(old.status)}" → "${statusLabel(ev.status)}"`;
               if(normStatus(ev.status)==='payé' && notifPrefs.rendu){
-                pushNotif('€','Événement payé',msg,'rendu');
-                // @ L'email "payé" est envoyé par quickStatus()/saveEvent()
+                pushNotif('💶','Événement payé',msg,'rendu');
+                // 📧 L'email "payé" est envoyé par quickStatus()/saveEvent()
               } else if(normStatus(ev.status)==='a_livrer' && normStatus(old.status)==='devis_a_envoyer'){
-                pushNotif('@','Devis envoyé · à livrer',msg,'edit');
+                pushNotif('📨','Devis envoyé · à livrer',msg,'edit');
               } else if(notifPrefs.edit){
-                pushNotif('•','Événement modifié',msg,'edit');
+                pushNotif('✏️','Événement modifié',msg,'edit');
               }
             } else if(notifPrefs.edit){
-              pushNotif('•','Événement modifié',`${ev.client} — ${ev.salon} mis à jour`,'edit');
+              pushNotif('✏️','Événement modifié',`${ev.client} — ${ev.salon} mis à jour`,'edit');
             }
           }
         }
@@ -1534,7 +1554,7 @@ function startRealtime(){
       // Détection supprimés
       Object.keys(prevEventsSnapshot).forEach(id=>{
         if(!newEvs.find(e=>e.id===id) && notifPrefs.edit){
-          pushNotif('×','Événement supprimé',`${prevEventsSnapshot[id].client} — ${prevEventsSnapshot[id].salon}`,'edit');
+          pushNotif('🗑️','Événement supprimé',`${prevEventsSnapshot[id].client} — ${prevEventsSnapshot[id].salon}`,'edit');
         }
       });
     }
@@ -1732,20 +1752,20 @@ function renderQueueStatus(){
   const box=document.getElementById('queue-status-box'); if(!box) return;
   const n=offlineQueue.length;
   if(n===0){
-    box.innerHTML='<div style="padding:10px 14px;border-radius:8px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:var(--green2);font-size:13px;">✓ Tout est synchronisé — aucune modification en attente.</div>';
+    box.innerHTML='<div style="padding:10px 14px;border-radius:8px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:var(--green2);font-size:13px;">✅ Tout est synchronisé — aucune modification en attente.</div>';
     return;
   }
   const online = fbOnline;
   box.innerHTML=`<div style="padding:10px 14px;border-radius:8px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);color:var(--gold2);font-size:13px;">
-    ${online?'•':'×'} <strong>${n}</strong> modification(s) en attente d'envoi${online?' — envoi en cours…':' (seront envoyées dès le retour de la connexion)'}.
+    ${online?'🔄':'📴'} <strong>${n}</strong> modification(s) en attente d'envoi${online?' — envoi en cours…':' (seront envoyées dès le retour de la connexion)'}.
     ${online?`<button class="btn btn-ghost" style="margin-top:8px;font-size:12px;padding:5px 12px;" onclick="flushOfflineQueue()">Réessayer maintenant</button>`:''}
   </div>`;
 }
 function renderFbStatus(){
   const box=document.getElementById('fb-status-box');if(!box)return;
   box.innerHTML=fbReady
-    ?`<div style="padding:10px 14px;border-radius:8px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:var(--green2);font-size:12px;margin-bottom:12px;">✓ Firebase connecté — synchronisation temps réel active</div>`
-    :`<div style="padding:10px 14px;border-radius:8px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3);color:var(--gold2);font-size:12px;margin-bottom:12px;">▲ Mode local — renseigne <strong>firebase-config.js</strong> pour activer le partage temps réel</div>`;
+    ?`<div style="padding:10px 14px;border-radius:8px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:var(--green2);font-size:12px;margin-bottom:12px;">✅ Firebase connecté — synchronisation temps réel active</div>`
+    :`<div style="padding:10px 14px;border-radius:8px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3);color:var(--gold2);font-size:12px;margin-bottom:12px;">⚠️ Mode local — renseigne <strong>firebase-config.js</strong> pour activer le partage temps réel</div>`;
 }
 function copyFormLink(){
   const link=(location.origin+location.pathname).replace(/[^\/]*$/,'')+'formulaire.html';
@@ -1797,8 +1817,8 @@ function checkStockAlerts(){
     const critical = (pct <= 0.15 && avail >= 0 && total > 0);
     if(critical && !_stockAlerted[si.id]){
       _stockAlerted[si.id] = true;
-      pushNotif('▲','Stock critique',`${si.label} : seulement ${avail} unité(s) disponible(s) sur ${total}`,'stock');
-      sendEmailBoth('▲ Stock critique — '+si.label, `Le stock de « ${si.label} » est CRITIQUE.\n\n▪ Disponible : ${avail} sur ${total}\n■ Actuellement en location : ${(locked[si.id]||0)}\n\n→ Pense à réapprovisionner ou à vérifier les locations en cours.`);
+      pushNotif('⚠️','Stock critique',`${si.label} : seulement ${avail} unité(s) disponible(s) sur ${total}`,'stock');
+      sendEmailBoth('⚠️ Stock critique — '+si.label, `Le stock de « ${si.label} » est CRITIQUE.\n\n📊 Disponible : ${avail} sur ${total}\n📦 Actuellement en location : ${(locked[si.id]||0)}\n\n➡️ Pense à réapprovisionner ou à vérifier les locations en cours.`);
     } else if(!critical && _stockAlerted[si.id]){
       // l'article est repassé au-dessus du seuil : on réarme l'alerte
       _stockAlerted[si.id] = false;
@@ -1846,7 +1866,7 @@ function renderNotifHistory(){
 }
 function renderActivityList(){
   const el = document.getElementById('activity-list');
-  if(!activityLog.length){el.innerHTML='<div class="empty"><div class="empty-icon">≡</div><div class="empty-text">Aucune activité enregistrée</div></div>';return;}
+  if(!activityLog.length){el.innerHTML='<div class="empty"><div class="empty-icon">📋</div><div class="empty-text">Aucune activité enregistrée</div></div>';return;}
   el.innerHTML = activityLog.map(a=>`
     <div class="activity-item${a.read?'':' unread'}">
       <span class="activity-ico">${ICO(a.icon)}</span>
@@ -1895,7 +1915,7 @@ function requestPush(){
   Notification.requestPermission().then(p=>{
     if(p==='granted'){
       const btn=document.getElementById('push-btn');
-      if(btn){btn.textContent='✓ Notifications push activées';btn.classList.add('active');}
+      if(btn){btn.textContent='✅ Notifications push activées';btn.classList.add('active');}
       showNativeNotification('Notifications activées','Vous recevrez désormais les alertes.');
       showToast('Notifications push activées ✓','success');
     } else showToast('Permission refusée — activez-la dans les réglages du navigateur','error');
@@ -1949,28 +1969,28 @@ function emMaterial(ev){
 }
 function emEventDetails(ev){
   return [
-    `▪ Client : ${ev.client||'—'}`,
-    ev.organizer ? `◦ Organisateur : ${ev.organizer} (commande ${ev.orderId||'—'}, client ${ev.clientIndex||'?'}/${ev.clientCount||'?'})` : null,
-    `Contact : ${ev.contact||'—'}`,
-    `■ Salon / événement : ${ev.salon||'—'}`,
-    `□ Stand : ${ev.stand||'—'}`,
-    `● Lieu : ${ev.lieu||'—'}`,
-    ev.deliveryAddress ? `→ Livraison : ${ev.deliveryAddress}` : null,
-    (ev.onSiteName||ev.onSitePhone) ? `◦ Contact sur place : ${ev.onSiteName||'—'}${ev.onSitePhone?' / '+ev.onSitePhone:''}` : null,
-    `○ Type : ${ev.type||'—'}`,
-    `■ Montage : ${emFmtDate(ev.start)}`,
-    `→ Retour : ${emFmtDate(ev.end)}`,
-    `● Statut : ${statusLabel(ev.status)}`,
-    `● Matériel :\n${emMaterial(ev)}`,
+    `🏢 Client : ${ev.client||'—'}`,
+    ev.organizer ? `🧑‍💼 Organisateur : ${ev.organizer} (commande ${ev.orderId||'—'}, client ${ev.clientIndex||'?'}/${ev.clientCount||'?'})` : null,
+    `📞 Contact : ${ev.contact||'—'}`,
+    `🎪 Salon / événement : ${ev.salon||'—'}`,
+    `🪧 Stand : ${ev.stand||'—'}`,
+    `📍 Lieu : ${ev.lieu||'—'}`,
+    ev.deliveryAddress ? `🚚 Livraison : ${ev.deliveryAddress}` : null,
+    (ev.onSiteName||ev.onSitePhone) ? `👤 Contact sur place : ${ev.onSiteName||'—'}${ev.onSitePhone?' / '+ev.onSitePhone:''}` : null,
+    `🏷️ Type : ${ev.type||'—'}`,
+    `📦 Montage : ${emFmtDate(ev.start)}`,
+    `📤 Retour : ${emFmtDate(ev.end)}`,
+    `🚦 Statut : ${statusLabel(ev.status)}`,
+    `☕ Matériel :\n${emMaterial(ev)}`,
     ev.restock ? `Réassort ×${ev.restock.count||1} le ${emFmtDate(ev.restock.date)}` : null,
-    ev.notes ? `Notes : ${ev.notes}` : null
+    ev.notes ? `📝 Notes : ${ev.notes}` : null
   ].filter(Boolean).join('\n');
 }
 
 async function testEmail(){
   if(!ejsCfg.pubkey){showToast('Configurez d\'abord EmailJS','error');return;}
-  const msg = 'Ceci est un email de test envoyé depuis votre dashboard Events Café.\n\nSi vous recevez cet email, la configuration est correcte ✓';
-  await sendEmailBoth('○ Test de notification', msg);
+  const msg = 'Ceci est un email de test envoyé depuis votre dashboard Events Café.\n\nSi vous recevez cet email, la configuration est correcte ✅';
+  await sendEmailBoth('🧪 Test de notification', msg);
   showToast('Emails de test envoyés','success');
 }
 
@@ -1985,7 +2005,7 @@ function loadEmailConfig(){
   if(ejsCfg.pubkey){ try{ emailjs.init(ejsCfg.pubkey); }catch(e){} }
   if(notifPermission()==='granted'){
     const btn=document.getElementById('push-btn');
-    if(btn){btn.textContent='✓ Notifications push activées';btn.classList.add('active');}
+    if(btn){btn.textContent='✅ Notifications push activées';btn.classList.add('active');}
   }
   document.getElementById('tog-form').checked=notifPrefs.form!==false;
   document.getElementById('tog-new').checked=notifPrefs.new!==false;
@@ -2022,10 +2042,10 @@ function renderStats(){
   const fa=STOCK_DEFAULTS.fontaine_eau-(locked.fontaine_eau||0);
   const na=STOCK_DEFAULTS.nespresso-(locked.nespresso||0);
   document.getElementById('stats-row').innerHTML=`
-    <div class="stat-card purple"><div class="stat-label">Devis à envoyer</div><div class="stat-value" style="color:${devisAEnvoyer>0?'var(--purple)':'var(--text2)'}">${devisAEnvoyer}</div><div class="stat-sub">à vérifier & envoyer</div><div class="stat-icon">@</div></div>
-    <div class="stat-card orange"><div class="stat-label">À facturer</div><div class="stat-value" style="color:${aFacturer>0?'var(--orange)':'var(--text2)'}">${aFacturer}</div><div class="stat-sub">demande(s) à traiter</div><div class="stat-icon">≡</div></div>
-    <div class="stat-card green"><div class="stat-label">Fontaines dispos</div><div class="stat-value" style="color:${fa<8?'var(--orange)':'var(--green2)'}">${fa}<span style="font-size:13px;color:var(--text3)"> / ${STOCK_DEFAULTS.fontaine_eau}</span></div><div class="stat-sub">sur ${STOCK_DEFAULTS.fontaine_eau} total</div><div class="stat-icon">○</div></div>
-    <div class="stat-card orange"><div class="stat-label">Nespresso dispos</div><div class="stat-value" style="color:${na<3?'var(--red)':'var(--green2)'}">${na}<span style="font-size:13px;color:var(--text3)"> / ${STOCK_DEFAULTS.nespresso}</span></div><div class="stat-sub">sur ${STOCK_DEFAULTS.nespresso} total</div><div class="stat-icon">●</div></div>`;
+    <div class="stat-card purple"><div class="stat-label">Devis à envoyer</div><div class="stat-value" style="color:${devisAEnvoyer>0?'var(--purple)':'var(--text2)'}">${devisAEnvoyer}</div><div class="stat-sub">à vérifier & envoyer</div><div class="stat-icon">📩</div></div>
+    <div class="stat-card orange"><div class="stat-label">À facturer</div><div class="stat-value" style="color:${aFacturer>0?'var(--orange)':'var(--text2)'}">${aFacturer}</div><div class="stat-sub">demande(s) à traiter</div><div class="stat-icon">🧾</div></div>
+    <div class="stat-card green"><div class="stat-label">Fontaines dispos</div><div class="stat-value" style="color:${fa<8?'var(--orange)':'var(--green2)'}">${fa}<span style="font-size:13px;color:var(--text3)"> / ${STOCK_DEFAULTS.fontaine_eau}</span></div><div class="stat-sub">sur ${STOCK_DEFAULTS.fontaine_eau} total</div><div class="stat-icon">💧</div></div>
+    <div class="stat-card orange"><div class="stat-label">Nespresso dispos</div><div class="stat-value" style="color:${na<3?'var(--red)':'var(--green2)'}">${na}<span style="font-size:13px;color:var(--text3)"> / ${STOCK_DEFAULTS.nespresso}</span></div><div class="stat-sub">sur ${STOCK_DEFAULTS.nespresso} total</div><div class="stat-icon">☕</div></div>`;
   const activeCount=events.filter(ev=>isActiveStatus(ev.status)).length;
   document.getElementById('nav-badge-cal').textContent=activeCount;
   const lowStock=STOCK_META.some(si=>{const avail=STOCK_DEFAULTS[si.id]-(locked[si.id]||0);return STOCK_DEFAULTS[si.id]>0&&avail/STOCK_DEFAULTS[si.id]<0.2;});
@@ -2049,12 +2069,12 @@ function renderCalendar(){
     const ds=`${yy}-${String(mm+1).padStart(2,'0')}-${String(c.d).padStart(2,'0')}`;
     const dd=new Date(yy,mm,c.d);dd.setHours(0,0,0,0);
     const isT=dd.getTime()===today.getTime();
-    // ■ Montage = jour de début, → Démontage = jour de fin.
+    // 📦 Montage = jour de début, 📤 Démontage = jour de fin.
     // On n'affiche QUE ces 2 jours (plus de remplissage de toute la plage = calendrier lisible).
     const dayChips=[];
     events.forEach(ev=>{
-      if(ev.start===ds) dayChips.push({ev,type:'montage',ic:'■'});
-      if(ev.end===ds)   dayChips.push({ev,type:'demontage',ic:'→'});
+      if(ev.start===ds) dayChips.push({ev,type:'montage',ic:'📦'});
+      if(ev.end===ds)   dayChips.push({ev,type:'demontage',ic:'📤'});
     });
     const chips=dayChips.slice(0,2).map(o=>`<div class="ev-chip ${getEvColor(o.ev)} ${o.type}">${o.ic} ${o.ev.client}</div>`).join('');
     const more=dayChips.length>2?`<div style="font-size:8px;color:var(--text3);padding:0 3px">+${dayChips.length-2}</div>`:'';
@@ -2067,14 +2087,14 @@ function showDayEvents(ds){
   const devs=events.filter(ev=>ev.start===ds||ev.end===ds);
   const d=new Date(ds+'T12:00:00');
   const dlabel=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
-  document.getElementById('cal-list-title').textContent=devs.length?`■ Montages / → démontages du ${dlabel}`:`Aucun montage/démontage le ${d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}`;
-  document.getElementById('cal-ev-list').innerHTML=devs.length?devs.map(renderEvCard).join(''):'<div class="empty"><div class="empty-icon">□</div><div class="empty-text">Aucun montage ni démontage ce jour</div></div>';
+  document.getElementById('cal-list-title').textContent=devs.length?`📦 Montages / 📤 démontages du ${dlabel}`:`Aucun montage/démontage le ${d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}`;
+  document.getElementById('cal-ev-list').innerHTML=devs.length?devs.map(renderEvCard).join(''):'<div class="empty"><div class="empty-icon">📭</div><div class="empty-text">Aucun montage ni démontage ce jour</div></div>';
 }
 function renderCalEventList(){
   const now=new Date().toISOString().slice(0,10);
   const ac=events.filter(ev=>isActiveStatus(ev.status)&&ev.end>=now).sort((a,b)=>a.start.localeCompare(b.start));
   document.getElementById('cal-list-title').textContent='Événements actifs & à venir';
-  document.getElementById('cal-ev-list').innerHTML=ac.length?ac.map(renderEvCard).join(''):'<div class="empty"><div class="empty-icon">•</div><div class="empty-text">Aucun événement actif</div></div>';
+  document.getElementById('cal-ev-list').innerHTML=ac.length?ac.map(renderEvCard).join(''):'<div class="empty"><div class="empty-icon">✨</div><div class="empty-text">Aucun événement actif</div></div>';
 }
 
 function renderEvCard(ev){
@@ -2082,39 +2102,39 @@ function renderEvCard(ev){
   const cc=statusCard(ev.status);
   const mats=Object.entries(ev.material||{}).map(([k,v])=>{const si=STOCK_META.find(s=>s.id===k);const lbl=si?si.label:(ev.itemLabels&&ev.itemLabels[k]);const ic=si?si.icon:'•';const col=si?si.color:'var(--gold)';if(!lbl||!parseInt(v))return'';return`<span class="mat-chip" style="background:${col}22;color:${col}">${ic} ${v}× ${lbl}</span>`;}).join('');
   const amt=parseFloat(ev.amount)||0;
-  const money=amt>0?`<span>€ ${fmtMoney(amt)} ${ev.paid?'· <span style="color:var(--green2)">payé ✓</span>':'· <span style="color:var(--orange)">non payé</span>'}</span>`:'';
+  const money=amt>0?`<span>💶 ${fmtMoney(amt)} ${ev.paid?'· <span style="color:var(--green2)">payé ✅</span>':'· <span style="color:var(--orange)">non payé</span>'}</span>`:'';
   // Encart devis
   const sent=ev.quote&&ev.quote.sentAt;
   const qTotal=ev.quote&&ev.quote.total!==undefined?ev.quote.total:null;
   const quoteBox=`<div class="ev-quote-box">
-    <div>@ Devis ${sent?`<span style="color:var(--green2)">envoyé le ${new Date(ev.quote.sentAt).toLocaleDateString('fr-FR')}</span>`:'<span style="color:var(--text3)">non envoyé</span>'}${qTotal!==null?` · <span class="eqb-amt">${fmtEur(qTotal)}</span>`:''}</div>
-    <button class="btn-xs" style="border-color:rgba(139,92,246,.3);color:#c4b5fd" onclick="openQuoteModal('${ev.id}')">${sent?'● Revoir / renvoyer':'@ Préparer le devis'}</button>
+    <div>📨 Devis ${sent?`<span style="color:var(--green2)">envoyé le ${new Date(ev.quote.sentAt).toLocaleDateString('fr-FR')}</span>`:'<span style="color:var(--text3)">non envoyé</span>'}${qTotal!==null?` · <span class="eqb-amt">${fmtEur(qTotal)}</span>`:''}</div>
+    <button class="btn-xs" style="border-color:rgba(139,92,246,.3);color:#c4b5fd" onclick="openQuoteModal('${ev.id}')">${sent?'👁 Revoir / renvoyer':'📨 Préparer le devis'}</button>
   </div>`;
   return`<div class="ev-card ${cc}">
-    <div class="ev-top"><div><div class="ev-name"><span class="ev-name-main">${ev.salon||'Événement'}</span>${ev.stand?`<span class="ev-name-stand"> · ${ev.stand}</span>`:''}</div><div class="ev-client">◦ ${ev.client||''}${ev.lieu?' · ● '+ev.lieu:''}</div></div><span class="badge ${sc}">${statusIcon(ev.status)} ${statusLabel(ev.status)}</span></div>
+    <div class="ev-top"><div><div class="ev-name"><span class="ev-name-main">${ev.salon||'Événement'}</span>${ev.stand?`<span class="ev-name-stand"> · ${ev.stand}</span>`:''}</div><div class="ev-client">👤 ${ev.client||''}${ev.lieu?' · 📍 '+ev.lieu:''}</div></div><span class="badge ${sc}">${statusIcon(ev.status)} ${statusLabel(ev.status)}</span></div>
     <div class="ev-meta">${ev.rentalType==='mensuelle'
-      ? `<span>Mensuel · début : ${formatDate(ev.start)}</span><span>● jusqu'au ${formatDate(ev.end)}</span>${ev.tourFreq?`<span>▪ ${ev.tourFreq}</span>`:''}`
-      : `<span>■ Montage : ${formatDate(ev.start)}</span><span>→ Démontage : ${formatDate(ev.end)}</span>`}<span>○ ${ev.type||'—'}</span>${ev.contact?`<span>${ev.contact}</span>`:''}${money}</div>
-    ${ev.billingName||ev.siret?`<div class="ev-meta" style="margin-top:-2px"><span>≡ ${ev.billingName||ev.clientCompany||''}${ev.siret?' · SIRET/TVA : '+ev.siret:''}</span></div>`:''}
-    ${ev.deliveryAddress?`<div class="ev-meta" style="margin-top:-2px"><span>→ ${ev.deliveryAddress}</span>${ev.onSiteName||ev.onSitePhone?`<span>◦ ${ev.onSiteName||''}${ev.onSitePhone?' · '+ev.onSitePhone:''}</span>`:''}</div>`:''}
+      ? `<span>🔁 Mensuel · début : ${formatDate(ev.start)}</span><span>🏁 jusqu'au ${formatDate(ev.end)}</span>${ev.tourFreq?`<span>📆 ${ev.tourFreq}</span>`:''}`
+      : `<span>📦 Montage : ${formatDate(ev.start)}</span><span>📤 Démontage : ${formatDate(ev.end)}</span>`}<span>🏷 ${ev.type||'—'}</span>${ev.contact?`<span>📞 ${ev.contact}</span>`:''}${money}</div>
+    ${ev.billingName||ev.siret?`<div class="ev-meta" style="margin-top:-2px"><span>🧾 ${ev.billingName||ev.clientCompany||''}${ev.siret?' · SIRET/TVA : '+ev.siret:''}</span></div>`:''}
+    ${ev.deliveryAddress?`<div class="ev-meta" style="margin-top:-2px"><span>🚚 ${ev.deliveryAddress}</span>${ev.onSiteName||ev.onSitePhone?`<span>👤 ${ev.onSiteName||''}${ev.onSitePhone?' · '+ev.onSitePhone:''}</span>`:''}</div>`:''}
     ${mats?`<div class="mat-chips">${mats}</div>`:''}
     ${ev.restock?`<div class="ev-restock"><b>Réassort ×${ev.restock.count||1}</b> · ${formatDate(ev.restock.date)}${[ev.restock.bonbonnes&&ev.restock.bonbonnes+' bonbonnes',ev.restock.gobelets&&ev.restock.gobelets+' lots gobelets',ev.restock.capsules&&ev.restock.capsules+' capsules',ev.restock.other].filter(Boolean).length?' · '+[ev.restock.bonbonnes&&ev.restock.bonbonnes+' bonbonnes',ev.restock.gobelets&&ev.restock.gobelets+' lots gobelets',ev.restock.capsules&&ev.restock.capsules+' capsules',ev.restock.other].filter(Boolean).join(', '):''}</div>`:''}
     ${quoteBox}
-    ${ev.notes?`<div class="ev-notes">► ${ev.notes}</div>`:''}
+    ${ev.notes?`<div class="ev-notes">💬 ${ev.notes}</div>`:''}
     <div class="ev-footer">
-      <button class="btn-xs" onclick="openEditModal('${ev.id}')">Modifier</button>
+      <button class="btn-xs" onclick="openEditModal('${ev.id}')">✏️ Modifier</button>
       <select class="status-sel" onchange="quickStatus('${ev.id}',this.value)"><option value="">— Changer statut —</option>${statusOptionsHtml()}</select>
-      <button class="btn-xs ${ev.paid?'success':''}" onclick="togglePaid('${ev.id}')">${ev.paid?'✓ Payé':'€ Marquer payé'}</button>
+      <button class="btn-xs ${ev.paid?'success':''}" onclick="togglePaid('${ev.id}')">${ev.paid?'✅ Payé':'💶 Marquer payé'}</button>
       <button class="btn-xs" onclick="duplicateEvent('${ev.id}')" title="Créer une copie de cet événement">Dupliquer</button>
-      <button class="btn-xs danger" onclick="deleteEvent('${ev.id}')">×</button>
+      <button class="btn-xs danger" onclick="deleteEvent('${ev.id}')">🗑</button>
     </div></div>`;
 }
 
 function populateEventFilters(){
   const cfg=[
-    {id:'filter-salon', key:'salon', def:'■ Tous les événements / salons'},
-    {id:'filter-ville', key:'lieu',  def:'● Toutes les villes'},
-    {id:'filter-client',key:'clientCompany', alt:'client', def:'◦ Tous les clients'},
+    {id:'filter-salon', key:'salon', def:'🎪 Tous les événements / salons'},
+    {id:'filter-ville', key:'lieu',  def:'📍 Toutes les villes'},
+    {id:'filter-client',key:'clientCompany', alt:'client', def:'👤 Tous les clients'},
   ];
   cfg.forEach(c=>{
     const sel=document.getElementById(c.id); if(!sel) return;
@@ -2190,15 +2210,15 @@ function renderPipe(){
   const cur=document.getElementById('filter-status').value, cnt={}; STAGE_ORDER.forEach(id=>cnt[id]=new Set());
   events.forEach(e=>cnt[normStatus(e.status)].add(evKey(e)));
   const open=new Set(); STAGE_ORDER.filter(id=>id!=='payé').forEach(id=>cnt[id].forEach(k=>open.add(k)));
-  el.innerHTML=`<button class="pipe-t${cur==='actifs'?' on':''}" onclick="setStage('actifs')"><span class="pipe-l">En cours</span><b>${open.size}</b></button>`+
-    STATUSES.map((x,i)=>`<button class="pipe-t${cur===x.id?' on':''}" style="--c:${STAGE_COLOR[x.id]}" onclick="setStage('${x.id}')"><span class="pipe-l"><i>${i+1}</i>${x.label}</span><b>${cnt[x.id].size}</b></button>`).join('');
+  el.innerHTML=`<button class="pipe-t${cur==='actifs'?' on':''}" onclick="setStage('actifs')"><span class="pipe-l"><em class="pipe-e">📋</em>En cours</span><b>${open.size}</b></button>`+
+    STATUSES.map((x,i)=>`<button class="pipe-t${cur===x.id?' on':''}" style="--c:${STAGE_COLOR[x.id]}" onclick="setStage('${x.id}')"><span class="pipe-l"><em class="pipe-e">${x.icon}</em>${x.label}</span><b>${cnt[x.id].size}</b></button>`).join('');
 }
 function setStage(id){ const sel=document.getElementById('filter-status'); sel.value=(sel.value===id&&id!=='actifs')?'actifs':id; evLimit=40; applyFilters(); }
 // ── Liste : sections par étape (vue « En cours ») ou par échéance (une étape choisie) ──
 function renderEventList(f,st){
   const el=document.getElementById('events-list');
   document.querySelectorAll('.evv-btn').forEach(b=>b.classList.toggle('active',b.dataset.v===evView));
-  if(!f.length){ el.innerHTML='<div class="empty"><div class="empty-icon">•</div><div class="empty-text">Aucune commande dans cette étape</div></div>'; renderBulk(); return; }
+  if(!f.length){ el.innerHTML='<div class="empty"><div class="empty-icon">📭</div><div class="empty-text">Aucune commande dans cette étape</div></div>'; renderBulk(); return; }
   if(evView!=='orders'){ el.innerHTML=f.slice(0,evLimit*3).map(renderEvCard).join('')+(f.length>evLimit*3?`<button class="btn btn-ghost" style="width:100%" onclick="evLimit+=40;applyFilters()">Afficher plus</button>`:''); renderBulk(); return; }
   const multi=(st==='actifs'||st==='all');
   const gs=groupOrders(f).map(g=>{ const stage=stageOf(g); return {g,stage,d:dateOf(g,stage)}; });
@@ -2230,7 +2250,7 @@ function orderGroupHtml(g){
   const tel=(f.billingPhone||'').trim();
   const sub=isOrd?`${esc(f.salon||'')} · ${formatDate(f.start)} → ${formatDate(f.end)}${tel?' · '+esc(tel):''}`:`${esc(f.salon||'')}${f.stand?' · '+esc(f.stand):''} · ${formatDate(f.start)} → ${formatDate(f.end)}`;
   const facture=(sid==='attente_facturation'||sid==='non_payé');
-  const qbtn=isOrd?`<button class="btn-xs" style="border-color:var(--gold);color:var(--gold2)" onclick="openOrderQuote('${k}'${facture?",'facture'":''})">${facture?'Facture':'Devis'}</button>`:'';
+  const qbtn=isOrd?`<button class="btn-xs" style="border-color:var(--gold);color:var(--gold2)" onclick="openOrderQuote('${k}'${facture?",'facture'":''})">${facture?'🧾 Facture':'📄 Devis'}</button>`:'';
   return `<div class="og${open?' open':''}" style="--c:${STAGE_COLOR[sid]}"><div class="og-head" onclick="toggleOrder('${k}')">
     <input type="checkbox" class="og-sel" ${selKeys.has(key)?'checked':''} onclick="event.stopPropagation()" onchange="toggleSel('${k}',this.checked)"><span class="og-caret">▶</span>
     <div class="og-main"><div class="og-title">${esc(title)}${isOrd?`<span class="og-ref">${esc(key)}</span>`:''}</div><div class="og-sub">${sub}</div></div>
@@ -2264,11 +2284,11 @@ function renderStock(){
   document.getElementById('stock-grid').innerHTML=STOCK_META.filter(si=>si.cat!=='pack').map(si=>{
     const total=STOCK_DEFAULTS[si.id]||0,avail=total-(locked[si.id]||0),pct=total>0?Math.round(avail/total*100):0;
     const col=pct>50?'var(--green)':pct>20?'var(--orange)':'var(--red)';
-    const st=pct>50?'Disponible':pct>20?'Stock limité':'▲ Stock critique';
+    const st=pct>50?'Disponible':pct>20?'Stock limité':'⚠️ Stock critique';
     return`<div class="stock-card"><div class="stock-card-label">${ICO(si.icon)} ${si.label}</div><div class="stock-nums"><div class="stock-avail" style="color:${col}">${avail}</div><div class="stock-total">/ ${total} total</div></div><div class="stock-bar"><div class="stock-bar-fill" style="width:${Math.max(0,pct)}%;background:${col}"></div></div><div class="stock-status" style="color:${col}">${st}</div><div class="stock-locked">${locked[si.id]||0} en location</div></div>`;
   }).join('');
   const ac=events.filter(ev=>isStockLocked(ev.status));
-  document.getElementById('stock-active-list').innerHTML=ac.length?ac.map(renderEvCard).join(''):'<div class="empty"><div class="empty-icon">■</div><div class="empty-text">Aucun matériel en location</div></div>';
+  document.getElementById('stock-active-list').innerHTML=ac.length?ac.map(renderEvCard).join(''):'<div class="empty"><div class="empty-icon">📦</div><div class="empty-text">Aucun matériel en location</div></div>';
 }
 
 function renderConfig(){
@@ -2322,7 +2342,7 @@ function renderExpenseRows(){
         <input class="cfg-input" style="width:100%;padding-right:22px;" type="number" min="0" step="0.01" placeholder="0.00" value="${e.amount!==''&&e.amount!=null?e.amount:''}" oninput="updateExpense(${i},'amount',this.value)">
         <span style="position:absolute;right:9px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:12px;pointer-events:none;">€</span>
       </div>
-      <button class="btn-xs danger" type="button" onclick="removeExpenseRow(${i})" title="Retirer ce frais">×</button>
+      <button class="btn-xs danger" type="button" onclick="removeExpenseRow(${i})" title="Retirer ce frais">🗑</button>
     </div>`).join('');
 }
 function addExpenseRow(){ currentExpenses.push({label:'',amount:''}); renderExpenseRows(); }
@@ -2364,8 +2384,8 @@ function editHour(id){
   document.getElementById('h-rate').value=h.rate||'';
   currentExpenses=(h.expenses||[]).map(e=>({label:e.label||'',amount:(e.amount!=null?e.amount:'')}));
   renderExpenseRows();
-  document.getElementById('plan-form-title').textContent='Modifier la saisie';
-  document.getElementById('h-save-btn').textContent='▪ Enregistrer';
+  document.getElementById('plan-form-title').textContent='✏️ Modifier la saisie';
+  document.getElementById('h-save-btn').textContent='💾 Enregistrer';
   document.getElementById('h-cancel-btn').style.display='';
   try{window.scrollTo(0,0);}catch(e){}
 }
@@ -2376,8 +2396,8 @@ function cancelHourEdit(){
   const wEl=document.getElementById('h-worker'); if(wEl) wEl.value=planningDefaults.worker||'';
   const rEl=document.getElementById('h-rate'); if(rEl) rEl.value=planningDefaults.rate||'';
   currentExpenses=[]; renderExpenseRows();
-  const t=document.getElementById('plan-form-title'); if(t) t.textContent='+ Ajouter des heures';
-  const b=document.getElementById('h-save-btn'); if(b) b.textContent='+ Ajouter';
+  const t=document.getElementById('plan-form-title'); if(t) t.textContent='➕ Ajouter des heures';
+  const b=document.getElementById('h-save-btn'); if(b) b.textContent='➕ Ajouter';
   const c=document.getElementById('h-cancel-btn'); if(c) c.style.display='none';
 }
 function deleteHour(id){
@@ -2412,20 +2432,20 @@ function renderPlanning(){
   const totalAmt=list.reduce((s,h)=>s+hourAmount(h),0);
   const totalExp=list.reduce((s,h)=>s+hourExpenses(h),0);
   document.getElementById('plan-summary').innerHTML=`
-    <div class="stat-card blue"><div class="stat-label">Heures du mois</div><div class="stat-value" style="color:var(--accent2)">${totalH.toLocaleString('fr-FR')}<span style="font-size:13px;color:var(--text3)"> h</span></div><div class="stat-sub">${list.length} saisie(s)</div><div class="stat-icon">▪</div></div>
-    <div class="stat-card green"><div class="stat-label">À facturer</div><div class="stat-value" style="color:var(--green2);font-size:22px">${totalAmt>0?fmtMoney(totalAmt):'—'}</div><div class="stat-sub">${monthEl.value?moisLabel(monthEl.value):''}</div><div class="stat-icon">€</div></div>
-    <div class="stat-card orange"><div class="stat-label">À rembourser</div><div class="stat-value" style="color:#fdba74;font-size:22px">${totalExp>0?fmtMoney(totalExp):'—'}</div><div class="stat-sub">Frais avancés (péage, parking…)</div><div class="stat-icon">≡</div></div>`;
+    <div class="stat-card blue"><div class="stat-label">Heures du mois</div><div class="stat-value" style="color:var(--accent2)">${totalH.toLocaleString('fr-FR')}<span style="font-size:13px;color:var(--text3)"> h</span></div><div class="stat-sub">${list.length} saisie(s)</div><div class="stat-icon">⏱️</div></div>
+    <div class="stat-card green"><div class="stat-label">À facturer</div><div class="stat-value" style="color:var(--green2);font-size:22px">${totalAmt>0?fmtMoney(totalAmt):'—'}</div><div class="stat-sub">${monthEl.value?moisLabel(monthEl.value):''}</div><div class="stat-icon">💶</div></div>
+    <div class="stat-card orange"><div class="stat-label">À rembourser</div><div class="stat-value" style="color:#fdba74;font-size:22px">${totalExp>0?fmtMoney(totalExp):'—'}</div><div class="stat-sub">Frais avancés (péage, parking…)</div><div class="stat-icon">🧾</div></div>`;
   const cont=document.getElementById('plan-list');
-  if(!list.length){ cont.innerHTML='<div class="empty"><div class="empty-icon">▪</div><div class="empty-text">Aucune heure saisie pour ce mois</div></div>'; return; }
+  if(!list.length){ cont.innerHTML='<div class="empty"><div class="empty-icon">⏱️</div><div class="empty-text">Aucune heure saisie pour ce mois</div></div>'; return; }
   cont.innerHTML=list.map(h=>{
     const amt=hourAmount(h);
     const exp=hourExpenses(h);
     const expChips=(h.expenses||[]).filter(e=>(e.label||'')||(parseFloat(e.amount)||0)>0)
-      .map(e=>`<span style="font-size:10px;padding:2px 8px;border-radius:6px;background:rgba(249,115,22,.12);color:#fdba74;border:1px solid rgba(249,115,22,.25);">≡ ${esc(e.label||'Frais')}${(parseFloat(e.amount)||0)>0?' · '+fmtMoney(parseFloat(e.amount)||0):''}</span>`).join('');
+      .map(e=>`<span style="font-size:10px;padding:2px 8px;border-radius:6px;background:rgba(249,115,22,.12);color:#fdba74;border:1px solid rgba(249,115,22,.25);">🧾 ${esc(e.label||'Frais')}${(parseFloat(e.amount)||0)>0?' · '+fmtMoney(parseFloat(e.amount)||0):''}</span>`).join('');
     return `<div class="plan-entry">
       <div class="pe-main">
         <div class="pe-mission">${h.mission||'—'}${h.worker?` · <span style="color:var(--text3);font-weight:400">${h.worker}</span>`:''}</div>
-        <div class="pe-sub">▪ ${planFmtDate(h.date)}${h.event?` · ■ ${h.event}`:''}${h.rate?` · ${h.rate}€/h`:''}</div>
+        <div class="pe-sub">📅 ${planFmtDate(h.date)}${h.event?` · 🎪 ${h.event}`:''}${h.rate?` · ${h.rate}€/h`:''}</div>
         ${expChips?`<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;">${expChips}</div>`:''}
       </div>
       <div style="text-align:right">
@@ -2434,8 +2454,8 @@ function renderPlanning(){
         ${exp>0?`<div style="font-size:11px;color:#fdba74;margin-top:2px;white-space:nowrap;">+ ${fmtMoney(exp)} à rembourser</div>`:''}
       </div>
       <div style="display:flex;gap:5px;">
-        <button class="btn-xs" onclick="editHour('${h.id}')">•</button>
-        <button class="btn-xs danger" onclick="deleteHour('${h.id}')">×</button>
+        <button class="btn-xs" onclick="editHour('${h.id}')">✏️</button>
+        <button class="btn-xs danger" onclick="deleteHour('${h.id}')">🗑</button>
       </div>
     </div>`;
   }).join('');
@@ -2452,7 +2472,7 @@ function copyPlanningSummary(){
   list.forEach(h=>{
     txt+=`• ${planFmtDate(h.date)} — ${h.mission}${h.event?' ('+h.event+')':''} : ${(parseFloat(h.hours)||0)} h${hourAmount(h)>0?' = '+fmtMoney(hourAmount(h)):''}\n`;
     (h.expenses||[]).filter(e=>(e.label||'')||(parseFloat(e.amount)||0)>0).forEach(e=>{
-      txt+=`    ≡ ${e.label||'Frais'} : ${fmtMoney(parseFloat(e.amount)||0)} (à rembourser)\n`;
+      txt+=`    🧾 ${e.label||'Frais'} : ${fmtMoney(parseFloat(e.amount)||0)} (à rembourser)\n`;
     });
   });
   txt+=`\nTOTAL : ${totalH} h${totalAmt>0?' = '+fmtMoney(totalAmt):''}`;
@@ -2804,7 +2824,7 @@ function generateInvoice(){
 
 </div>
 <div class="noprint">
-  <button onclick="window.print()">↓ Télécharger / Imprimer (PDF)</button>
+  <button onclick="window.print()">⬇️ Télécharger / Imprimer (PDF)</button>
   <p>Dans la fenêtre d'impression, choisissez « Enregistrer en PDF ».</p>
 </div>
 </body>
@@ -2855,14 +2875,14 @@ function renderAnalytics(){
   const totalUnits=evs.reduce((s,e)=>s+Object.values(e.material||{}).reduce((a,v)=>a+(parseInt(v)||0),0),0);
   // KPIs
   document.getElementById('stats-kpis').innerHTML=`
-    <div class="stat-card blue"><div class="stat-label">Événements</div><div class="stat-value" style="color:var(--accent2)">${evs.length}</div><div class="stat-sub">sur la période</div><div class="stat-icon">■</div></div>
-    <div class="stat-card green"><div class="stat-label">CA total (devis)</div><div class="stat-value" style="color:var(--green2);font-size:21px">${fmtMoney(caTotal)}</div><div class="stat-sub">montant facturé</div><div class="stat-icon">€</div></div>
-    <div class="stat-card green"><div class="stat-label">Encaissé</div><div class="stat-value" style="color:var(--green2);font-size:21px">${fmtMoney(encaisse)}</div><div class="stat-sub">déjà payé</div><div class="stat-icon">✓</div></div>
-    <div class="stat-card orange"><div class="stat-label">Reste à encaisser</div><div class="stat-value" style="color:${reste>0?'var(--orange)':'var(--text2)'};font-size:21px">${fmtMoney(reste)}</div><div class="stat-sub">non payé</div><div class="stat-icon">▪</div></div>
-    <div class="stat-card orange"><div class="stat-label">À facturer</div><div class="stat-value" style="color:${aFacturer>0?'var(--orange)':'var(--text2)'}">${aFacturer}</div><div class="stat-sub">demande(s)</div><div class="stat-icon">≡</div></div>
-    <div class="stat-card blue"><div class="stat-label">Heures travaillées</div><div class="stat-value" style="color:var(--accent2)">${totalHours.toLocaleString('fr-FR')}<span style="font-size:13px;color:var(--text3)"> h</span></div><div class="stat-sub">${montantHours>0?fmtMoney(montantHours):'—'}</div><div class="stat-icon">▪</div></div>
-    <div class="stat-card gold"><div class="stat-label">Unités louées</div><div class="stat-value" style="color:var(--gold2)">${totalUnits}</div><div class="stat-sub">total matériel</div><div class="stat-icon">■</div></div>
-    <div class="stat-card gold"><div class="stat-label">Panier moyen</div><div class="stat-value" style="color:var(--gold2);font-size:21px">${evs.length?fmtMoney(caTotal/evs.length):'—'}</div><div class="stat-sub">CA / événement</div><div class="stat-icon">→</div></div>`;
+    <div class="stat-card blue"><div class="stat-label">Événements</div><div class="stat-value" style="color:var(--accent2)">${evs.length}</div><div class="stat-sub">sur la période</div><div class="stat-icon">🎪</div></div>
+    <div class="stat-card green"><div class="stat-label">CA total (devis)</div><div class="stat-value" style="color:var(--green2);font-size:21px">${fmtMoney(caTotal)}</div><div class="stat-sub">montant facturé</div><div class="stat-icon">💶</div></div>
+    <div class="stat-card green"><div class="stat-label">Encaissé</div><div class="stat-value" style="color:var(--green2);font-size:21px">${fmtMoney(encaisse)}</div><div class="stat-sub">déjà payé</div><div class="stat-icon">✅</div></div>
+    <div class="stat-card orange"><div class="stat-label">Reste à encaisser</div><div class="stat-value" style="color:${reste>0?'var(--orange)':'var(--text2)'};font-size:21px">${fmtMoney(reste)}</div><div class="stat-sub">non payé</div><div class="stat-icon">⏳</div></div>
+    <div class="stat-card orange"><div class="stat-label">À facturer</div><div class="stat-value" style="color:${aFacturer>0?'var(--orange)':'var(--text2)'}">${aFacturer}</div><div class="stat-sub">demande(s)</div><div class="stat-icon">🧾</div></div>
+    <div class="stat-card blue"><div class="stat-label">Heures travaillées</div><div class="stat-value" style="color:var(--accent2)">${totalHours.toLocaleString('fr-FR')}<span style="font-size:13px;color:var(--text3)"> h</span></div><div class="stat-sub">${montantHours>0?fmtMoney(montantHours):'—'}</div><div class="stat-icon">⏱️</div></div>
+    <div class="stat-card gold"><div class="stat-label">Unités louées</div><div class="stat-value" style="color:var(--gold2)">${totalUnits}</div><div class="stat-sub">total matériel</div><div class="stat-icon">📦</div></div>
+    <div class="stat-card gold"><div class="stat-label">Panier moyen</div><div class="stat-value" style="color:var(--gold2);font-size:21px">${evs.length?fmtMoney(caTotal/evs.length):'—'}</div><div class="stat-sub">CA / événement</div><div class="stat-icon">📈</div></div>`;
   // CA par mois
   const caMonth=Array(12).fill(0);
   evs.forEach(e=>{ if(e.start){const m=parseInt(e.start.slice(5,7))-1; if(m>=0&&m<12) caMonth[m]+=amount(e);} });
@@ -2901,44 +2921,44 @@ function renderAnalytics(){
 
 // Packs clé en main (alignés sur le formulaire client) — base de notre fonctionnement
 const DEFAULT_PACKS = [
-  {id:'pack_eau',            label:'Pack Eau',                        icon:'○', color:'#0ea5e9', cat:'pack', stock:20, active:true, desc:'Fontaine à eau + 1 bonbonne + 100 gobelets'},
-  {id:'pack_events_base',    label:'Pack Events de Base',             icon:'■', color:'#3b82f6', cat:'pack', stock:10, active:true, desc:'Fontaine + bonbonne + 100 gobelets + machine Simply Pro 150 (kit 150)'},
-  {id:'pack_events_complet', label:'Pack Events Complet',             icon:'■', color:'#f59e0b', cat:'pack', stock:8,  active:true, desc:'Fontaine + 2 bonbonnes + 200 gobelets + Simply Pro 150 (kit 150) + frigo table top'},
-  {id:'pack_nespresso_200',  label:'Machine Nespresso + Kit 200',     icon:'●', color:'#8b5cf6', cat:'pack', stock:6,  active:true, desc:'Nespresso Pro + 200 capsules + touillettes & sucre'},
-  {id:'pack_covim_150',      label:'Machine Simply Pro / Lavazza + Kit 150', icon:'●', color:'#7c3aed', cat:'pack', stock:8,  active:true, desc:'Machine Simply Pro ou Lavazza + 150 capsules + consommables'},
-  {id:'pack_gemini_400',     label:'Machine Gemini + Kit 400',        icon:'●', color:'#a855f7', cat:'pack', stock:4,  active:true, desc:'Nespresso Gemini + kit 400 + consommables'},
+  {id:'pack_eau',            label:'Pack Eau',                        icon:'💧', color:'#0ea5e9', cat:'pack', stock:20, active:true, desc:'Fontaine à eau + 1 bonbonne + 100 gobelets'},
+  {id:'pack_events_base',    label:'Pack Events de Base',             icon:'📦', color:'#3b82f6', cat:'pack', stock:10, active:true, desc:'Fontaine + bonbonne + 100 gobelets + machine Simply Pro 150 (kit 150)'},
+  {id:'pack_events_complet', label:'Pack Events Complet',             icon:'🎪', color:'#f59e0b', cat:'pack', stock:8,  active:true, desc:'Fontaine + 2 bonbonnes + 200 gobelets + Simply Pro 150 (kit 150) + frigo table top'},
+  {id:'pack_nespresso_200',  label:'Machine Nespresso + Kit 200',     icon:'☕', color:'#8b5cf6', cat:'pack', stock:6,  active:true, desc:'Nespresso Pro + 200 capsules + touillettes & sucre'},
+  {id:'pack_covim_150',      label:'Machine Simply Pro / Lavazza + Kit 150', icon:'☕', color:'#7c3aed', cat:'pack', stock:8,  active:true, desc:'Machine Simply Pro ou Lavazza + 150 capsules + consommables'},
+  {id:'pack_gemini_400',     label:'Machine Gemini + Kit 400',        icon:'☕', color:'#a855f7', cat:'pack', stock:4,  active:true, desc:'Nespresso Gemini + kit 400 + consommables'},
 ];
 
 // Produits par défaut (si aucun catalogue en base) — les packs en tête
 const DEFAULT_CATALOGUE = [
   ...DEFAULT_PACKS.map(p=>({...p})),
-  {id:'fontaine_eau',  label:'Fontaine à eau',         icon:'○', color:'#0ea5e9', cat:'eau',     stock:40, active:true},
-  {id:'bonbonne',      label:'Bonbonnes',               icon:'○', color:'#0369a1', cat:'eau',     stock:80, active:true},
-  {id:'gobelet',       label:'Gobelets (lot 50)',        icon:'▼', color:'#38bdf8', cat:'eau',     stock:60, active:true},
-  {id:'nespresso',     label:'Nespresso Pro 150',          icon:'●', color:'#8b5cf6', cat:'cafe',    stock:10, active:true},
-  {id:'nespresso_g220',label:'Nespresso Gemini 220 ★',  icon:'●', color:'#a855f7', cat:'cafe',    stock:4,  active:true},
-  {id:'nespresso_g200',label:'Nespresso Gemini 200',    icon:'●', color:'#c084fc', cat:'cafe',    stock:4,  active:true},
-  {id:'covim',         label:'Machine Simply Pro 150',            icon:'●', color:'#7c3aed', cat:'cafe',    stock:8,  active:true},
-  {id:'lavazza',       label:'Machine Lavazza',          icon:'●', color:'#6d28d9', cat:'cafe',    stock:8,  active:true},
-  {id:'machine_grains',label:'Machine Café Grains',     icon:'≡', color:'#92400e', cat:'grains',  stock:4,  active:true},
-  {id:'cafe_grains',   label:'Café Grains (kg)',         icon:'●', color:'#a16207', cat:'grains',  stock:20, active:true},
-  {id:'cafe_pods',     label:'Café Pods Covim/Lavazza (boîte 50)', icon:'■', color:'#f59e0b', cat:'cafe',    stock:100,active:true},
-  {id:'cafe_caps_nespresso', label:'Capsules Nespresso (boîte 50)', icon:'■', color:'#8b5cf6', cat:'cafe', stock:100, active:true},
-  {id:'frigo_petit',   label:'Frigo 50L',                icon:'□', color:'#14b8a6', cat:'frigo',   stock:15, active:true},
-  {id:'frigo_grand',   label:'Frigo 200L',               icon:'□', color:'#0d9488', cat:'frigo',   stock:8,  active:true},
-  {id:'table_pliante', label:'Tables pliantes',          icon:'□', color:'#64748b', cat:'mobilier',stock:30, active:true},
-  {id:'chaise_pliante',label:'Chaises pliantes',         icon:'□', color:'#475569', cat:'mobilier',stock:100,active:true},
-  {id:'ventilateur',   label:'Ventilateurs',             icon:'○', color:'#0891b2', cat:'ventil',  stock:10, active:true},
+  {id:'fontaine_eau',  label:'Fontaine à eau',         icon:'💧', color:'#0ea5e9', cat:'eau',     stock:40, active:true},
+  {id:'bonbonne',      label:'Bonbonnes',               icon:'🫙', color:'#0369a1', cat:'eau',     stock:80, active:true},
+  {id:'gobelet',       label:'Gobelets (lot 50)',        icon:'🥤', color:'#38bdf8', cat:'eau',     stock:60, active:true},
+  {id:'nespresso',     label:'Nespresso Pro 150',          icon:'☕', color:'#8b5cf6', cat:'cafe',    stock:10, active:true},
+  {id:'nespresso_g220',label:'Nespresso Gemini 220 ★',  icon:'☕', color:'#a855f7', cat:'cafe',    stock:4,  active:true},
+  {id:'nespresso_g200',label:'Nespresso Gemini 200',    icon:'☕', color:'#c084fc', cat:'cafe',    stock:4,  active:true},
+  {id:'covim',         label:'Machine Simply Pro 150',            icon:'☕', color:'#7c3aed', cat:'cafe',    stock:8,  active:true},
+  {id:'lavazza',       label:'Machine Lavazza',          icon:'☕', color:'#6d28d9', cat:'cafe',    stock:8,  active:true},
+  {id:'machine_grains',label:'Machine Café Grains',     icon:'⚙️', color:'#92400e', cat:'grains',  stock:4,  active:true},
+  {id:'cafe_grains',   label:'Café Grains (kg)',         icon:'🌰', color:'#a16207', cat:'grains',  stock:20, active:true},
+  {id:'cafe_pods',     label:'Café Pods Covim/Lavazza (boîte 50)', icon:'📦', color:'#f59e0b', cat:'cafe',    stock:100,active:true},
+  {id:'cafe_caps_nespresso', label:'Capsules Nespresso (boîte 50)', icon:'📦', color:'#8b5cf6', cat:'cafe', stock:100, active:true},
+  {id:'frigo_petit',   label:'Frigo 50L',                icon:'🧊', color:'#14b8a6', cat:'frigo',   stock:15, active:true},
+  {id:'frigo_grand',   label:'Frigo 200L',               icon:'🧊', color:'#0d9488', cat:'frigo',   stock:8,  active:true},
+  {id:'table_pliante', label:'Tables pliantes',          icon:'🪑', color:'#64748b', cat:'mobilier',stock:30, active:true},
+  {id:'chaise_pliante',label:'Chaises pliantes',         icon:'🪑', color:'#475569', cat:'mobilier',stock:100,active:true},
+  {id:'ventilateur',   label:'Ventilateurs',             icon:'🌀', color:'#0891b2', cat:'ventil',  stock:10, active:true},
 ];
 
 const CAT_LABELS_BASE = {
-  pack:'■ Packs clé en main',
-  eau:'○ Eau & Boissons', cafe:'● Machines Café', grains:'● Café Grains',
-  frigo:'□ Réfrigération', mobilier:'□ Mobilier', ventil:'○ Ventilation', autre:'■ Autre'
+  pack:'📦 Packs clé en main',
+  eau:'💧 Eau & Boissons', cafe:'☕ Machines Café', grains:'🌰 Café Grains',
+  frigo:'🧊 Réfrigération', mobilier:'🪑 Mobilier', ventil:'🌀 Ventilation', autre:'📦 Autre'
 };
 // Fonction dynamique : retourne le label formaté même pour les catégories personnalisées
 const CAT_LABELS = new Proxy(CAT_LABELS_BASE, {
-  get(target, key){ return target[key] || ('○ '+String(key).charAt(0).toUpperCase()+String(key).slice(1)); }
+  get(target, key){ return target[key] || ('🏷️ '+String(key).charAt(0).toUpperCase()+String(key).slice(1)); }
 });
 
 let catalogue = JSON.parse(localStorage.getItem('ep_catalogue')||'null') || DEFAULT_CATALOGUE.map(p=>({...p}));
@@ -2960,7 +2980,7 @@ function mergeDefaultPacks(){
 
 // Articles de stock ajoutés après coup (migration douce pour les bases existantes)
 const DEFAULT_EXTRA_ITEMS = [
-  {id:'cafe_caps_nespresso', label:'Capsules Nespresso (boîte 50)', icon:'■', color:'#8b5cf6', cat:'cafe', stock:100, active:true},
+  {id:'cafe_caps_nespresso', label:'Capsules Nespresso (boîte 50)', icon:'📦', color:'#8b5cf6', cat:'cafe', stock:100, active:true},
 ];
 // Injecte les nouveaux articles manquants + clarifie l'ancien libellé "Café Pods".
 // Respecte les articles supprimés volontairement. Retourne true si le catalogue a changé.
@@ -3158,7 +3178,7 @@ function renderCatalogue(){
 
   const el = document.getElementById('catalogue-list');
   if(!filtered.length){
-    el.innerHTML = '<div class="empty"><div class="empty-icon">■</div><div class="empty-text">Aucun produit trouvé</div></div>';
+    el.innerHTML = '<div class="empty"><div class="empty-icon">📦</div><div class="empty-text">Aucun produit trouvé</div></div>';
     return;
   }
 
@@ -3183,7 +3203,7 @@ function renderCatalogue(){
       const isHidden = p.active === false;
       const idx = catalogue.indexOf(p);
       html += `<tr class="${isHidden?'cat-hidden':''}">
-        <td class="cat-icon-cell" style="font-size:20px">${p.icon||'■'}</td>
+        <td class="cat-icon-cell" style="font-size:20px">${p.icon||'📦'}</td>
         <td class="cat-label-cell">
           <div style="display:flex;align-items:center;gap:6px;">
             <span class="cat-color-dot" style="background:${p.color||'#6b7280'}"></span>
@@ -3194,7 +3214,7 @@ function renderCatalogue(){
         <td class="cat-desc-cell">${p.desc||'—'}</td>
         <td><span class="cat-pill">${CAT_LABELS[p.cat||'autre']||p.cat||'—'}</span></td>
         <td class="cat-stock-cell">
-          ${p.cat==='pack' ? `<span style="font-size:11px;color:var(--text3);" title="${esc(packCompositionText(p.id))}">≡ décompté en composants</span>` : `<div style="display:flex;align-items:center;gap:6px;">
+          ${p.cat==='pack' ? `<span style="font-size:11px;color:var(--text3);" title="${esc(packCompositionText(p.id))}">⚙️ décompté en composants</span>` : `<div style="display:flex;align-items:center;gap:6px;">
             <span>${STOCK_DEFAULTS[p.id]||0}</span>
             <input type="number" min="0" value="${STOCK_DEFAULTS[p.id]||0}" 
               style="width:60px;padding:3px 6px;background:var(--bg3);border:1px solid var(--border2);border-radius:5px;color:var(--text1);font-size:12px;font-family:var(--font-body);"
@@ -3204,18 +3224,18 @@ function renderCatalogue(){
         <td>
           <span style="font-size:11px;padding:3px 9px;border-radius:20px;font-weight:500;${isHidden
             ?'background:rgba(239,68,68,.12);color:#fca5a5;border:1px solid rgba(239,68,68,.2);'
-            :'background:rgba(16,185,129,.12);color:var(--green2);border:1px solid rgba(16,185,129,.2);'}">${isHidden?'× Inactif':'✓ Actif'}</span>
+            :'background:rgba(16,185,129,.12);color:var(--green2);border:1px solid rgba(16,185,129,.2);'}">${isHidden?'🚫 Inactif':'✅ Actif'}</span>
         </td>
         <td>
           <div class="cat-actions">
             <button class="cat-order-btn" title="Monter" onclick="moveCatProduct(${idx},-1)" ${idx===0?'disabled':''}>↑</button>
             <button class="cat-order-btn" title="Descendre" onclick="moveCatProduct(${idx},1)" ${idx===catalogue.length-1?'disabled':''}>↓</button>
-            <button class="btn-xs" onclick="openCatModal('${p.id}')" title="Modifier">•</button>
+            <button class="btn-xs" onclick="openCatModal('${p.id}')" title="Modifier">✏️</button>
             <button class="btn-xs" onclick="duplicateCatProduct('${p.id}')" title="Dupliquer">•</button>
             <button class="btn-xs ${isHidden?'success':''}" onclick="toggleCatActive('${p.id}')" title="${isHidden?'Réactiver':'Désactiver'}">
-              ${isHidden?'● Activer':'× Désact.'}
+              ${isHidden?'👁 Activer':'🚫 Désact.'}
             </button>
-            <button class="btn-xs danger" onclick="deleteCatProduct('${p.id}')">×</button>
+            <button class="btn-xs danger" onclick="deleteCatProduct('${p.id}')">🗑</button>
           </div>
         </td>
       </tr>`;
@@ -3239,7 +3259,7 @@ function toggleCatActive(id){
   if(!p) return;
   p.active = !(p.active !== false);
   saveCatalogue();
-  showToast(`${p.label} ${p.active?'activé ✓':'désactivé ×'}`, 'info');
+  showToast(`${p.label} ${p.active?'activé ✅':'désactivé 🚫'}`, 'info');
 }
 
 function moveCatProduct(idx, dir){
@@ -3267,11 +3287,11 @@ function deleteCatProduct(id){
 function openCatModal(id=null){
   catEditingId = id;
   const p = id ? catalogue.find(x=>x.id===id) : null;
-  document.getElementById('cat-modal-title').textContent = p ? `Modifier — ${p.label}` : 'Nouveau produit';
+  document.getElementById('cat-modal-title').textContent = p ? `✏️ Modifier — ${p.label}` : 'Nouveau produit';
   document.getElementById('cat-save-btn').textContent = p ? 'Enregistrer' : 'Ajouter le produit';
 
   document.getElementById('cp-label').value = p?.label || '';
-  document.getElementById('cp-icon').value = p?.icon || '■';
+  document.getElementById('cp-icon').value = p?.icon || '📦';
   document.getElementById('cp-cat').value = p?.cat || 'autre';
   document.getElementById('cp-color').value = p?.color || '#3b82f6';
   document.getElementById('cp-color-hex').value = p?.color || '#3b82f6';
@@ -3308,7 +3328,7 @@ function openCatModal(id=null){
   customCats.forEach(c=>{
     if(![...catSel2.options].find(o=>o.value===c)){
       const opt = document.createElement('option');
-      opt.value=c; opt.text='○ '+c;
+      opt.value=c; opt.text='🏷️ '+c;
       catSel2.insertBefore(opt, newOpt);
     }
   });
@@ -3339,7 +3359,7 @@ function duplicateCatProduct(id){
   openCatModal(); // ouvre en mode "nouveau"
   document.getElementById('cat-modal-title').textContent='Dupliquer un produit';
   document.getElementById('cp-label').value=(p.label||'')+' (copie)';
-  document.getElementById('cp-icon').value=p.icon||'■';
+  document.getElementById('cp-icon').value=p.icon||'📦';
   document.getElementById('cp-color').value=p.color||'#3b82f6';
   document.getElementById('cp-color-hex').value=p.color||'#3b82f6';
   document.getElementById('cp-unit').value=p.unit||'';
@@ -3357,7 +3377,7 @@ function duplicateCatProduct(id){
 
 async function saveCatProduct(){
   const label = document.getElementById('cp-label').value.trim();
-  const icon = document.getElementById('cp-icon').value.trim() || '■';
+  const icon = document.getElementById('cp-icon').value.trim() || '📦';
   // Si catégorie personnalisée, récupérer la valeur de l'input
   let cat = document.getElementById('cp-cat').value;
   if(cat === '__new__'){
@@ -3421,17 +3441,17 @@ async function fbWrite(path, value){
 function flagSyncBlocked(path){
   if(_fbRuleWarned) return;
   _fbRuleWarned = true;
-  showToast('▲ Lecture bloquée par les règles Firebase ('+path+'). Voir Configuration → Diagnostic de synchronisation.','error');
-  try{ pushNotif('▲','Synchronisation bloquée',`Le nœud « ${path} » est refusé en lecture. Mets les règles « .read/.write à la racine » (voir guide).`,'edit'); }catch(_){}
+  showToast('⚠️ Lecture bloquée par les règles Firebase ('+path+'). Voir Configuration → Diagnostic de synchronisation.','error');
+  try{ pushNotif('⚠️','Synchronisation bloquée',`Le nœud « ${path} » est refusé en lecture. Mets les règles « .read/.write à la racine » (voir guide).`,'edit'); }catch(_){}
 }
 async function runSyncDiagnostic(){
   const box=document.getElementById('sync-diag-box'); if(!box) return;
-  if(!fbReady){ box.innerHTML='<div style="font-size:13px;color:#fca5a5">× Firebase non connecté — vérifie firebase-config.js</div>'; return; }
+  if(!fbReady){ box.innerHTML='<div style="font-size:13px;color:#fca5a5">❌ Firebase non connecté — vérifie firebase-config.js</div>'; return; }
   const nodes=[
     ['events','Événements'],['stock','Stock'],['hours','Heures'],['catalogue','Catalogue'],
     ['clients','Clients'],['basePricing','Tarifs de base'],['config','Configuration'],['invoiceConfig','Config facture']
   ];
-  box.innerHTML='<div style="font-size:13px;color:var(--text2)">○ Test en cours…</div>';
+  box.innerHTML='<div style="font-size:13px;color:var(--text2)">🧪 Test en cours…</div>';
   let html='', okCount=0;
   for(const [path,label] of nodes){
     let read=false, write=false;
@@ -3440,7 +3460,7 @@ async function runSyncDiagnostic(){
     const ok = read && write;
     if(ok) okCount++;
     const color = ok?'var(--green2)':'#fca5a5';
-    const icon = ok?'✓':'×';
+    const icon = ok?'✅':'⛔';
     const detail = ok?'lecture + écriture OK':(!read&&!write?'bloqué (lecture + écriture)':(!write?'écriture bloquée':'lecture bloquée'));
     html+=`<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;">
       <span>${icon} <strong>${label}</strong> <span style="color:var(--text3)">/${path}</span></span>
@@ -3449,8 +3469,8 @@ async function runSyncDiagnostic(){
   // nettoie le nœud de diagnostic au cas où
   try{ await db.ref('__diag').remove(); }catch(e){}
   const banner = okCount===nodes.length
-    ? '<div style="color:var(--green2);font-weight:600;margin-bottom:8px;">✓ Tout est synchronisé ('+okCount+'/'+nodes.length+') — toi et ton frère voyez les mêmes données.</div>'
-    : '<div style="color:#fca5a5;font-weight:600;margin-bottom:8px;">▲ '+(nodes.length-okCount)+' module(s) bloqué(s). Corrige les règles Firebase (voir ci-dessous).</div>';
+    ? '<div style="color:var(--green2);font-weight:600;margin-bottom:8px;">✅ Tout est synchronisé ('+okCount+'/'+nodes.length+') — toi et ton frère voyez les mêmes données.</div>'
+    : '<div style="color:#fca5a5;font-weight:600;margin-bottom:8px;">⚠️ '+(nodes.length-okCount)+' module(s) bloqué(s). Corrige les règles Firebase (voir ci-dessous).</div>';
   box.innerHTML=banner+html;
 }
 
@@ -3464,11 +3484,11 @@ let basePricing = JSON.parse(localStorage.getItem('ep_base_pricing')||'null') ||
 let clientEditingId = null;
 
 const CLIENT_TYPES = {
-  association:{icon:'■', label:'Association'},
-  entreprise: {icon:'▪', label:'Entreprise'},
-  fidele:     {icon:'★', label:'Client fidèle'},
-  vip:        {icon:'★', label:'VIP'},
-  autre:      {icon:'▪', label:'Autre'}
+  association:{icon:'🤝', label:'Association'},
+  entreprise: {icon:'🏢', label:'Entreprise'},
+  fidele:     {icon:'⭐', label:'Client fidèle'},
+  vip:        {icon:'👑', label:'VIP'},
+  autre:      {icon:'📁', label:'Autre'}
 };
 function clientTypeIcon(t){return (CLIENT_TYPES[t]||CLIENT_TYPES.autre).icon;}
 function clientTypeLabel(t){return (CLIENT_TYPES[t]||CLIENT_TYPES.autre).label;}
@@ -3573,16 +3593,15 @@ function computeQuote(ev){
     unit = isNaN(unit) ? 0 : unit;
     const total = unit*qty;
     subtotal += total;
-    lines.push({id:pid, label, icon:meta?meta.icon:'■', qty, unit, total, offered:unit===0});
+    lines.push({id:pid, label, icon:meta?meta.icon:'📦', qty, unit, total, offered:unit===0});
   });
   const discountPct = client ? (parseFloat(client.discount)||0) : 0;
   const discountAmt = subtotal * discountPct/100;
   const deliveryFee = client && client.deliveryFee!==undefined && client.deliveryFee!=='' ? (parseFloat(client.deliveryFee)||0) : (parseFloat(basePricing.deliveryFee)||0);
   const total = Math.max(0, subtotal - discountAmt) + deliveryFee;
-  return {client, profileName: client?`${clientTypeIcon(client.type)} ${client.company}`:'○ Tarif de base (client inconnu)', lines, subtotal, discountPct, discountAmt, deliveryFee, total};
+  return {client, profileName: client?`${clientTypeIcon(client.type)} ${client.company}`:'🏷️ Tarif de base (client inconnu)', lines, subtotal, discountPct, discountAmt, deliveryFee, total};
 }
-const _EMO=/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]/gu;
-function ICO(x){ const t=String(x==null?'':x).replace(_EMO,'').trim(); return t||'●'; }
+function ICO(x){ const t=String(x==null?'':x).trim(); return t||'📦'; }
 function fmtEur(n){ return (Math.round((n||0)*100)/100).toLocaleString('fr-FR',{minimumFractionDigits: (n%1?2:0), maximumFractionDigits:2})+' €'; }
 // Échappe le HTML (utilisé pour remplir les listes d'autocomplétion en toute sécurité)
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -3599,10 +3618,10 @@ function renderClients(){
     return true;
   });
   if(!clients.length){
-    el.innerHTML='<div class="empty"><div class="empty-icon">◦</div><div class="empty-text">Aucun client enregistré.<br>Ajoute tes clients récurrents pour automatiser leurs devis.</div></div>';
+    el.innerHTML='<div class="empty"><div class="empty-icon">👥</div><div class="empty-text">Aucun client enregistré.<br>Ajoute tes clients récurrents pour automatiser leurs devis.</div></div>';
     return;
   }
-  if(!list.length){ el.innerHTML='<div class="empty"><div class="empty-icon">•</div><div class="empty-text">Aucun client trouvé</div></div>'; return; }
+  if(!list.length){ el.innerHTML='<div class="empty"><div class="empty-icon">🔍</div><div class="empty-text">Aucun client trouvé</div></div>'; return; }
   el.innerHTML=list.map(c=>{
     const nbPrices=Object.values(c.prices||{}).filter(v=>v!==''&&v!==undefined&&v!==null).length;
     const disc=parseFloat(c.discount)||0;
@@ -3612,17 +3631,17 @@ function renderClients(){
         <div>
           <div class="client-name">${clientTypeIcon(c.type)} ${c.company}</div>
           <div class="client-meta">${clientTypeLabel(c.type)}${c.ref?' · '+c.ref:''}${c.contact?' · '+c.contact:''}</div>
-          ${(clientEmails(c).length||clientAliases(c).length>1)?`<div style="font-size:11px;color:var(--text3);margin-top:3px;">${clientEmails(c).length?'@ '+clientEmails(c).join(', '):''}${clientAliases(c).length>1?`${clientEmails(c).length?' · ':''}Aa ${clientAliases(c).length-1} alias`:''}</div>`:''}
+          ${(clientEmails(c).length||clientAliases(c).length>1)?`<div style="font-size:11px;color:var(--text3);margin-top:3px;">${clientEmails(c).length?'📧 '+clientEmails(c).join(', '):''}${clientAliases(c).length>1?`${clientEmails(c).length?' · ':''}Aa ${clientAliases(c).length-1} alias`:''}</div>`:''}
           <div class="client-tags">
-            ${disc>0?`<span class="client-tag gold">○ −${disc}%</span>`:''}
-            <span class="client-tag">→ ${fee>0?fmtEur(fee):'Livraison offerte'}</span>
-            <span class="client-tag ${nbPrices>0?'green':''}">€ ${nbPrices>0?nbPrices+' prix perso':'tarif de base'}</span>
+            ${disc>0?`<span class="client-tag gold">🎁 −${disc}%</span>`:''}
+            <span class="client-tag">🚚 ${fee>0?fmtEur(fee):'Livraison offerte'}</span>
+            <span class="client-tag ${nbPrices>0?'green':''}">💶 ${nbPrices>0?nbPrices+' prix perso':'tarif de base'}</span>
           </div>
-          ${c.note?`<div style="font-size:11px;color:var(--text3);margin-top:6px;font-style:italic;">${c.note}</div>`:''}
+          ${c.note?`<div style="font-size:11px;color:var(--text3);margin-top:6px;font-style:italic;">📝 ${c.note}</div>`:''}
         </div>
         <div style="display:flex;gap:5px;flex-shrink:0;">
-          <button class="btn-xs" onclick="openClientModal('${c.id}')">Modifier</button>
-          <button class="btn-xs danger" onclick="deleteClient('${c.id}')">×</button>
+          <button class="btn-xs" onclick="openClientModal('${c.id}')">✏️ Modifier</button>
+          <button class="btn-xs danger" onclick="deleteClient('${c.id}')">🗑</button>
         </div>
       </div>
     </div>`;
@@ -3631,8 +3650,8 @@ function renderClients(){
 function renderBasePricingPreview(){
   const el=document.getElementById('base-pricing-preview'); if(!el) return;
   const set=Object.entries(basePricing.prices||{}).filter(([,v])=>v!==''&&v!==undefined&&v!==null&&parseFloat(v)>0);
-  if(!set.length){ el.innerHTML='<div style="font-size:12px;color:var(--text3);margin-top:8px;">▲ Aucun prix de base défini. Clique « Modifier la grille de base » pour les renseigner.</div>'; return; }
-  el.innerHTML='<div class="client-tags" style="margin-top:10px;">'+set.slice(0,12).map(([pid,v])=>{const m=STOCK_META.find(s=>s.id===pid)||catalogue.find(c=>c.id===pid);return `<span class="client-tag">${m?m.icon:'■'} ${m?m.label:pid} : ${fmtEur(parseFloat(v))}</span>`;}).join('')+(set.length>12?`<span class="client-tag">+${set.length-12}…</span>`:'')+(basePricing.deliveryFee>0?`<span class="client-tag gold">→ ${fmtEur(basePricing.deliveryFee)}</span>`:'')+'</div>';
+  if(!set.length){ el.innerHTML='<div style="font-size:12px;color:var(--text3);margin-top:8px;">⚠️ Aucun prix de base défini. Clique « Modifier la grille de base » pour les renseigner.</div>'; return; }
+  el.innerHTML='<div class="client-tags" style="margin-top:10px;">'+set.slice(0,12).map(([pid,v])=>{const m=STOCK_META.find(s=>s.id===pid)||catalogue.find(c=>c.id===pid);return `<span class="client-tag">${m?m.icon:'📦'} ${m?m.label:pid} : ${fmtEur(parseFloat(v))}</span>`;}).join('')+(set.length>12?`<span class="client-tag">+${set.length-12}…</span>`:'')+(basePricing.deliveryFee>0?`<span class="client-tag gold">🚚 ${fmtEur(basePricing.deliveryFee)}</span>`:'')+'</div>';
 }
 
 // ── Construit les lignes de prix (produits actifs groupés par catégorie) ──
@@ -3657,7 +3676,7 @@ function buildPricingRows(containerId, valueObj, inputPrefix){
 function openClientModal(id=null){
   clientEditingId=id;
   const c=id?clients.find(x=>x.id===id):null;
-  document.getElementById('client-modal-title').textContent=c?`${c.company}`:'Nouveau client';
+  document.getElementById('client-modal-title').textContent=c?`✏️ ${c.company}`:'Nouveau client';
   document.getElementById('client-save-btn').textContent=c?'Enregistrer':'Ajouter le client';
   document.getElementById('cl-company').value=c?.company||'';
   document.getElementById('cl-type').value=c?.type||'entreprise';
@@ -3758,18 +3777,18 @@ function openQuoteModal(id){
   const ev=findEv(id); if(!ev){showToast('Événement introuvable','error');return;}
   quoteEventId=id;
   const q=computeQuote(ev);
-  document.getElementById('quote-modal-title').textContent='@ Devis — '+(ev.salon||ev.client||'');
+  document.getElementById('quote-modal-title').textContent='📨 Devis — '+(ev.salon||ev.client||'');
   // Bandeau profil
   const banner=document.getElementById('quote-profile-banner');
   banner.className='quote-banner'+(q.client?'':' base');
   let how='';
   if(q.client){
     const evEmail=normEmail(ev.email)||pickEmail(ev.contact);
-    how = (evEmail && clientEmails(q.client).includes(evEmail)) ? ' (reconnu par email @)' : ' (reconnu par nom)';
+    how = (evEmail && clientEmails(q.client).includes(evEmail)) ? ' (reconnu par email 📧)' : ' (reconnu par nom)';
   }
   banner.innerHTML=q.client
-    ? `✓ Client reconnu : <strong>${q.client.company}</strong> (${clientTypeLabel(q.client.type)})${how} — tarifs personnalisés appliqués`
-    : `○ Client non enregistré — <strong>tarif de base</strong> appliqué. <span style="opacity:.85">Tu peux l'ajouter dans « Clients & Tarifs ».</span>`;
+    ? `✅ Client reconnu : <strong>${q.client.company}</strong> (${clientTypeLabel(q.client.type)})${how} — tarifs personnalisés appliqués`
+    : `🏷️ Client non enregistré — <strong>tarif de base</strong> appliqué. <span style="opacity:.85">Tu peux l'ajouter dans « Clients & Tarifs ».</span>`;
   // Validité + email + remise + frais (pré-remplis depuis le devis enregistré si présent)
   const saved=ev.quote||{};
   document.getElementById('q-validity').value=saved.validity||15;
@@ -3838,15 +3857,15 @@ function quoteEmailBody(ev,q){
   }).join('\n');
   let body=`${q.intro}\n\n`;
   body+=`━━━━━━━━━━━━━━━━━━━━━━━\n   DEVIS — Events Café\n━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
-  body+=`■ Événement : ${ev.salon||'—'}\n□ Stand : ${ev.stand||'—'}\n`;
-  if(ev.deliveryAddress) body+=`● Livraison : ${ev.deliveryAddress}\n`;
-  body+=`■ Montage : ${emFmtDate(ev.start)}\n→ Retour : ${emFmtDate(ev.end)}\n\n`;
+  body+=`🎪 Événement : ${ev.salon||'—'}\n🪧 Stand : ${ev.stand||'—'}\n`;
+  if(ev.deliveryAddress) body+=`📍 Livraison : ${ev.deliveryAddress}\n`;
+  body+=`📦 Montage : ${emFmtDate(ev.start)}\n📤 Retour : ${emFmtDate(ev.end)}\n\n`;
   body+=`── Matériel ──\n${lines||'   • (aucun)'}\n\n`;
   body+=`Sous-total : ${fmtEur(q.subtotal)}\n`;
   if(q.discountPct>0) body+=`Remise (−${q.discountPct}%) : −${fmtEur(q.discountAmt)}\n`;
   body+=`Frais de livraison : ${q.deliveryFee>0?fmtEur(q.deliveryFee):'Offerts'}\n`;
   body+=`━━━━━━━━━━━━━━━━━━━━━━━\nTOTAL : ${fmtEur(q.total)}\n━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
-  body+=`▪ Devis valable jusqu'au ${validUntil}.\nPour confirmer votre commande, répondez simplement à cet email.\n\nMerci de votre confiance,\nEvents Café — Call · Install · Smile ●`;
+  body+=`📅 Devis valable jusqu'au ${validUntil}.\nPour confirmer votre commande, répondez simplement à cet email.\n\nMerci de votre confiance,\nEvents Café — Call · Install · Smile ☕`;
   return body;
 }
 
@@ -3881,7 +3900,7 @@ async function sendQuote(){
     // Le statut passe automatiquement à "Devis envoyé" (sauf si déjà plus avancé)
     if(normStatus(ev.status)==='devis_a_envoyer') patch.status='a_livrer';
     await persistUpdate(quoteEventId, patch);
-    pushNotif('@','Devis envoyé',`${ev.client} — ${fmtEur(q.total)} → ${email}`,'edit');
+    pushNotif('📨','Devis envoyé',`${ev.client} — ${fmtEur(q.total)} → ${email}`,'edit');
     showToast('Devis envoyé au client ✓','success');
     closeQuoteModal();
   }catch(e){ console.error(e); showToast('Erreur lors de l\'envoi','error'); btn.innerHTML=old; btn.disabled=false; }
@@ -3890,7 +3909,9 @@ async function sendQuote(){
 // ══════════════════════════════════════════════════════
 // DEVIS / FACTURE DE LA COMMANDE (organisateur + tous ses clients)
 // ══════════════════════════════════════════════════════
-const EMITTER={name:'EauService Events',addr:'415 avenue du Pylone, 06600 Antibes',tel:'06 63 24 08 43',mail:'contact@eau-service-events.fr',web:'eau-service-events.fr'};
+const EMITTER={name:'EauService Events',slogan:'Location de matériel pour salons & événements',addr:'415 avenue du Pylone, 06600 Antibes',tel:'06 63 24 08 43',mail:'contact@eau-service-events.fr',web:'eau-service-events.fr'};
+const OQ_THEMES={eau:{n:'Bleu eau',a:'#0b5fa5',b:'#1fa2e8',c:'#7dd3fc',t:'#eaf6fd',ink:'#0c2a44'},nuit:{n:'Bleu nuit',a:'#0a1f44',b:'#2563eb',c:'#93c5fd',t:'#edf2fb',ink:'#0a1f44'},orange:{n:'Orange café',a:'#b45309',b:'#f59e0b',c:'#fcd34d',t:'#fff6e5',ink:'#3b2a10'}};
+const OQ_CONDS=['Livraison et installation du matériel incluses','Reprise du matériel à la fin de l’événement','Acompte de 30 % à la commande','Paiement à réception de facture','Consommables inclus selon le pack choisi'];
 let oqKey=null, oqState=null;
 function orderFiches(key){ return events.filter(e=>e.orderId===key).sort((a,b)=>(a.clientIndex||0)-(b.clientIndex||0)); }
 function oqGroupFor(ev){
@@ -3907,7 +3928,7 @@ function oqBuild(fiches){
   const who=lead.organizerContact||lead.organizer||lead.billingName||lead.client||'';
   return {docType:'devis', number:'', date:todayISO(), validity:15, tva:20, discountPct:c.discountPct||0, deliveryFee:c.deliveryFee||0,
     intro:'Bonjour '+who+',\n\nVeuillez trouver ci-joint notre devis pour '+(lead.salon||'votre événement')+'.',
-    note:'', detail:true,
+    note:'', detail:true, theme:'eau', showUnit:true, conds:[],
     bill:{name:lead.organizer||lead.billingName||lead.client||'', contact:lead.organizerContact||'', email:lead.email||'', phone:lead.billingPhone||'', addr:lead.billingAddress||'', siret:lead.siret||''},
     groups:fiches.map(oqGroupFor), general:[]};
 }
@@ -3918,6 +3939,7 @@ function openOrderQuote(key,docType){
   const built=oqBuild(fiches);
   if(saved){ oqState=JSON.parse(JSON.stringify(saved)); oqState.general=oqState.general||[]; oqState.groups=oqState.groups||[]; oqState.groups.forEach(g=>{ g.lines=g.lines||[]; }); oqState.groups=fiches.map(ev=>oqState.groups.find(g=>g.evId===ev.id)||built.groups.find(g=>g.evId===ev.id)); oqState.groups.forEach((g,i)=>{ g.title=built.groups[i].title; }); }
   else oqState=built;
+  oqState.theme=oqState.theme||'eau'; if(oqState.showUnit===undefined) oqState.showUnit=true; oqState.conds=oqState.conds||[];
   if(docType) oqState.docType=docType;
   document.getElementById('oq-overlay').style.display='flex';
   oqRender();
@@ -3935,35 +3957,57 @@ function oqLine(gi,li,f,v,el){ const arr=gi<0?oqState.general:oqState.groups[gi]
 function oqAdd(gi){ (gi<0?oqState.general:oqState.groups[gi].lines).push({label:'',qty:1,unit:0}); oqRender(); }
 function oqDel(gi,li){ (gi<0?oqState.general:oqState.groups[gi].lines).splice(li,1); oqRender(); }
 function oqRow(gi,li,l){
-  return `<div class="oq-line"><input class="form-input" value="${esc(l.label)}" placeholder="Désignation" oninput="oqLine(${gi},${li},'label',this.value)"><input class="form-input" type="number" step="any" value="${l.qty}" oninput="oqLine(${gi},${li},'qty',this.value)"><input class="form-input oq-u${(+l.unit||0)?'':' warn'}" type="number" step="any" value="${l.unit||''}" placeholder="Prix" oninput="oqLine(${gi},${li},'unit',this.value,this)"><div class="oq-t" id="oqt-${gi}-${li}"></div><button class="btn-xs" onclick="oqDel(${gi},${li})">×</button></div>`;
+  return `<div class="oq-line"><input class="form-input" value="${esc(l.label)}" placeholder="Désignation" oninput="oqLine(${gi},${li},'label',this.value)"><input class="form-input" type="number" step="any" value="${l.qty}" oninput="oqLine(${gi},${li},'qty',this.value)"><input class="form-input oq-u${(+l.unit||0)?'':' warn'}" type="number" step="any" value="${l.unit||''}" placeholder="Prix" oninput="oqLine(${gi},${li},'unit',this.value,this)"><div class="oq-t" id="oqt-${gi}-${li}"></div><button class="btn-xs" onclick="oqDel(${gi},${li})">🗑</button></div>`;
 }
 function oqField(label,path,val,type){ return `<div class="form-group"><label class="form-label">${label}</label><input class="form-input" type="${type||'text'}" value="${esc(val)}" oninput="oqSet('${path}',this.value)"></div>`; }
+function oqTheme(k,){ oqState.theme=k; document.querySelectorAll('.oq-th').forEach(b=>b.classList.toggle('on',b.dataset.t===k)); oqPreview(); }
+function oqCond(i,el){ const t=OQ_CONDS[i], a=oqState.conds=oqState.conds||[], x=a.indexOf(t); if(x>=0) a.splice(x,1); else a.push(t); if(el) el.classList.toggle('on',x<0); oqPreview(); }
+let oqPrevT=null;
+function oqPreview(){
+  clearTimeout(oqPrevT);
+  oqPrevT=setTimeout(()=>{
+    const fr=document.getElementById('oq-frame'); if(!fr||!oqState||fr.offsetParent===null) return;
+    const lead=orderFiches(oqKey)[0]; if(!lead) return;
+    let y=0; try{ y=fr.contentWindow.scrollY||0; }catch(e){}
+    fr.onload=()=>{ try{ fr.contentWindow.scrollTo(0,y); }catch(e){} };
+    fr.srcdoc=oqHtml(oqState,lead,true);
+  },250);
+}
 function oqRender(){
   const q=oqState, fac=q.docType==='facture', lead=orderFiches(oqKey)[0]||{};
   document.getElementById('oq-title').textContent=(fac?'Facture':'Devis')+' — '+(q.bill.name||'')+(lead.salon?' · '+lead.salon:'');
-  let h=`<div class="oq-sec" style="margin-top:0"><span>Document</span><span class="oq-seg"><button class="${fac?'':'on'}" onclick="oqType('devis')">Devis</button><button class="${fac?'on':''}" onclick="oqType('facture')">Facture</button></span></div>
+  const sw=Object.keys(OQ_THEMES).map(k=>`<button type="button" class="oq-th${q.theme===k?' on':''}" data-t="${k}" onclick="oqTheme('${k}')"><i style="background:linear-gradient(135deg,${OQ_THEMES[k].a},${OQ_THEMES[k].b})"></i>${OQ_THEMES[k].n}</button>`).join('');
+  const cd=OQ_CONDS.map((t,i)=>`<button type="button" class="oq-cd${(q.conds||[]).includes(t)?' on':''}" onclick="oqCond(${i},this)">${esc(t)}</button>`).join('');
+  let h=`<div class="oq-wrap"><div class="oq-form">
+  <div class="oq-sec" style="margin-top:0"><span>Document</span><span class="oq-seg"><button class="${fac?'':'on'}" onclick="oqType('devis')">📄 Devis</button><button class="${fac?'on':''}" onclick="oqType('facture')">🧾 Facture</button></span></div>
   <div class="oq-grid">${oqField('Date','date',q.date,'date')}${fac?oqField('N° de facture','number',q.number):oqField('Validité (jours)','validity',q.validity,'number')}
   <div class="form-group"><label class="form-label">TVA</label><select class="form-select" onchange="oqSet('tva',this.value)"><option value="20"${+q.tva===20?' selected':''}>20 %</option><option value="10"${+q.tva===10?' selected':''}>10 %</option><option value="0"${+q.tva===0?' selected':''}>Non applicable (0 %)</option></select></div></div>
-  <details class="oq-det"><summary>Destinataire : ${esc(q.bill.name||'—')}${q.bill.email?' · '+esc(q.bill.email):''}</summary>
+  <div class="oq-perso"><div class="oq-perso-t">🎨 Personnaliser le document</div>
+    <div class="oq-perso-r"><span>Couleurs</span><div class="oq-ths">${sw}</div></div>
+    <div class="oq-perso-r"><span>Affichage</span><div class="oq-tg"><label><input type="checkbox" ${q.detail?'checked':''} onchange="oqSet('detail',this.checked)"> Détail par stand</label><label><input type="checkbox" ${q.showUnit!==false?'checked':''} onchange="oqSet('showUnit',this.checked)"> Prix unitaires</label></div></div>
+    <div class="oq-perso-r col"><span>Conditions à afficher <em>(un clic pour ajouter)</em></span><div class="oq-cds">${cd}</div></div>
+  </div>
+  <details class="oq-det"><summary>👤 Destinataire : ${esc(q.bill.name||'—')}${q.bill.email?' · '+esc(q.bill.email):''}</summary>
   <div class="oq-grid" style="margin-top:8px">${oqField('Société','bill.name',q.bill.name)}${oqField('Contact','bill.contact',q.bill.contact)}${oqField('E-mail','bill.email',q.bill.email,'email')}${oqField('Téléphone','bill.phone',q.bill.phone,'tel')}${oqField('Adresse de facturation','bill.addr',q.bill.addr)}${oqField('SIRET / TVA','bill.siret',q.bill.siret)}</div></details>
-  <div class="oq-sec"><span>Lignes par client</span><span style="display:flex;gap:6px"><label style="font-size:11px;text-transform:none;letter-spacing:0;font-weight:500"><input type="checkbox" ${q.detail?'checked':''} onchange="oqSet('detail',this.checked)"> détail par stand sur le document</label><button class="btn-xs" onclick="oqRegen()">Recalculer</button></span></div>`;
-  q.groups.forEach((g,gi)=>{ h+=`<div class="oq-grp"><div class="oq-gt"><span>${esc(g.title)}</span><span id="oqg-${gi}"></span></div>${g.lines.map((l,li)=>oqRow(gi,li,l)).join('')}<button class="btn-xs" onclick="oqAdd(${gi})">+ Ligne</button></div>`; });
-  h+=`<div class="oq-sec"><span>Lignes générales (livraison, installation, remise…)</span></div><div class="oq-grp">${q.general.map((l,li)=>oqRow(-1,li,l)).join('')}<button class="btn-xs" onclick="oqAdd(-1)">+ Ligne</button></div>
+  <div class="oq-sec"><span>Lignes par client (prix modifiables)</span><button class="btn-xs" onclick="oqRegen()">🔄 Recalculer</button></div>`;
+  q.groups.forEach((g,gi)=>{ h+=`<div class="oq-grp"><div class="oq-gt"><span>${esc(g.title)}</span><span id="oqg-${gi}"></span></div>${g.lines.map((l,li)=>oqRow(gi,li,l)).join('')}<button class="btn-xs" onclick="oqAdd(${gi})">➕ Ligne</button></div>`; });
+  h+=`<div class="oq-sec"><span>Lignes générales (installation, remise…)</span></div><div class="oq-grp">${q.general.map((l,li)=>oqRow(-1,li,l)).join('')}<button class="btn-xs" onclick="oqAdd(-1)">➕ Ligne</button></div>
   <div class="oq-grid two" style="margin-top:8px">${oqField('Remise globale (%)','discountPct',q.discountPct,'number')}${oqField('Frais de livraison (€ HT)','deliveryFee',q.deliveryFee,'number')}</div>
   <div class="oq-tot"><div><span>Sous-total HT</span><span id="oq-sub"></span></div><div><span>Remise</span><span id="oq-disc"></span></div><div><span>Livraison</span><span id="oq-fee"></span></div><div><span>Total HT</span><span id="oq-ht"></span></div><div><span>TVA</span><span id="oq-tva"></span></div><div class="big"><span>Total TTC</span><span id="oq-ttc"></span></div></div>
-  <div class="oq-sec"><span>Message (corps de l’e-mail) et remarque</span></div>
+  <div class="oq-sec"><span>Message de l’e-mail et remarque</span></div>
   <div class="form-group"><textarea class="form-textarea" style="min-height:70px" oninput="oqSet('intro',this.value)">${esc(q.intro)}</textarea></div>
   <div class="form-group"><label class="form-label">Remarque affichée sur le document (facultatif)</label><textarea class="form-textarea" style="min-height:44px" oninput="oqSet('note',this.value)">${esc(q.note)}</textarea></div>
-  ${q.sentAt?`<div style="font-size:12px;color:var(--green2)">Marqué comme envoyé le ${new Date(q.sentAt).toLocaleString('fr-FR')}${q.sentTo?' à '+esc(q.sentTo):''}</div>`:''}`;
+  ${q.sentAt?`<div style="font-size:12px;color:var(--green2)">Marqué comme envoyé le ${new Date(q.sentAt).toLocaleString('fr-FR')}${q.sentTo?' à '+esc(q.sentTo):''}</div>`:''}
+  </div><div class="oq-prev"><div class="oq-prev-h">👁 Aperçu en direct</div><iframe id="oq-frame" title="Aperçu du document"></iframe></div></div>`;
   document.getElementById('oq-body').innerHTML=h;
-  oqRecalc();
+  oqRecalc(); oqPreview();
 }
 function oqRecalc(){
   const q=oqState; if(!q) return; const c=oqCalc(q), $=id=>document.getElementById(id);
   q.groups.forEach((g,gi)=>{ let t=0; g.lines.forEach((l,li)=>{ const v=(+l.qty||0)*(+l.unit||0); t+=v; const e=$('oqt-'+gi+'-'+li); if(e) e.textContent=(+l.unit)?fmtEur(v):'—'; }); const e=$('oqg-'+gi); if(e) e.textContent=fmtEur(t); });
   q.general.forEach((l,li)=>{ const e=$('oqt--1-'+li); if(e) e.textContent=fmtEur((+l.qty||0)*(+l.unit||0)); });
   const set=(id,v)=>{ const e=$(id); if(e) e.textContent=v; };
-  set('oq-sub',fmtEur(c.sub)); set('oq-disc',c.disc?'−'+fmtEur(c.disc):'—'); set('oq-fee',c.fee?fmtEur(c.fee):'—'); set('oq-ht',fmtEur(c.ht)); set('oq-tva',+q.tva?fmtEur(c.tva):'—'); set('oq-ttc',fmtEur(c.ttc));
+  oqPreview(); set('oq-sub',fmtEur(c.sub)); set('oq-disc',c.disc?'−'+fmtEur(c.disc):'—'); set('oq-fee',c.fee?fmtEur(c.fee):'—'); set('oq-ht',fmtEur(c.ht)); set('oq-tva',+q.tva?fmtEur(c.tva):'—'); set('oq-ttc',fmtEur(c.ttc));
 }
 async function oqSave(silent){
   const fiches=orderFiches(oqKey); if(!fiches.length) return;
@@ -3995,6 +4039,7 @@ function oqText(q,lead){
   q.general.forEach(l=>{ t+='• '+l.label+' : '+fmtEur((+l.qty||0)*(+l.unit||0))+' HT\n'; });
   if(c.disc) t+='• Remise : −'+fmtEur(c.disc)+'\n';
   t+='\nTotal HT : '+fmtEur(c.ht)+(+q.tva?'\nTVA '+q.tva+' % : '+fmtEur(c.tva)+'\nTotal TTC : '+fmtEur(c.ttc):'')+'\n\n';
+  if(q.conds&&q.conds.length) t+='Conditions :\n'+q.conds.map(x=>'• '+x).join('\n')+'\n\n';
   t+=fac?'La facture détaillée est jointe à ce message.':'Le devis détaillé est joint à ce message'+(q.validity?' (valable '+q.validity+' jours).':'.');
   return t+'\n\nCordialement,\n'+EMITTER.name+'\n'+EMITTER.tel+' · '+EMITTER.mail;
 }
@@ -4003,33 +4048,61 @@ function oqEmail(){
   const subj=(q.docType==='facture'?'Facture':'Devis')+' — '+(lead.salon||EMITTER.name);
   window.location.href='mailto:'+encodeURIComponent(q.bill.email||'')+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(oqText(q,lead));
 }
-function oqHtml(q,lead){
-  const fac=q.docType==='facture', c=oqCalc(q);
-  const rows=ls=>ls.filter(l=>l.label||+l.unit).map(l=>`<tr><td>${esc(l.label)}</td><td class="r">${+l.qty||0}</td><td class="r">${+l.unit?fmtEur(+l.unit):'Offert'}</td><td class="r">${+l.unit?fmtEur((+l.qty||0)*(+l.unit)):'—'}</td></tr>`).join('');
-  let body='';
-  if(q.detail){ q.groups.forEach(g=>{ if(g.lines.length) body+=`<tr class="g"><td colspan="4">${esc(g.title)}</td></tr>`+rows(g.lines); }); }
+function oqHtml(q,lead,preview){
+  const th=OQ_THEMES[q.theme]||OQ_THEMES.eau, fac=q.docType==='facture', c=oqCalc(q), unitCol=q.showUnit!==false, cols=unitCol?4:3;
+  const rows=ls=>ls.filter(l=>l.label||+l.unit).map(l=>`<tr><td class="d">${esc(l.label)}</td><td class="r">${+l.qty||0}</td>${unitCol?`<td class="r">${+l.unit?fmtEur(+l.unit):'Offert'}</td>`:''}<td class="r b">${+l.unit?fmtEur((+l.qty||0)*(+l.unit)):'—'}</td></tr>`).join('');
+  let body='', nbStands=q.groups.filter(g=>g.lines.length).length;
+  if(q.detail){ q.groups.forEach(g=>{ if(!g.lines.length) return; const st=g.lines.reduce((a,l)=>a+(+l.qty||0)*(+l.unit||0),0); body+=`<tr class="g"><td colspan="${cols-1}"><span class="dp"></span>${esc(g.title)}</td><td class="r">${fmtEur(st)}</td></tr>`+rows(g.lines); }); }
   else { const m={}; q.groups.forEach(g=>g.lines.forEach(l=>{ const k=l.label+'|'+l.unit; if(!m[k]) m[k]={label:l.label,unit:l.unit,qty:0}; m[k].qty+=(+l.qty||0); })); body+=rows(Object.values(m)); }
-  if(q.general.length) body+=(q.detail?'<tr class="g"><td colspan="4">Divers</td></tr>':'')+rows(q.general);
+  if(q.general.length) body+=(q.detail?`<tr class="g"><td colspan="${cols-1}"><span class="dp"></span>Prestations complémentaires</td><td></td></tr>`:'')+rows(q.general);
   const d=q.date?new Date(q.date+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
-  const b=q.bill;
-  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${fac?'Facture':'Devis'} — ${esc(b.name)}</title><style>
-  *{box-sizing:border-box}body{font-family:Helvetica,Arial,sans-serif;color:#111;max-width:780px;margin:0 auto;padding:28px 22px;font-size:13px;line-height:1.45}
-  .top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}.em b{font-size:17px}.em div{color:#444}
-  h1{margin:0;font-size:22px;letter-spacing:1px;text-transform:uppercase;text-align:right}.meta{text-align:right;color:#444}
-  .to{margin:0 0 18px;padding:10px 12px;background:#f4f6f9;border-radius:6px}.to b{font-size:14px}
-  table{width:100%;border-collapse:collapse;margin-top:8px}th{background:#1f2937;color:#fff;text-align:left;font-size:11px;padding:7px 8px;text-transform:uppercase;letter-spacing:.5px}
-  td{padding:6px 8px;border-bottom:1px solid #e5e7eb;vertical-align:top}.r{text-align:right;white-space:nowrap}th.r{text-align:right}tr.g td{background:#eef2f7;font-weight:700;border-bottom:none;padding-top:9px}
-  .tot{margin:14px 0 0 auto;width:290px}.tot div{display:flex;justify-content:space-between;padding:3px 0}.tot .big{border-top:2px solid #111;margin-top:5px;padding-top:7px;font-size:16px;font-weight:800}
-  .note{margin-top:22px;color:#444}.noprint{text-align:center;margin:22px 0 0}.noprint button{background:#1E6FD9;color:#fff;border:none;border-radius:8px;padding:12px 26px;font-size:15px;font-weight:700;cursor:pointer}
-  @media print{.noprint{display:none}body{padding:0}}@media(max-width:560px){.tot{width:100%}h1,.meta{text-align:left}}</style></head><body>
-  <div class="top"><div class="em"><b>${EMITTER.name}</b><div>${EMITTER.addr}</div><div>${EMITTER.tel} · ${EMITTER.mail}</div><div>${EMITTER.web}</div></div>
-  <div><h1>${fac?'Facture':'Devis'}</h1><div class="meta">${d}${fac&&q.number?'<br>N° '+esc(q.number):''}</div></div></div>
-  <div class="to"><b>${esc(b.name)}</b>${b.contact?'<br>'+esc(b.contact):''}${b.addr?'<br>'+esc(b.addr):''}${b.siret?'<br>SIRET / TVA : '+esc(b.siret):''}${b.email||b.phone?'<br>'+esc([b.email,b.phone].filter(Boolean).join(' · ')):''}</div>
-  <div><b>${esc(lead.salon||'')}</b>${lead.deliveryAddress?' — '+esc((lead.deliveryAddress||'').split(' — ')[0]):''}<br>Du ${emFmtDate(lead.start)} au ${emFmtDate(lead.end)}</div>
-  <table><thead><tr><th>Désignation</th><th class="r">Qté</th><th class="r">PU HT</th><th class="r">Total HT</th></tr></thead><tbody>${body}</tbody></table>
-  <div class="tot"><div><span>Sous-total HT</span><span>${fmtEur(c.sub)}</span></div>${c.disc?`<div><span>Remise ${+q.discountPct} %</span><span>−${fmtEur(c.disc)}</span></div>`:''}${c.fee?`<div><span>Livraison</span><span>${fmtEur(c.fee)}</span></div>`:''}<div><span>Total HT</span><span>${fmtEur(c.ht)}</span></div>${+q.tva?`<div><span>TVA ${+q.tva} %</span><span>${fmtEur(c.tva)}</span></div>`:'<div><span>TVA non applicable</span><span>—</span></div>'}<div class="big"><span>Total TTC</span><span>${fmtEur(c.ttc)}</span></div></div>
-  ${q.note?`<div class="note">${esc(q.note).replace(/\n/g,'<br>')}</div>`:''}${!fac&&q.validity?`<div class="note">Devis valable ${q.validity} jours.</div>`:''}
-  <div class="noprint"><button onclick="window.print()">Télécharger / Imprimer (PDF)</button></div></body></html>`;
+  const b=q.bill, venue=(lead.deliveryAddress||'').split(' — ')[0];
+  const drop='<svg viewBox="0 0 24 24"><path d="M12 2.4c3.3 4.1 6.2 7.2 6.2 10.8a6.2 6.2 0 0 1-12.4 0C5.8 9.6 8.7 6.5 12 2.4z" fill="#fff"/><path d="M9 14.2a3.2 3.2 0 0 0 2.6 3" fill="none" stroke="'+th.b+'" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  const conds=(q.conds||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+  const addr=EMITTER.addr.split(', ');
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${fac?'Facture':'Devis'} — ${esc(b.name)}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"><style>
+  @page{size:A4;margin:0}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{margin:0;background:#e9eef3;font-family:'DM Sans',Helvetica,Arial,sans-serif;color:${th.ink};font-size:13px;line-height:1.5}
+  .pg{max-width:840px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 10px 40px rgba(0,0,0,.15)}
+  .hd{position:relative;overflow:hidden;color:#fff;padding:34px 38px 62px;background:linear-gradient(120deg,${th.a} 0%,${th.b} 70%,${th.c} 130%);display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+  .bub{position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}.b1{width:170px;height:170px;right:-30px;top:-60px}.b2{width:90px;height:90px;right:150px;top:46px;background:rgba(255,255,255,.09)}
+  .brand{display:flex;align-items:center;gap:14px;position:relative}.lg{width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}.lg svg{width:30px;height:30px}
+  .bn{font-family:Syne,'DM Sans',sans-serif;font-weight:800;font-size:24px;line-height:1.05;letter-spacing:-.3px}.bn b{color:${th.c}}.bs{font-size:11.5px;opacity:.88;margin-top:4px}
+  .ti{text-align:right;position:relative}.tt{font-family:Syne,'DM Sans',sans-serif;font-size:36px;font-weight:800;letter-spacing:3px;line-height:1}.td{margin-top:8px;display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 14px;font-size:12px}
+  .wave{position:absolute;left:0;bottom:-1px;width:100%;height:34px;display:block}
+  .in{padding:6px 38px 30px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:4px 0 22px}
+  .card{background:${th.t};border-radius:12px;border-left:4px solid ${th.b};padding:12px 16px}.card h4{margin:0 0 5px;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:${th.a}}.card b{font-size:14.5px}.card div{color:#3a4a5c}
+  table{width:100%;border-collapse:separate;border-spacing:0}
+  th{background:${th.a};color:#fff;text-align:left;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;padding:10px 12px}th:first-child{border-radius:10px 0 0 0}th:last-child{border-radius:0 10px 0 0}
+  td{padding:9px 12px;border-bottom:1px solid #e6edf3;vertical-align:top}td.r,th.r{text-align:right;white-space:nowrap}td.b{font-weight:700}tr{page-break-inside:avoid}
+  tr.g td{background:${th.t};color:${th.a};font-weight:700;border-bottom:1px solid ${th.c};padding-top:11px}.dp{display:inline-block;width:9px;height:12px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:${th.b};margin-right:9px;vertical-align:-1px}
+  .bt{display:flex;justify-content:space-between;gap:22px;margin-top:22px;flex-wrap:wrap;align-items:flex-start}
+  .cond{flex:1 1 280px;font-size:12.5px;color:#3a4a5c}.cond h4{margin:0 0 6px;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:${th.a}}
+  .cond ul{list-style:none;margin:0 0 10px;padding:0}.cond li{padding-left:22px;position:relative;margin-bottom:4px}.cond li::before{content:'';position:absolute;left:2px;top:4px;width:11px;height:6px;border-left:2px solid ${th.b};border-bottom:2px solid ${th.b};transform:rotate(-45deg)}
+  .val{display:inline-block;margin-top:4px;background:${th.t};color:${th.a};border-radius:20px;padding:5px 14px;font-weight:700;font-size:12px}
+  .tot{flex:0 0 300px;background:${th.t};border-radius:14px;padding:14px 18px}.tot div{display:flex;justify-content:space-between;padding:3px 0}
+  .tot .big{margin:8px -8px -4px;padding:11px 14px;border-radius:12px;background:linear-gradient(120deg,${th.a},${th.b});color:#fff;font-family:Syne,'DM Sans',sans-serif;font-size:18px;font-weight:800}
+  .ft{margin-top:30px;border-top:2px solid ${th.c};padding-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;font-size:11.5px;color:#3a4a5c}.ft b{display:block;color:${th.a};font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:2px}
+  .th{text-align:center;font-size:11px;color:${th.a};margin-top:16px;font-weight:700;letter-spacing:.5px}
+  .noprint{text-align:center;padding:18px}.noprint button{background:${th.b};color:#fff;border:none;border-radius:10px;padding:13px 28px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+  @media print{body{background:#fff}.pg{box-shadow:none;max-width:none;min-height:0}.noprint{display:none}}
+  @media(max-width:520px){.hd{padding:26px 20px 56px}.in{padding:4px 18px 24px}.cards{grid-template-columns:1fr}.ti{text-align:left}.tt{font-size:28px}.tot{flex:1 1 100%}.ft{grid-template-columns:1fr}td,th{padding:8px 7px;font-size:12px}}
+  </style></head><body><div class="pg">
+  <div class="hd"><div class="bub b1"></div><div class="bub b2"></div>
+    <div class="brand"><div class="lg">${drop}</div><div><div class="bn">Eau<b>Service</b> Events</div><div class="bs">${EMITTER.slogan.replace('&','&amp;')}</div></div></div>
+    <div class="ti"><div class="tt">${fac?'FACTURE':'DEVIS'}</div><div class="td">${d}${fac&&q.number?' · N° '+esc(q.number):''}</div></div>
+    <svg class="wave" viewBox="0 0 800 40" preserveAspectRatio="none"><path d="M0 22C90 4 170 40 270 22S440 2 540 22 720 38 800 14V40H0Z" fill="#fff"/></svg></div>
+  <div class="in">
+  <div class="cards"><div class="card"><h4>Destinataire</h4><b>${esc(b.name)}</b>${b.contact?'<div>'+esc(b.contact)+'</div>':''}${b.addr?'<div>'+esc(b.addr)+'</div>':''}${b.email||b.phone?'<div>'+esc([b.email,b.phone].filter(Boolean).join(' · '))+'</div>':''}${b.siret?'<div>SIRET / TVA : '+esc(b.siret)+'</div>':''}</div>
+  <div class="card"><h4>Votre événement</h4><b>${esc(lead.salon||'')}</b>${venue?'<div>'+esc(venue)+'</div>':''}<div>Du ${emFmtDate(lead.start)} au ${emFmtDate(lead.end)}</div>${nbStands>1?'<div>'+nbStands+' stands</div>':''}</div></div>
+  <table><thead><tr><th>Désignation</th><th class="r">Qté</th>${unitCol?'<th class="r">PU HT</th>':''}<th class="r">Total HT</th></tr></thead><tbody>${body}</tbody></table>
+  <div class="bt"><div class="cond">${conds?`<h4>Conditions</h4><ul>${conds}</ul>`:''}${q.note?`<div>${esc(q.note).replace(/\n/g,'<br>')}</div>`:''}${!fac&&q.validity?`<span class="val">Devis valable ${q.validity} jours</span>`:''}</div>
+    <div class="tot"><div><span>Sous-total HT</span><span>${fmtEur(c.sub)}</span></div>${c.disc?`<div><span>Remise ${+q.discountPct} %</span><span>−${fmtEur(c.disc)}</span></div>`:''}${c.fee?`<div><span>Livraison</span><span>${fmtEur(c.fee)}</span></div>`:''}<div><span>Total HT</span><span>${fmtEur(c.ht)}</span></div>${+q.tva?`<div><span>TVA ${+q.tva} %</span><span>${fmtEur(c.tva)}</span></div>`:'<div><span>TVA non applicable</span><span>—</span></div>'}<div class="big"><span>Total TTC</span><span>${fmtEur(c.ttc)}</span></div></div></div>
+  <div class="ft"><div><b>Adresse</b>${esc(addr[0])}<br>${esc(addr.slice(1).join(', '))}</div><div><b>Contact</b>${EMITTER.tel}<br>${EMITTER.mail}</div><div><b>Site</b>${EMITTER.web}</div></div>
+  <div class="th">Merci de votre confiance</div>
+  </div>${preview?'':'<div class="noprint"><button onclick="window.print()">Télécharger / Imprimer (PDF)</button></div>'}</div></body></html>`;
 }
 function oqPdf(){
   const q=oqState, lead=orderFiches(oqKey)[0]; if(!q||!lead) return;
@@ -4055,9 +4128,9 @@ function quickStatus(id,val){
   if(ev){
     const merged=Object.assign({},ev,patch);
     if(val==='payé'){
-      if(notifPrefs.edit) sendEmailBoth('€ Événement payé — '+ev.client, `Le paiement a été reçu, l'événement est marqué PAYÉ.\n(Ancien statut : ${oldStatus})\n\n`+emEventDetails(merged));
+      if(notifPrefs.edit) sendEmailBoth('💶 Événement payé — '+ev.client, `Le paiement a été reçu, l'événement est marqué PAYÉ.\n(Ancien statut : ${oldStatus})\n\n`+emEventDetails(merged));
     } else if(notifPrefs.edit){
-      sendEmailBoth('Statut mis à jour — '+ev.client, `Le statut a changé : « ${oldStatus} » → « ${statusLabel(val)} »\n\n`+emEventDetails(merged));
+      sendEmailBoth('🔄 Statut mis à jour — '+ev.client, `Le statut a changé : « ${oldStatus} » → « ${statusLabel(val)} »\n\n`+emEventDetails(merged));
     }
   }
 }
@@ -4066,13 +4139,13 @@ function togglePaid(id){
   const np=!ev.paid;
   persistUpdate(id,{paid:np});
   showToast(np?'Marqué comme payé ✓':'Marqué non payé','info');
-  if(np && notifPrefs.edit && ev.client) sendEmailBoth('€ Paiement reçu — '+ev.client, `Le paiement de cet événement a été marqué comme REÇU.\n\n`+emEventDetails(Object.assign({},ev,{paid:true})));
+  if(np && notifPrefs.edit && ev.client) sendEmailBoth('💶 Paiement reçu — '+ev.client, `Le paiement de cet événement a été marqué comme REÇU.\n\n`+emEventDetails(Object.assign({},ev,{paid:true})));
 }
 function deleteEvent(id){
   if(!confirm('Supprimer cet événement ?'))return;
   const ev=findEv(id);
   persistDelete(id); showToast('Événement supprimé','info');
-  if(ev && notifPrefs.edit) sendEmailBoth('× Événement supprimé — '+ev.client, 'Cet événement a été retiré du planning :\n\n'+emEventDetails(ev));
+  if(ev && notifPrefs.edit) sendEmailBoth('🗑️ Événement supprimé — '+ev.client, 'Cet événement a été retiré du planning :\n\n'+emEventDetails(ev));
 }
 function saveStockConfig(){
   STOCK_META.forEach(si=>{const el=document.getElementById('sc-'+si.id);if(el)STOCK_DEFAULTS[si.id]=Math.max(0,parseInt(el.value)||0);});
@@ -4085,7 +4158,7 @@ function saveStockConfig(){
 // MODAL
 // ══════════════════════════════════════════════════════
 function buildMatGrid(cid,values={}){
-  const cats={pack:'■ Packs clé en main',eau:'○ Eau & Boissons',cafe:'● Machines Café',grains:'● Café Grains',frigo:'□ Réfrigération',mobilier:'□ Mobilier',ventil:'○ Ventilation'};
+  const cats={pack:'📦 Packs clé en main',eau:'💧 Eau & Boissons',cafe:'☕ Machines Café',grains:'🌰 Café Grains',frigo:'🧊 Réfrigération',mobilier:'🪑 Mobilier',ventil:'🌀 Ventilation'};
   let html='', lastCat='';
   // N'afficher que les produits actifs dans la modal de création d'événement
   const activeItems = STOCK_META.filter(si => si.active !== false);
@@ -4200,7 +4273,7 @@ function openAddModal(){
 function openEditModal(id){
   const ev=findEv(id);if(!ev)return;
   editingId=id; _clientAutofilled=false;
-  document.getElementById('modal-title-text').textContent='Modifier l\'événement';
+  document.getElementById('modal-title-text').textContent='✏️ Modifier l\'événement';
   document.getElementById('modal-save-btn').textContent='Enregistrer';
   document.getElementById('m-client').value=ev.client||'';
   document.getElementById('m-contact').value=ev.contact||'';
@@ -4233,10 +4306,10 @@ async function saveEvent(){
   try{
     if(editingId){
       await persistUpdate(editingId,data);showToast('Mis à jour ✓','success');
-      if(notifPrefs.edit) sendEmailBoth('Événement modifié — '+data.client, 'Un événement vient d\'être mis à jour sur le dashboard :\n\n'+emEventDetails(data));
+      if(notifPrefs.edit) sendEmailBoth('✏️ Événement modifié — '+data.client, 'Un événement vient d\'être mis à jour sur le dashboard :\n\n'+emEventDetails(data));
     } else {
       await persistNew(data);showToast('Créé ✓','success');
-      if(notifPrefs.new) sendEmailBoth('+ Nouvel événement — '+data.client, 'Un nouvel événement a été ajouté au planning :\n\n'+emEventDetails(data));
+      if(notifPrefs.new) sendEmailBoth('➕ Nouvel événement — '+data.client, 'Un nouvel événement a été ajouté au planning :\n\n'+emEventDetails(data));
     }
     closeModal();
   }catch(e){console.error(e);showToast('Erreur enregistrement','error');}
@@ -4251,7 +4324,7 @@ function showTab(n,el){
   document.querySelectorAll('.nav-item,.bottom-nav-item').forEach(x=>x.classList.remove('active'));
   const sec=document.getElementById('tab-'+n); if(sec) sec.classList.add('active');
   document.querySelectorAll('[data-tab="'+n+'"]').forEach(x=>x.classList.add('active'));
-  const T={calendar:'▪ Calendrier',events:'▪ Événements',stock:'■ Stock',catalogue:'≡ Catalogue produits',clients:'◦ Clients & Tarifs',planning:'▪ Planning / Heures',stats:'▪ Statistiques',activity:'≡ Activité',config:'≡ Configuration'};
+  const T={calendar:'📅 Calendrier',events:'🗂️ Événements',stock:'📦 Stock',catalogue:'🛠️ Catalogue produits',clients:'👥 Clients & Tarifs',planning:'⏱️ Planning / Heures',stats:'📊 Statistiques',activity:'📋 Activité',config:'⚙️ Configuration'};
   const pt=document.getElementById('page-title'); if(pt) pt.textContent=T[n]||n;
   const sr=document.getElementById('stats-row'); if(sr) sr.style.display=(n==='calendar'||n==='events'||n==='stock')?'':'none';
   // Surligne le bouton "PLUS" (mobile + desktop) quand on est sur un onglet secondaire
