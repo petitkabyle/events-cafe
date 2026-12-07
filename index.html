@@ -320,30 +320,6 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none;}
 .pricing-row .pr-euro{position:absolute;right:9px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:12px;pointer-events:none;}
 .pricing-cat-hdr{font-size:10px;color:var(--accent2);text-transform:uppercase;letter-spacing:.6px;padding:10px 0 4px;font-weight:500;}
 
-/* ── DEVIS ── */
-.quote-banner{background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.25);border-radius:10px;padding:10px 14px;font-size:13px;color:#c4b5fd;margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-.quote-banner.base{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.22);color:var(--gold2);}
-.quote-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px;}
-.quote-line{display:grid;grid-template-columns:1fr 54px 104px 84px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;}
-.quote-line .ql-name{color:var(--text1);display:flex;align-items:center;gap:6px;}
-.quote-line .ql-qty{text-align:center;color:var(--text2);}
-.quote-line .ql-unit-wrap{position:relative;}
-.quote-line .ql-unit-wrap input{width:100%;padding:6px 20px 6px 8px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text1);font-size:13px;font-family:var(--font-body);}
-.quote-line .ql-unit-wrap input:focus{outline:none;border-color:var(--accent);}
-.quote-line .ql-unit-wrap .ql-euro{position:absolute;right:7px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:11px;pointer-events:none;}
-.quote-line .ql-total{text-align:right;font-weight:600;color:var(--text1);}
-.quote-line .ql-total.offered{color:var(--green2);font-weight:500;}
-.quote-line-head{display:grid;grid-template-columns:1fr 54px 104px 84px;gap:8px;font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;padding-bottom:4px;border-bottom:1px solid var(--border2);}
-.quote-line-head span:nth-child(2){text-align:center;}
-.quote-line-head span:nth-child(4){text-align:right;}
-.quote-totals{margin-top:14px;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:12px 14px;}
-.quote-tot-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:13px;color:var(--text2);}
-.quote-tot-row.total{border-top:1px solid var(--border2);margin-top:5px;padding-top:10px;font-family:var(--font-head);font-size:17px;font-weight:700;color:var(--text1);}
-.quote-inline-input{width:58px;padding:4px 6px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text1);font-size:13px;font-family:var(--font-body);text-align:center;}
-.quote-inline-input:focus{outline:none;border-color:var(--accent);}
-.ev-quote-box{background:linear-gradient(135deg,rgba(139,92,246,.08),rgba(139,92,246,.02));border:1px solid rgba(139,92,246,.2);border-radius:10px;padding:9px 12px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
-.ev-quote-box .eqb-amt{font-family:var(--font-head);font-weight:700;color:#c4b5fd;font-size:15px;}
-
 /* ── EMPTY ── */
 .empty{text-align:center;padding:36px 16px;color:var(--text3);}
 .empty-icon{font-size:32px;margin-bottom:10px;opacity:.45;}
@@ -593,6 +569,42 @@ html,body{max-width:100%;overflow-x:clip}
   .oq-prev{display:block;position:sticky;top:0}.oq-prev-h{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
   .oq-prev iframe{width:100%;height:calc(100vh - 230px);min-height:480px;border:1px solid var(--border2);border-radius:10px;background:#fff}
 }
+
+/* ===== ONGLET DEVIS & FACTURES ===== */
+.dv-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.dv-k{position:relative;text-align:left;background:var(--bg2);border:1px solid var(--border2);border-top:3px solid var(--c);border-radius:12px;padding:11px 13px;cursor:pointer;font-family:var(--font-body);color:var(--text2);transition:all .15s}
+.dv-k:hover,.dv-k.on{background:var(--bg3);border-color:var(--c);color:var(--text1)}.dv-k.on{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 30%,transparent)}
+.dv-k-i{position:absolute;right:11px;top:9px;font-size:17px}.dv-k-l{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}.dv-k b{display:block;font-family:var(--font-head);font-size:21px;color:var(--text1);margin:3px 0 1px}.dv-k small{font-size:11px;color:var(--text3)}
+.dv-bar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}.dv-bar .filter-input{flex:1 1 220px;min-width:0}.dv-count{font-size:12px;color:var(--text3);margin:2px 2px 8px}
+.dv-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto auto;gap:12px;align-items:center;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.dv-main b{display:block;font-size:14px}.dv-main span{display:block;font-size:12px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dv-d{display:flex;flex-direction:column;gap:2px}.dv-doc{font-size:11.5px;font-weight:700;color:var(--accent2)}.dv-doc.fac{color:var(--orange)}.dv-doc.none{color:var(--text3);font-weight:500}
+.dv-amt{font-family:var(--font-head);font-size:15px}.dv-amt small{font-size:10px;color:var(--text3);font-weight:500}.dv-amt.dim{color:var(--text3);font-size:13px}
+.dv-a{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:760px){.dv-row{grid-template-columns:1fr auto}.dv-d{grid-column:1 / 3;flex-direction:row;align-items:baseline;gap:10px}.dv-s{grid-column:2;grid-row:1}.dv-a{grid-column:1 / 3;justify-content:flex-start}}
+.oq-info{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.28);border-radius:10px;padding:8px 12px;font-size:12.5px;color:var(--text2)}
+.oq-addrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}.oq-pick{background:var(--bg3);border:1px solid var(--border2);color:var(--text2);border-radius:8px;padding:5px 8px;font:500 12px var(--font-body);max-width:230px}
+#oq-depl{color:var(--accent2);font-weight:600}
+
+/* ===== INDICATEURS, À FAIRE, RECHERCHE ===== */
+@media(min-width:821px){.stats-row{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.stat-card.clk{cursor:pointer}.stat-card.clk:hover{border-color:var(--border3);transform:translateY(-1px)}
+.todo{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:12px 14px;margin-bottom:18px}
+.todo-h{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--font-head);font-weight:700;font-size:15px;margin-bottom:8px}
+.todo-n{font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--text3)}.todo-n.hot{color:var(--orange)}
+.todo-r{display:flex;align-items:center;gap:10px;padding:8px 0 8px 10px;border-top:1px solid var(--border);border-left:3px solid var(--c);margin-left:0}
+.todo-i{font-size:19px;flex-shrink:0}.todo-t{flex:1;min-width:0}.todo-t b{display:block;font-size:13.5px;font-weight:600}.todo-t small{display:block;font-size:11.5px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.todo-b{display:flex;gap:6px;flex-shrink:0}.todo-ok{padding:10px 4px;color:var(--green2);font-size:13px}.todo-more{width:100%;margin-top:8px;font-size:12px}
+@media(max-width:640px){.todo-r{flex-wrap:wrap}.todo-b{width:100%;padding-left:29px}}
+.gs-overlay{position:fixed;inset:0;z-index:200;background:rgba(5,6,10,.7);backdrop-filter:blur(3px);display:none;align-items:flex-start;justify-content:center;padding:12vh 14px 14px}
+.gs-overlay.open{display:flex}
+.gs-box{width:min(620px,100%);background:var(--bg2);border:1px solid var(--border3);border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.6);overflow:hidden}
+.gs-box input{width:100%;background:transparent;border:none;border-bottom:1px solid var(--border2);padding:16px 18px;font-size:16px;color:var(--text1);font-family:var(--font-body);outline:none}
+#gs-res{max-height:52vh;overflow-y:auto;padding:6px}
+.gs-r{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;cursor:pointer}.gs-r.on{background:rgba(59,130,246,.14)}
+.gs-i{font-size:18px}.gs-r div{flex:1;min-width:0}.gs-r b{display:block;font-size:14px}.gs-r small{display:block;font-size:12px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-none{padding:22px;text-align:center;color:var(--text3)}.gs-hint{padding:8px 14px;font-size:11px;color:var(--text3);border-top:1px solid var(--border)}
+.stat-card .stat-label{padding-right:30px}.stats-row .stat-icon{font-size:17px;top:11px;right:11px}
 </style>
 </head>
 <body>
@@ -639,11 +651,12 @@ html,body{max-width:100%;overflow-x:clip}
     <div class="nav-section">Navigation</div>
     <div class="nav-item active" data-tab="calendar" onclick="showTab('calendar')"><span class="nav-icon">📅</span><span>Calendrier</span><span class="nav-badge" id="nav-badge-cal">0</span></div>
     <div class="nav-item" data-tab="events" onclick="showTab('events')"><span class="nav-icon">🗂️</span><span>Événements</span></div>
+    <div class="nav-item" data-tab="devis" onclick="showTab('devis')"><span class="nav-icon">📄</span><span>Devis & Factures</span><span class="nav-badge warn" id="nav-badge-devis" style="display:none">0</span></div>
     <div class="nav-item" data-tab="stock" onclick="showTab('stock')"><span class="nav-icon">📦</span><span>Stock</span><span class="nav-badge warn" id="nav-badge-stock" style="display:none">!</span></div>
     <div class="nav-item nav-more" id="more-nav-btn-desktop" onclick="openMore()"><span class="nav-icon">☰</span><span>PLUS</span><span class="nav-badge red" id="nav-badge-more" style="display:none">0</span></div>
     <div class="sidebar-bottom">
       <div class="sync-status"><div class="sync-dot js-sync-dot" id="sync-dot"></div><span class="js-sync-label" id="sync-label">Connexion...</span></div>
-      <div style="font-size:10px;color:var(--text3);margin-top:6px;">Version 23 · 6 déc. 2026</div>
+      <div style="font-size:10px;color:var(--text3);margin-top:6px;">Version 24 · 7 déc. 2026</div>
       <div style="font-size:10px;color:var(--text3);margin-top:4px;" id="last-sync">—</div>
     </div>
   </div>
@@ -657,6 +670,7 @@ html,body{max-width:100%;overflow-x:clip}
       </div>
       <div class="topbar-actions">
         <button class="queue-pill js-queue-badge" style="display:none" onclick="showTab('config')" title="Modifications en attente d'envoi"><span class="qp-ico">📴</span><span class="qp-n">0</span></button>
+        <button class="btn btn-ghost" onclick="openSearch()" title="Rechercher (Ctrl+K)">🔍 <span class="btn-label">Rechercher</span></button>
         <div class="notif-btn-wrap">
           <button class="btn btn-ghost" onclick="toggleNotifPanel()">🔔 <span class="btn-label">Alertes</span></button>
           <div class="notif-red-dot" id="notif-red-dot"></div>
@@ -669,8 +683,17 @@ html,body{max-width:100%;overflow-x:clip}
     <div class="content">
       <div class="stats-row" id="stats-row"></div>
 
+      <!-- DEVIS & FACTURES -->
+      <div id="tab-devis" class="section">
+        <div class="dv-kpis" id="dv-kpis"></div>
+        <div class="dv-bar"><input class="filter-input" id="dv-search" placeholder="Rechercher : client, salon, n° de commande…" oninput="renderDevisTab()"><button class="btn btn-ghost" style="font-size:12px;padding:8px 12px" onclick="openQuoteSettings()">⚙️ Paramètres</button><button class="btn btn-ghost" style="font-size:12px;padding:8px 12px" onclick="exportDevisCSV()">⬇️ Export CSV</button></div>
+        <div class="dv-count" id="dv-title-n"></div>
+        <div id="dv-list"></div>
+      </div>
+
       <!-- CALENDAR -->
       <div id="tab-calendar" class="section active">
+        <div id="todo-panel"></div>
         <div class="cal-header">
           <div class="cal-title" id="cal-month-label"></div>
           <div class="cal-nav">
@@ -947,6 +970,7 @@ html,body{max-width:100%;overflow-x:clip}
 <nav class="bottom-nav" id="bottom-nav">
   <button class="bottom-nav-item active" data-tab="calendar" onclick="showTab('calendar')"><span class="bn-ico">📅</span>Agenda</button>
   <button class="bottom-nav-item" data-tab="events" onclick="showTab('events')"><span class="bn-ico">🗂️</span>Events</button>
+  <button class="bottom-nav-item" data-tab="devis" onclick="showTab('devis')"><span class="bn-ico">📄</span>Devis</button>
   <button class="bottom-nav-item" data-tab="stock" onclick="showTab('stock')"><span class="bn-ico">📦</span>Stock</button>
   <button class="bottom-nav-item" id="more-nav-btn" onclick="openMore()"><span class="bn-ico">…</span>Plus<span class="bn-badge" id="bn-badge-activity">0</span></button>
 </nav>
@@ -1059,44 +1083,7 @@ html,body{max-width:100%;overflow-x:clip}
   </div>
 </div>
 
-<!-- MODAL DEVIS -->
-<div class="overlay" id="quote-modal-overlay" style="display:none" onclick="if(event.target===this)closeQuoteModal()">
-  <div class="modal" style="width:660px;">
-    <div class="modal-head"><span class="modal-title" id="quote-modal-title">📨 Devis</span><button class="modal-close" onclick="closeQuoteModal()">✕</button></div>
-    <div class="modal-body">
-      <div id="quote-profile-banner" class="quote-banner"></div>
-      <div class="quote-meta-grid">
-        <div class="form-group"><label class="form-label">📅 Validité du devis (jours)</label><input class="form-input" id="q-validity" type="number" min="1" step="1" value="15" oninput="recalcQuoteModal()"></div>
-        <div class="form-group"><label class="form-label">📧 Email du client (destinataire)</label><input class="form-input" id="q-email" type="email" placeholder="client@email.com"></div>
-      </div>
-      <div class="form-section-title">🧾 Détail du devis <span style="font-weight:400;color:var(--text3);text-transform:none;letter-spacing:0;">— modifie les prix unitaires si besoin</span></div>
-      <div id="quote-lines"></div>
-      <div class="quote-totals">
-        <div class="quote-tot-row"><span>Sous-total</span><span id="q-subtotal">0 €</span></div>
-        <div class="quote-tot-row">
-          <span>Remise <input class="quote-inline-input" id="q-discount" type="number" min="0" max="100" step="1" value="0" oninput="recalcQuoteModal()"> %</span>
-          <span id="q-discount-amt" style="color:var(--green2)">−0 €</span>
-        </div>
-        <div class="quote-tot-row">
-          <span>🚚 Frais de livraison <input class="quote-inline-input" id="q-delivery" type="number" min="0" step="1" value="0" oninput="recalcQuoteModal()"> €</span>
-          <span id="q-delivery-disp">0 €</span>
-        </div>
-        <div class="quote-tot-row total"><span>TOTAL</span><span id="q-total">0 €</span></div>
-      </div>
-      <div class="form-row single" style="margin-top:14px;">
-        <div class="form-group"><label class="form-label">✏️ Message d'introduction (modifiable)</label><textarea class="form-textarea" id="q-intro" style="min-height:60px;"></textarea></div>
-      </div>
-      <div id="quote-sent-info" style="display:none;font-size:12px;color:var(--green2);margin-top:8px;"></div>
-    </div>
-    <div class="modal-footer" style="flex-wrap:wrap;">
-      <button class="btn btn-ghost" onclick="closeQuoteModal()">Fermer</button>
-      <button class="btn btn-ghost" onclick="saveQuoteOnly()">💾 Enregistrer (sans envoyer)</button>
-      <button class="btn btn-gold" id="quote-send-btn" onclick="sendQuote()">📨 Envoyer le devis au client</button>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL DEVIS / FACTURE DE COMMANDE -->
+<!-- MODAL DEVIS / FACTURE (système unique) -->
 <div class="overlay" id="oq-overlay" style="display:none" onclick="if(event.target===this)closeOrderQuote()">
   <div class="modal oq-modal">
     <div class="modal-head"><span class="modal-title" id="oq-title">Devis</span><button class="modal-close" onclick="closeOrderQuote()">✕</button></div>
@@ -1104,10 +1091,36 @@ html,body{max-width:100%;overflow-x:clip}
     <div class="modal-footer" style="flex-wrap:wrap;">
       <button class="btn btn-ghost" onclick="closeOrderQuote()">Fermer</button>
       <button class="btn btn-ghost" onclick="oqSave()">💾 Enregistrer</button>
-      <button class="btn btn-ghost" onclick="oqEmail()">✉️ Ouvrir l’e-mail</button>
-      <button class="btn btn-ghost" onclick="oqMarkSent()">✅ Marquer envoyé</button>
-      <button class="btn btn-gold" onclick="oqPdf()">📄 PDF / Imprimer</button>
+      <button class="btn btn-gold" onclick="oqPdf()">📄 Générer le PDF</button>
     </div>
+  </div>
+</div>
+
+<!-- MODAL PARAMÈTRES DES DEVIS -->
+<div class="overlay" id="qc-overlay" style="display:none" onclick="if(event.target===this)closeQuoteSettings()">
+  <div class="modal" style="width:640px;">
+    <div class="modal-head"><span class="modal-title">⚙️ Paramètres des devis & factures</span><button class="modal-close" onclick="closeQuoteSettings()">✕</button></div>
+    <div class="modal-body">
+      <div class="oq-grid two">
+        <div class="form-group"><label class="form-label">Nom de l’entreprise</label><input class="form-input" id="qc-name"></div>
+        <div class="form-group"><label class="form-label">Slogan</label><input class="form-input" id="qc-slogan"></div>
+        <div class="form-group"><label class="form-label">Adresse</label><input class="form-input" id="qc-addr"></div>
+        <div class="form-group"><label class="form-label">Téléphone</label><input class="form-input" id="qc-tel"></div>
+        <div class="form-group"><label class="form-label">E-mail</label><input class="form-input" id="qc-mail"></div>
+        <div class="form-group"><label class="form-label">Site web</label><input class="form-input" id="qc-web"></div>
+        <div class="form-group"><label class="form-label">SIRET</label><input class="form-input" id="qc-siret"></div>
+        <div class="form-group"><label class="form-label">N° de TVA intracommunautaire</label><input class="form-input" id="qc-tvaid"></div>
+        <div class="form-group"><label class="form-label">IBAN (affiché sur les documents)</label><input class="form-input" id="qc-iban"></div>
+        <div class="form-group"><label class="form-label">BIC</label><input class="form-input" id="qc-bic"></div>
+        <div class="form-group"><label class="form-label">TVA par défaut</label><select class="form-select" id="qc-vat"><option value="20">20 %</option><option value="10">10 %</option><option value="0">Non applicable (0 %)</option></select></div>
+        <div class="form-group"><label class="form-label">Validité des devis (jours)</label><input class="form-input" type="number" id="qc-validity"></div>
+        <div class="form-group"><label class="form-label">Couleurs par défaut</label><select class="form-select" id="qc-theme"><option value="eau">Bleu eau</option><option value="nuit">Bleu nuit</option><option value="orange">Orange café</option></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">Conditions de paiement (factures)</label><textarea class="form-textarea" style="min-height:44px" id="qc-payTerms"></textarea></div>
+      <div class="form-group"><label class="form-label">Mentions légales (factures)</label><textarea class="form-textarea" style="min-height:56px" id="qc-legal"></textarea></div>
+      <div style="font-size:12px;color:var(--text3)">Ces informations apparaissent sur tous les PDF. Les prix de base se règlent dans « Clients & Tarifs ».</div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeQuoteSettings()">Annuler</button><button class="btn btn-gold" onclick="saveQuoteSettings()">Enregistrer</button></div>
   </div>
 </div>
 
@@ -1601,6 +1614,7 @@ function startRealtime(){
     }
   }).catch(()=>{});
 
+  db.ref('config/quote').on('value',snap=>{ const v=snap.val(); if(v&&typeof v==='object'){ quoteCfg=Object.assign({},QCFG_DEFAULT,v); try{localStorage.setItem('ep_quote_cfg',JSON.stringify(quoteCfg));}catch(e){} } },()=>{});
   renderFbStatus();
   loadCatalogueFromFirebase();
   loadClientsFromFirebase();
@@ -2041,9 +2055,18 @@ function renderStats(){
   const locked=getLockedStock();
   const fa=STOCK_DEFAULTS.fontaine_eau-(locked.fontaine_eau||0);
   const na=STOCK_DEFAULTS.nespresso-(locked.nespresso||0);
+  const _cs=commandesList(), _t=todayISO();
+  const _prep=_cs.filter(c=>c.sid==='devis_a_envoyer'&&!c.dv).length;
+  const _liv7=_cs.filter(c=>c.sid==='a_livrer'&&c.g.items.some(e=>(e.start||'')<=new Date(Date.now()+7*864e5).toISOString().slice(0,10))).length;
+  const _imp=_cs.filter(c=>c.sid==='non_payé'), _mois=_cs.filter(c=>c.sid==='payé'&&paidThisMonth(c));
+  const _sum=l=>l.reduce((a,c)=>a+cmdTTC(c),0);
+  const _nb=document.getElementById('nav-badge-devis'); if(_nb){ _nb.textContent=_prep; _nb.style.display=_prep?'inline':'none'; }
   document.getElementById('stats-row').innerHTML=`
-    <div class="stat-card purple"><div class="stat-label">Devis à envoyer</div><div class="stat-value" style="color:${devisAEnvoyer>0?'var(--purple)':'var(--text2)'}">${devisAEnvoyer}</div><div class="stat-sub">à vérifier & envoyer</div><div class="stat-icon">📩</div></div>
-    <div class="stat-card orange"><div class="stat-label">À facturer</div><div class="stat-value" style="color:${aFacturer>0?'var(--orange)':'var(--text2)'}">${aFacturer}</div><div class="stat-sub">demande(s) à traiter</div><div class="stat-icon">🧾</div></div>
+    <div class="stat-card purple clk" onclick="goDevis('preparer')"><div class="stat-label">Devis à préparer</div><div class="stat-value" style="color:${_prep>0?'var(--purple)':'var(--text2)'}">${_prep}</div><div class="stat-sub">commande(s) sans devis</div><div class="stat-icon">📝</div></div>
+    <div class="stat-card clk" onclick="goStage('a_livrer')"><div class="stat-label">À livrer (7 jours)</div><div class="stat-value" style="color:${_liv7>0?'var(--accent2)':'var(--text2)'}">${_liv7}</div><div class="stat-sub">commande(s) à préparer</div><div class="stat-icon">🚚</div></div>
+    <div class="stat-card orange clk" onclick="goStage('attente_facturation')"><div class="stat-label">À facturer</div><div class="stat-value" style="color:${aFacturer>0?'var(--orange)':'var(--text2)'}">${aFacturer}</div><div class="stat-sub">demande(s) à traiter</div><div class="stat-icon">🧾</div></div>
+    <div class="stat-card clk" onclick="goStage('non_payé')"><div class="stat-label">Impayés</div><div class="stat-value" style="color:${_imp.length?'var(--red)':'var(--text2)'};font-size:20px">${fmtEur(_sum(_imp))}</div><div class="stat-sub">${_imp.length} facture(s)</div><div class="stat-icon">⏳</div></div>
+    <div class="stat-card green clk" onclick="goDevis('paye')"><div class="stat-label">Encaissé ce mois</div><div class="stat-value" style="color:var(--green2);font-size:20px">${fmtEur(_sum(_mois))}</div><div class="stat-sub">${_mois.length} commande(s)</div><div class="stat-icon">💶</div></div>
     <div class="stat-card green"><div class="stat-label">Fontaines dispos</div><div class="stat-value" style="color:${fa<8?'var(--orange)':'var(--green2)'}">${fa}<span style="font-size:13px;color:var(--text3)"> / ${STOCK_DEFAULTS.fontaine_eau}</span></div><div class="stat-sub">sur ${STOCK_DEFAULTS.fontaine_eau} total</div><div class="stat-icon">💧</div></div>
     <div class="stat-card orange"><div class="stat-label">Nespresso dispos</div><div class="stat-value" style="color:${na<3?'var(--red)':'var(--green2)'}">${na}<span style="font-size:13px;color:var(--text3)"> / ${STOCK_DEFAULTS.nespresso}</span></div><div class="stat-sub">sur ${STOCK_DEFAULTS.nespresso} total</div><div class="stat-icon">☕</div></div>`;
   const activeCount=events.filter(ev=>isActiveStatus(ev.status)).length;
@@ -2103,13 +2126,10 @@ function renderEvCard(ev){
   const mats=Object.entries(ev.material||{}).map(([k,v])=>{const si=STOCK_META.find(s=>s.id===k);const lbl=si?si.label:(ev.itemLabels&&ev.itemLabels[k]);const ic=si?si.icon:'•';const col=si?si.color:'var(--gold)';if(!lbl||!parseInt(v))return'';return`<span class="mat-chip" style="background:${col}22;color:${col}">${ic} ${v}× ${lbl}</span>`;}).join('');
   const amt=parseFloat(ev.amount)||0;
   const money=amt>0?`<span>💶 ${fmtMoney(amt)} ${ev.paid?'· <span style="color:var(--green2)">payé ✅</span>':'· <span style="color:var(--orange)">non payé</span>'}</span>`:'';
-  // Encart devis
-  const sent=ev.quote&&ev.quote.sentAt;
-  const qTotal=ev.quote&&ev.quote.total!==undefined?ev.quote.total:null;
-  const quoteBox=`<div class="ev-quote-box">
-    <div>📨 Devis ${sent?`<span style="color:var(--green2)">envoyé le ${new Date(ev.quote.sentAt).toLocaleDateString('fr-FR')}</span>`:'<span style="color:var(--text3)">non envoyé</span>'}${qTotal!==null?` · <span class="eqb-amt">${fmtEur(qTotal)}</span>`:''}</div>
-    <button class="btn-xs" style="border-color:rgba(139,92,246,.3);color:#c4b5fd" onclick="openQuoteModal('${ev.id}')">${sent?'👁 Revoir / renvoyer':'📨 Préparer le devis'}</button>
-  </div>`;
+  // Encart devis (système unique)
+  const _dv=devisOf(evKey(ev));
+  const quoteBox=`<div class="ev-quote-box"><div>${_dv?`${_dv.docType==='facture'?'🧾 Facture':'📄 Devis'} <span class="eqb-amt">${fmtEur(oqCalc(_dv).ttc)} TTC</span>${_dv.generatedAt?' <span style="color:var(--green2)">· PDF généré</span>':''}`:'📄 <span style="color:var(--text3)">Pas encore de devis</span>'}</div>
+    <button class="btn-xs" style="border-color:rgba(245,158,11,.4);color:var(--gold2)" onclick="openOrderQuote('${esc(evKey(ev))}')">${_dv?'✏️ Ouvrir':'➕ Créer le devis'}</button></div>`;
   return`<div class="ev-card ${cc}">
     <div class="ev-top"><div><div class="ev-name"><span class="ev-name-main">${ev.salon||'Événement'}</span>${ev.stand?`<span class="ev-name-stand"> · ${ev.stand}</span>`:''}</div><div class="ev-client">👤 ${ev.client||''}${ev.lieu?' · 📍 '+ev.lieu:''}</div></div><span class="badge ${sc}">${statusIcon(ev.status)} ${statusLabel(ev.status)}</span></div>
     <div class="ev-meta">${ev.rentalType==='mensuelle'
@@ -2245,20 +2265,20 @@ function orderGroupHtml(g){
   const sts=[...new Set(g.items.map(e=>normStatus(e.status)))];
   const badge=sts.length===1?`<span class="badge ${statusBadge(sts[0])}">${statusLabel(sts[0])}</span>`:`<span class="badge badge-gray">${sts.length} statuts</span>`;
   const endMin=g.items.map(e=>e.end||'').sort()[0]; const late=(stage>=2&&sid!=='payé'&&endMin)?daysFrom(endMin):0;
-  const oq=g.items.map(e=>e.orderQuote).filter(Boolean)[0];
+  const oq=devisOf(key);
   const title=isOrd?(f.organizer||f.billingName||f.client):(f.client||'—');
   const tel=(f.billingPhone||'').trim();
   const sub=isOrd?`${esc(f.salon||'')} · ${formatDate(f.start)} → ${formatDate(f.end)}${tel?' · '+esc(tel):''}`:`${esc(f.salon||'')}${f.stand?' · '+esc(f.stand):''} · ${formatDate(f.start)} → ${formatDate(f.end)}`;
   const facture=(sid==='attente_facturation'||sid==='non_payé');
-  const qbtn=isOrd?`<button class="btn-xs" style="border-color:var(--gold);color:var(--gold2)" onclick="openOrderQuote('${k}'${facture?",'facture'":''})">${facture?'🧾 Facture':'📄 Devis'}</button>`:'';
-  return `<div class="og${open?' open':''}" style="--c:${STAGE_COLOR[sid]}"><div class="og-head" onclick="toggleOrder('${k}')">
+  const qbtn=`<button class="btn-xs" style="border-color:var(--gold);color:var(--gold2)" onclick="openOrderQuote('${k}'${(facture&&!oq)?",'facture'":''})">${oq?(oq.docType==='facture'?'🧾 Facture':'📄 Devis'):'➕ Devis'}</button>`;
+  return `<div class="og${open?' open':''}" data-key="${k}" style="--c:${STAGE_COLOR[sid]}"><div class="og-head" onclick="toggleOrder('${k}')">
     <input type="checkbox" class="og-sel" ${selKeys.has(key)?'checked':''} onclick="event.stopPropagation()" onchange="toggleSel('${k}',this.checked)"><span class="og-caret">▶</span>
     <div class="og-main"><div class="og-title">${esc(title)}${isOrd?`<span class="og-ref">${esc(key)}</span>`:''}</div><div class="og-sub">${sub}</div></div>
-    <div class="og-meta"><span class="og-n">${isOrd?g.items.length+(g.items.length<all?'/'+all:'')+' client'+(g.items.length>1?'s':''):'1 fiche'}</span><span>${art} art.</span>${late>0?`<span class="og-late">terminé il y a ${late} j</span>`:''}${oq?`<span class="og-q">${oq.sentAt?(oq.docType==='facture'?'Facture envoyée':'Devis envoyé'):(oq.docType==='facture'?'Facture prête':'Devis prêt')}</span>`:''}${badge}</div>
+    <div class="og-meta"><span class="og-n">${isOrd?g.items.length+(g.items.length<all?'/'+all:'')+' client'+(g.items.length>1?'s':''):'1 fiche'}</span><span>${art} art.</span>${late>0?`<span class="og-late">terminé il y a ${late} j</span>`:''}${oq?`<span class="og-q">${oq.docType==='facture'?'Facture':'Devis'} · ${fmtEur(oqCalc(oq).ttc)}</span>`:''}${badge}</div>
     <div class="og-act" onclick="event.stopPropagation()">${ns?`<button class="btn-next" onclick="advanceGroup('${k}')">→ ${statusLabel(ns)}</button>`:''}${qbtn}<select class="status-sel" onchange="orderStatus('${k}',this.value);this.value=''"><option value="">Statut…</option>${statusOptionsHtml()}</select></div></div>
     ${open?`<div class="og-body">${isOrd?g.items.map(ogRow).join(''):`<div class="og-detail">${renderEvCard(f)}</div>`}</div>`:''}</div>`;
 }
-function setFichesStatus(list,val){ list.forEach(e=>{ const patch={status:val}; if(val==='payé')patch.paid=true; if(val==='non_payé')patch.paid=false; persistUpdate(e.id,patch); }); }
+function setFichesStatus(list,val){ list.forEach(e=>{ const patch={status:val}; if(val==='payé'){patch.paid=true;patch.paidAt=Date.now();} if(val==='non_payé')patch.paid=false; persistUpdate(e.id,patch); }); }
 function orderStatus(key,val){ if(!val) return; const l=events.filter(e=>evKey(e)===key); setFichesStatus(l,val); showToast(l.length+' fiche(s) → '+statusLabel(val),'success'); }
 // « Étape suivante » : les fiches les plus en retard dans le circuit passent à l'étape d'après
 function advanceGroup(key,quiet){
@@ -3419,7 +3439,7 @@ async function saveCatProduct(){
   await saveCatalogue();
 }
 
-function renderAll(){renderStats();renderCalendar();applyFilters();renderStock();renderPlanning();renderAnalytics();if(document.getElementById('tab-config').classList.contains('active'))renderConfig();if(document.getElementById('tab-catalogue').classList.contains('active'))renderCatalogue();if(document.getElementById('tab-clients').classList.contains('active'))renderClients();}
+function renderAll(){renderStats();renderTodo();renderCalendar();applyFilters();renderStock();renderPlanning();renderAnalytics();if(document.getElementById('tab-config').classList.contains('active'))renderConfig();if(document.getElementById('tab-catalogue').classList.contains('active'))renderCatalogue();if(document.getElementById('tab-clients').classList.contains('active'))renderClients();if(document.getElementById('tab-devis').classList.contains('active'))renderDevisTab();}
 
 // ══════════════════════════════════════════════════════
 // ÉCRITURE FIREBASE ROBUSTE (détecte les règles bloquantes)
@@ -3585,7 +3605,7 @@ function computeQuote(ev){
   Object.entries(ev.material||{}).forEach(([pid,qty])=>{
     qty = parseInt(qty)||0; if(qty<=0) return;
     const meta = STOCK_META.find(s=>s.id===pid) || catalogue.find(c=>c.id===pid);
-    const label = meta ? meta.label : ((ev.itemLabels&&ev.itemLabels[pid]) || pid);
+    const label = meta ? meta.label : ((ev.itemLabels&&ev.itemLabels[pid]) || (typeof REF_LABELS!=='undefined'&&REF_LABELS[pid]) || pid);
     // Priorité : prix client > prix de base > 0
     let unit = (prices[pid]!==undefined && prices[pid]!=='') ? parseFloat(prices[pid]) : undefined;
     if(unit===undefined){ const fl=(ev.lines||[]).find(l=>l.id===pid&&!l.devis&&l.unit>0); if(fl) unit=parseFloat(fl.unit); }   // prix affiché au client dans le formulaire
@@ -3766,220 +3786,117 @@ async function saveBasePricing(){
 // ══════════════════════════════════════════════════════
 // DEVIS — calcul, affichage, envoi (Phase F)
 // ══════════════════════════════════════════════════════
-let quoteEventId = null;
-
-function defaultQuoteIntro(ev){
-  const who = ev.clientName || (ev.clientCompany||ev.client||'').replace(/\([^)]*\)\s*$/,'').trim() || 'Madame, Monsieur';
-  return `Bonjour ${who},\n\nSuite à votre demande, veuillez trouver ci-dessous notre devis pour la location de matériel. Nous restons à votre disposition pour toute question.`;
-}
-
-function openQuoteModal(id){
-  const ev=findEv(id); if(!ev){showToast('Événement introuvable','error');return;}
-  quoteEventId=id;
-  const q=computeQuote(ev);
-  document.getElementById('quote-modal-title').textContent='📨 Devis — '+(ev.salon||ev.client||'');
-  // Bandeau profil
-  const banner=document.getElementById('quote-profile-banner');
-  banner.className='quote-banner'+(q.client?'':' base');
-  let how='';
-  if(q.client){
-    const evEmail=normEmail(ev.email)||pickEmail(ev.contact);
-    how = (evEmail && clientEmails(q.client).includes(evEmail)) ? ' (reconnu par email 📧)' : ' (reconnu par nom)';
-  }
-  banner.innerHTML=q.client
-    ? `✅ Client reconnu : <strong>${q.client.company}</strong> (${clientTypeLabel(q.client.type)})${how} — tarifs personnalisés appliqués`
-    : `🏷️ Client non enregistré — <strong>tarif de base</strong> appliqué. <span style="opacity:.85">Tu peux l'ajouter dans « Clients & Tarifs ».</span>`;
-  // Validité + email + remise + frais (pré-remplis depuis le devis enregistré si présent)
-  const saved=ev.quote||{};
-  document.getElementById('q-validity').value=saved.validity||15;
-  document.getElementById('q-email').value=ev.email||extractEmail(ev.contact)||'';
-  document.getElementById('q-discount').value=saved.discountPct!==undefined?saved.discountPct:q.discountPct;
-  document.getElementById('q-delivery').value=saved.deliveryFee!==undefined?saved.deliveryFee:q.deliveryFee;
-  document.getElementById('q-intro').value=saved.intro||defaultQuoteIntro(ev);
-  // Lignes (les prix unitaires sont éditables ; on part des prix sauvegardés sinon calculés)
-  const savedUnits=(saved.lines||[]).reduce((a,l)=>{a[l.id]=l.unit;return a;},{});
-  const head=`<div class="quote-line-head"><span>Produit</span><span>Qté</span><span>Prix unit.</span><span>Total</span></div>`;
-  const rows=q.lines.map(l=>{
-    const unit=savedUnits[l.id]!==undefined?savedUnits[l.id]:l.unit;
-    return `<div class="quote-line" data-qty="${l.qty}" data-id="${l.id}">
-      <div class="ql-name">${ICO(l.icon)} ${l.label}</div>
-      <div class="ql-qty">${l.qty}×</div>
-      <div class="ql-unit-wrap"><input type="number" min="0" step="0.5" value="${unit}" oninput="recalcQuoteModal()" data-unit="${l.id}"><span class="ql-euro">€</span></div>
-      <div class="ql-total" id="qlt-${l.id}">—</div>
-    </div>`;
-  }).join('');
-  document.getElementById('quote-lines').innerHTML=q.lines.length?(head+rows):'<div style="font-size:13px;color:var(--text3);padding:8px 0">Aucun matériel sur cet événement. Ajoute du matériel via « Modifier ».</div>';
-  // Info envoi précédent
-  const sentInfo=document.getElementById('quote-sent-info');
-  if(saved.sentAt){ sentInfo.style.display='block'; sentInfo.textContent=`✓ Devis déjà envoyé le ${new Date(saved.sentAt).toLocaleString('fr-FR')} à ${saved.sentTo||'—'}`; }
-  else { sentInfo.style.display='none'; }
-  recalcQuoteModal();
-  document.getElementById('quote-modal-overlay').style.display='flex';
-}
-function closeQuoteModal(){ document.getElementById('quote-modal-overlay').style.display='none'; quoteEventId=null; }
-function extractEmail(s){ if(!s)return''; const m=String(s).match(/[\w.+-]+@[\w-]+\.[\w.-]+/); return m?m[0]:''; }
-
-// Recalcule les totaux dans la modal en lisant les champs éditables
-function collectQuoteModal(){
-  const lines=[];
-  let subtotal=0;
-  document.querySelectorAll('#quote-lines .quote-line').forEach(row=>{
-    const id=row.dataset.id, qty=parseInt(row.dataset.qty)||0;
-    const input=row.querySelector('input[data-unit]');
-    const unit=parseFloat(input.value)||0;
-    const total=unit*qty;
-    subtotal+=total;
-    const lbl=row.querySelector('.ql-name').textContent.trim();
-    lines.push({id,label:lbl,qty,unit,total,offered:unit===0});
-  });
-  const discountPct=parseFloat(document.getElementById('q-discount').value)||0;
-  const deliveryFee=parseFloat(document.getElementById('q-delivery').value)||0;
-  const validity=parseInt(document.getElementById('q-validity').value)||15;
-  const discountAmt=subtotal*discountPct/100;
-  const total=Math.max(0,subtotal-discountAmt)+deliveryFee;
-  return {lines,subtotal,discountPct,discountAmt,deliveryFee,validity,total,intro:document.getElementById('q-intro').value};
-}
-function recalcQuoteModal(){
-  const q=collectQuoteModal();
-  q.lines.forEach(l=>{ const el=document.getElementById('qlt-'+l.id); if(el){ el.textContent=l.offered?'Offert':fmtEur(l.total); el.className='ql-total'+(l.offered?' offered':''); } });
-  document.getElementById('q-subtotal').textContent=fmtEur(q.subtotal);
-  document.getElementById('q-discount-amt').textContent='−'+fmtEur(q.discountAmt);
-  document.getElementById('q-delivery-disp').textContent=fmtEur(q.deliveryFee);
-  document.getElementById('q-total').textContent=fmtEur(q.total);
-}
-
-// Construit le récap texte du devis pour l'email client
-function quoteEmailBody(ev,q){
-  const validUntil=new Date(Date.now()+q.validity*86400000).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
-  const lines=q.lines.map(l=>{
-    const right=l.offered?'OFFERT':fmtEur(l.total)+(l.qty>1?` (${fmtEur(l.unit)}/u)`:'');
-    return `   • ${l.qty}× ${l.label} — ${right}`;
-  }).join('\n');
-  let body=`${q.intro}\n\n`;
-  body+=`━━━━━━━━━━━━━━━━━━━━━━━\n   DEVIS — Events Café\n━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
-  body+=`🎪 Événement : ${ev.salon||'—'}\n🪧 Stand : ${ev.stand||'—'}\n`;
-  if(ev.deliveryAddress) body+=`📍 Livraison : ${ev.deliveryAddress}\n`;
-  body+=`📦 Montage : ${emFmtDate(ev.start)}\n📤 Retour : ${emFmtDate(ev.end)}\n\n`;
-  body+=`── Matériel ──\n${lines||'   • (aucun)'}\n\n`;
-  body+=`Sous-total : ${fmtEur(q.subtotal)}\n`;
-  if(q.discountPct>0) body+=`Remise (−${q.discountPct}%) : −${fmtEur(q.discountAmt)}\n`;
-  body+=`Frais de livraison : ${q.deliveryFee>0?fmtEur(q.deliveryFee):'Offerts'}\n`;
-  body+=`━━━━━━━━━━━━━━━━━━━━━━━\nTOTAL : ${fmtEur(q.total)}\n━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
-  body+=`📅 Devis valable jusqu'au ${validUntil}.\nPour confirmer votre commande, répondez simplement à cet email.\n\nMerci de votre confiance,\nEvents Café — Call · Install · Smile ☕`;
-  return body;
-}
-
-function buildQuotePatch(q){
-  return {quote:{lines:q.lines,subtotal:q.subtotal,discountPct:q.discountPct,discountAmt:q.discountAmt,deliveryFee:q.deliveryFee,validity:q.validity,total:q.total,intro:q.intro,updatedAt:Date.now(),sentAt:q.sentAt||null,sentTo:q.sentTo||null}, amount:q.total};
-}
-
-async function saveQuoteOnly(){
-  if(!quoteEventId)return;
-  const ev=findEv(quoteEventId); const q=collectQuoteModal();
-  if(ev&&ev.quote){ q.sentAt=ev.quote.sentAt; q.sentTo=ev.quote.sentTo; }
-  await persistUpdate(quoteEventId, buildQuotePatch(q));
-  showToast('Devis enregistré ✓ (montant mis à jour)','success');
-  closeQuoteModal();
-}
-
-async function sendQuote(){
-  if(!quoteEventId)return;
-  const ev=findEv(quoteEventId); if(!ev)return;
-  const email=document.getElementById('q-email').value.trim();
-  if(!email||!extractEmail(email)){ showToast('Email du client invalide','error'); return; }
-  if(!ejsCfg.pubkey||!ejsCfg.service||!ejsCfg.template){ showToast('Configure d\'abord EmailJS (onglet Configuration)','error'); return; }
-  const q=collectQuoteModal();
-  const btn=document.getElementById('quote-send-btn'); const old=btn.innerHTML;
-  btn.innerHTML='<div class="loader"></div> Envoi...'; btn.disabled=true;
-  try{
-    const clientName=ev.clientName||ev.client||'Client';
-    await sendEmailTo(email, clientName, `Votre devis — ${ev.salon||'location de matériel'}`, quoteEmailBody(ev,q));
-    q.sentAt=Date.now(); q.sentTo=email;
-    const patch=buildQuotePatch(q);
-    patch.email=email;
-    // Le statut passe automatiquement à "Devis envoyé" (sauf si déjà plus avancé)
-    if(normStatus(ev.status)==='devis_a_envoyer') patch.status='a_livrer';
-    await persistUpdate(quoteEventId, patch);
-    pushNotif('📨','Devis envoyé',`${ev.client} — ${fmtEur(q.total)} → ${email}`,'edit');
-    showToast('Devis envoyé au client ✓','success');
-    closeQuoteModal();
-  }catch(e){ console.error(e); showToast('Erreur lors de l\'envoi','error'); btn.innerHTML=old; btn.disabled=false; }
-}
 
 // ══════════════════════════════════════════════════════
-// DEVIS / FACTURE DE LA COMMANDE (organisateur + tous ses clients)
+// DEVIS & FACTURES — SYSTÈME UNIQUE
+// Une « commande » = toutes les fiches de même orderId (formulaire client) ou une fiche seule (événement créé ici).
+// Le devis est enregistré sur la 1re fiche (ev.devis). Aucun envoi depuis le dashboard : on génère le PDF et on l'envoie à la main.
+// Prix proposés : profil client > tarif de base (Clients & Tarifs) > tarifs de référence ci-dessous. Tout reste modifiable.
 // ══════════════════════════════════════════════════════
-const EMITTER={name:'EauService Events',slogan:'Location de matériel pour salons & événements',addr:'415 avenue du Pylone, 06600 Antibes',tel:'06 63 24 08 43',mail:'contact@eau-service-events.fr',web:'eau-service-events.fr'};
+const QCFG_DEFAULT={name:'EauService Events',slogan:'Location de matériel pour salons & événements',addr:'415 avenue du Pylone, 06600 Antibes',tel:'06 63 24 08 43',mail:'contact@eau-service-events.fr',web:'eau-service-events.fr',siret:'',tvaid:'',iban:'',bic:'',vat:20,validity:15,theme:'eau',payTerms:'Paiement à réception de facture.',legal:'En cas de retard de paiement : pénalité de 3 fois le taux d’intérêt légal et indemnité forfaitaire de 40 € pour frais de recouvrement.'};
+let quoteCfg=(function(){ try{ return Object.assign({},QCFG_DEFAULT,JSON.parse(localStorage.getItem('ep_quote_cfg')||'{}')); }catch(e){ return Object.assign({},QCFG_DEFAULT); } })();
+const QC_FIELDS=['name','slogan','addr','tel','mail','web','siret','tvaid','iban','bic','validity','payTerms','legal'];
+function openQuoteSettings(){
+  QC_FIELDS.forEach(k=>{ const e=document.getElementById('qc-'+k); if(e) e.value=quoteCfg[k]==null?'':quoteCfg[k]; });
+  document.getElementById('qc-vat').value=String(quoteCfg.vat); document.getElementById('qc-theme').value=quoteCfg.theme;
+  document.getElementById('qc-overlay').style.display='flex';
+}
+function closeQuoteSettings(){ document.getElementById('qc-overlay').style.display='none'; }
+function saveQuoteSettings(){
+  const c={}; QC_FIELDS.forEach(k=>{ c[k]=document.getElementById('qc-'+k).value.trim(); });
+  c.validity=parseInt(c.validity)||15; c.vat=parseFloat(document.getElementById('qc-vat').value); if(isNaN(c.vat)) c.vat=20; c.theme=document.getElementById('qc-theme').value;
+  quoteCfg=Object.assign({},QCFG_DEFAULT,c);
+  localStorage.setItem('ep_quote_cfg',JSON.stringify(quoteCfg)); fbWrite('config/quote',quoteCfg);
+  closeQuoteSettings(); showToast('Paramètres des devis enregistrés ✓','success'); if(document.getElementById('tab-devis').classList.contains('active')) renderDevisTab();
+}
 const OQ_THEMES={eau:{n:'Bleu eau',a:'#0b5fa5',b:'#1fa2e8',c:'#7dd3fc',t:'#eaf6fd',ink:'#0c2a44'},nuit:{n:'Bleu nuit',a:'#0a1f44',b:'#2563eb',c:'#93c5fd',t:'#edf2fb',ink:'#0a1f44'},orange:{n:'Orange café',a:'#b45309',b:'#f59e0b',c:'#fcd34d',t:'#fff6e5',ink:'#3b2a10'}};
 const OQ_CONDS=['Livraison et installation du matériel incluses','Reprise du matériel à la fin de l’événement','Acompte de 30 % à la commande','Paiement à réception de facture','Consommables inclus selon le pack choisi'];
+const REF_LABELS={fontaine:'Pack fontaine à eau',fontaine_eau:'Fontaine à eau seule',bonbonne_sup:'Bonbonne d’eau supplémentaire',pack_events_complet:'Pack Complet',pack_events_base:'Pack Events',covim150:'Simply Pro 150',lavazza150:'Lavazza 150',zenius200:'Nespresso Pro 150',gemini400:'Gemini CS200 avec kit',mousseur:'Mousseur à lait',bouilloire:'Bouilloire',pack_the:'Assortiment de thés',gobelets_sup:'Gobelets supplémentaires (lot de 100)',opt_nespresso:'Supplément Nespresso Pro 150',opt_cappuccinator:'Supplément cappuccinator intégré'};
+function refUnit(id){ const b=basePricing.prices&&basePricing.prices[id]; if(b!==undefined&&b!==''&&!isNaN(parseFloat(b))) return parseFloat(b); return REF_PRICES[id]!==undefined?REF_PRICES[id]:0; }
+function unitFor(id,ev){ const c=findClientForEvent(ev), p=c&&c.prices&&c.prices[id]; if(p!==undefined&&p!==''&&!isNaN(parseFloat(p))) return parseFloat(p); return refUnit(id); }
 let oqKey=null, oqState=null;
-function orderFiches(key){ return events.filter(e=>e.orderId===key).sort((a,b)=>(a.clientIndex||0)-(b.clientIndex||0)); }
+function commandeFiches(key){ return events.filter(e=>evKey(e)===key).sort((a,b)=>(a.clientIndex||0)-(b.clientIndex||0)); }
+const orderFiches=commandeFiches;
+function devisOf(key){ return commandeFiches(key).map(e=>e.devis||e.orderQuote).filter(Boolean).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0))[0]||null; }
 function oqGroupFor(ev){
   const q=computeQuote(ev), lines=[];
   q.lines.forEach(l=>{
     const fl=(ev.lines||[]).find(x=>x.id===l.id);
     lines.push({label:(fl&&fl.base)||l.label, qty:l.qty, unit:l.unit});
-    if(fl&&fl.opt) lines.push({label:'Supplément '+fl.opt, qty:l.qty, unit:REF_PRICES[/nespresso/i.test(fl.opt)?'opt_nespresso':'opt_cappuccinator']||0});
+    if(fl&&fl.opt) lines.push({label:'Supplément '+fl.opt, qty:l.qty, unit:unitFor(/nespresso/i.test(fl.opt)?'opt_nespresso':'opt_cappuccinator',ev)});
   });
   return {evId:ev.id, title:(ev.clientCompany||ev.client||'Client')+(ev.stand?' · '+ev.stand:''), lines};
 }
 function oqBuild(fiches){
   const lead=fiches[0], c=computeQuote(lead);
   const who=lead.organizerContact||lead.organizer||lead.billingName||lead.client||'';
-  return {docType:'devis', number:'', date:todayISO(), validity:15, tva:20, discountPct:c.discountPct||0, deliveryFee:c.deliveryFee||0,
-    intro:'Bonjour '+who+',\n\nVeuillez trouver ci-joint notre devis pour '+(lead.salon||'votre événement')+'.',
-    note:'', detail:true, theme:'eau', showUnit:true, conds:[],
-    bill:{name:lead.organizer||lead.billingName||lead.client||'', contact:lead.organizerContact||'', email:lead.email||'', phone:lead.billingPhone||'', addr:lead.billingAddress||'', siret:lead.siret||''},
-    groups:fiches.map(oqGroupFor), general:[]};
+  let groups=fiches.map(oqGroupFor), disc=c.discountPct||0, fee=c.deliveryFee||0, validity=quoteCfg.validity;
+  if(fiches.length===1&&lead.quote&&Array.isArray(lead.quote.lines)&&lead.quote.lines.length){   // reprise d'un ancien devis (prix déjà personnalisés)
+    groups=[{evId:lead.id,title:groups[0].title,lines:lead.quote.lines.map(l=>({label:l.label,qty:+l.qty||0,unit:+l.unit||0}))}];
+    disc=+lead.quote.discountPct||0; fee=+lead.quote.deliveryFee||0; validity=lead.quote.validity||validity;
+  }
+  return {docType:'devis',number:'',date:todayISO(),validity,tva:quoteCfg.vat,discountPct:disc,deliveryFee:fee,deposit:0,note:'',detail:true,theme:quoteCfg.theme,showUnit:true,conds:[],
+    bill:{name:lead.organizer||lead.billingName||lead.clientCompany||lead.client||'',contact:lead.organizerContact||'',email:lead.email||'',phone:lead.billingPhone||'',addr:lead.billingAddress||'',siret:lead.siret||''},groups,general:[]};
+}
+function oqLoad(key,docType){
+  const fiches=commandeFiches(key); if(!fiches.length) return null;
+  const saved=devisOf(key), built=oqBuild(fiches); let st;
+  if(saved){
+    st=JSON.parse(JSON.stringify(saved)); const old=st.groups||[];
+    st.groups=fiches.map((ev,i)=>old.find(g=>g.evId===ev.id)||built.groups[i]); st.groups.forEach((g,i)=>{ g.title=built.groups[i].title; g.lines=g.lines||[]; });
+    st.general=st.general||[]; st.bill=st.bill||built.bill;
+  } else st=built;
+  st.theme=st.theme||'eau'; if(st.showUnit===undefined) st.showUnit=true; if(st.detail===undefined) st.detail=true; st.conds=st.conds||[]; st.deposit=+st.deposit||0; st.validity=st.validity||quoteCfg.validity;
+  if(docType) st.docType=docType;
+  return st;
 }
 function openOrderQuote(key,docType){
-  const fiches=orderFiches(key); if(!fiches.length){ showToast('Commande introuvable','error'); return; }
-  oqKey=key;
-  const saved=fiches.map(e=>e.orderQuote).filter(Boolean).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0))[0];
-  const built=oqBuild(fiches);
-  if(saved){ oqState=JSON.parse(JSON.stringify(saved)); oqState.general=oqState.general||[]; oqState.groups=oqState.groups||[]; oqState.groups.forEach(g=>{ g.lines=g.lines||[]; }); oqState.groups=fiches.map(ev=>oqState.groups.find(g=>g.evId===ev.id)||built.groups.find(g=>g.evId===ev.id)); oqState.groups.forEach((g,i)=>{ g.title=built.groups[i].title; }); }
-  else oqState=built;
-  oqState.theme=oqState.theme||'eau'; if(oqState.showUnit===undefined) oqState.showUnit=true; oqState.conds=oqState.conds||[];
-  if(docType) oqState.docType=docType;
-  document.getElementById('oq-overlay').style.display='flex';
-  oqRender();
+  const st=oqLoad(key,docType); if(!st){ showToast('Commande introuvable','error'); return; }
+  oqKey=key; oqState=st; document.getElementById('oq-overlay').style.display='flex'; oqRender();
 }
 function closeOrderQuote(){ document.getElementById('oq-overlay').style.display='none'; oqKey=null; oqState=null; }
-function oqRegen(){ if(!confirm('Recalculer le devis depuis la commande ? Tes modifications seront perdues.')) return; const f=orderFiches(oqKey); const keep={docType:oqState.docType,number:oqState.number}; oqState=Object.assign(oqBuild(f),keep); oqRender(); }
+function oqRegen(){ if(!confirm('Recalculer le devis depuis la commande ? Tes modifications seront perdues.')) return; const keep={docType:oqState.docType,number:oqState.number,theme:oqState.theme}; oqState=Object.assign(oqBuild(commandeFiches(oqKey)),keep); oqRender(); }
 function oqCalc(q){
-  let sub=0; q.groups.forEach(g=>g.lines.forEach(l=>{ sub+=(+l.qty||0)*(+l.unit||0); })); q.general.forEach(l=>{ sub+=(+l.qty||0)*(+l.unit||0); });
-  const disc=sub*(+q.discountPct||0)/100, fee=+q.deliveryFee||0, ht=Math.max(0,sub-disc)+fee, tva=ht*(+q.tva||0)/100;
-  return {sub,disc,fee,ht,tva,ttc:ht+tva};
+  let sub=0; (q.groups||[]).forEach(g=>(g.lines||[]).forEach(l=>{ sub+=(+l.qty||0)*(+l.unit||0); })); (q.general||[]).forEach(l=>{ sub+=(+l.qty||0)*(+l.unit||0); });
+  const disc=sub*(+q.discountPct||0)/100, fee=+q.deliveryFee||0, ht=Math.max(0,sub-disc)+fee, tva=ht*(+q.tva||0)/100, ttc=ht+tva, dep=ttc*(+q.deposit||0)/100;
+  return {sub,disc,fee,ht,tva,ttc,dep,rest:ttc-dep};
 }
 function oqSet(path,v){ const p=path.split('.'); let o=oqState; for(let i=0;i<p.length-1;i++) o=o[p[i]]; o[p[p.length-1]]=v; oqRecalc(); }
 function oqType(t){ oqState.docType=t; oqRender(); }
 function oqLine(gi,li,f,v,el){ const arr=gi<0?oqState.general:oqState.groups[gi].lines; arr[li][f]=f==='label'?v:(parseFloat(v)||0); if(el&&f==='unit') el.classList.toggle('warn',!(+v)); oqRecalc(); }
 function oqAdd(gi){ (gi<0?oqState.general:oqState.groups[gi].lines).push({label:'',qty:1,unit:0}); oqRender(); }
+function oqAddProduct(gi,id){ if(!id) return; const ev=commandeFiches(oqKey)[gi]||commandeFiches(oqKey)[0]; const c=catalogue.find(x=>x.id===id); (gi<0?oqState.general:oqState.groups[gi].lines).push({label:REF_LABELS[id]||(c&&c.label)||id,qty:1,unit:unitFor(id,ev)}); oqRender(); }
 function oqDel(gi,li){ (gi<0?oqState.general:oqState.groups[gi].lines).splice(li,1); oqRender(); }
+function oqProdOptions(){
+  const ids=Object.keys(REF_LABELS); const extra=catalogue.filter(c=>c.active!==false&&!REF_LABELS[c.id]);
+  return '<option value="">➕ Produit du catalogue…</option>'+ids.map(id=>`<option value="${id}">${esc(REF_LABELS[id])}</option>`).join('')+(extra.length?'<optgroup label="Autres produits">'+extra.map(c=>`<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('')+'</optgroup>':'');
+}
 function oqRow(gi,li,l){
   return `<div class="oq-line"><input class="form-input" value="${esc(l.label)}" placeholder="Désignation" oninput="oqLine(${gi},${li},'label',this.value)"><input class="form-input" type="number" step="any" value="${l.qty}" oninput="oqLine(${gi},${li},'qty',this.value)"><input class="form-input oq-u${(+l.unit||0)?'':' warn'}" type="number" step="any" value="${l.unit||''}" placeholder="Prix" oninput="oqLine(${gi},${li},'unit',this.value,this)"><div class="oq-t" id="oqt-${gi}-${li}"></div><button class="btn-xs" onclick="oqDel(${gi},${li})">🗑</button></div>`;
 }
 function oqField(label,path,val,type){ return `<div class="form-group"><label class="form-label">${label}</label><input class="form-input" type="${type||'text'}" value="${esc(val)}" oninput="oqSet('${path}',this.value)"></div>`; }
-function oqTheme(k,){ oqState.theme=k; document.querySelectorAll('.oq-th').forEach(b=>b.classList.toggle('on',b.dataset.t===k)); oqPreview(); }
+function oqTheme(k){ oqState.theme=k; document.querySelectorAll('.oq-th').forEach(b=>b.classList.toggle('on',b.dataset.t===k)); oqPreview(); }
 function oqCond(i,el){ const t=OQ_CONDS[i], a=oqState.conds=oqState.conds||[], x=a.indexOf(t); if(x>=0) a.splice(x,1); else a.push(t); if(el) el.classList.toggle('on',x<0); oqPreview(); }
 let oqPrevT=null;
 function oqPreview(){
   clearTimeout(oqPrevT);
   oqPrevT=setTimeout(()=>{
     const fr=document.getElementById('oq-frame'); if(!fr||!oqState||fr.offsetParent===null) return;
-    const lead=orderFiches(oqKey)[0]; if(!lead) return;
+    const lead=commandeFiches(oqKey)[0]; if(!lead) return;
     let y=0; try{ y=fr.contentWindow.scrollY||0; }catch(e){}
     fr.onload=()=>{ try{ fr.contentWindow.scrollTo(0,y); }catch(e){} };
     fr.srcdoc=oqHtml(oqState,lead,true);
   },250);
 }
 function oqRender(){
-  const q=oqState, fac=q.docType==='facture', lead=orderFiches(oqKey)[0]||{};
+  const q=oqState, fac=q.docType==='facture', fiches=commandeFiches(oqKey), lead=fiches[0]||{}, prof=computeQuote(lead).profileName;
   document.getElementById('oq-title').textContent=(fac?'Facture':'Devis')+' — '+(q.bill.name||'')+(lead.salon?' · '+lead.salon:'');
   const sw=Object.keys(OQ_THEMES).map(k=>`<button type="button" class="oq-th${q.theme===k?' on':''}" data-t="${k}" onclick="oqTheme('${k}')"><i style="background:linear-gradient(135deg,${OQ_THEMES[k].a},${OQ_THEMES[k].b})"></i>${OQ_THEMES[k].n}</button>`).join('');
   const cd=OQ_CONDS.map((t,i)=>`<button type="button" class="oq-cd${(q.conds||[]).includes(t)?' on':''}" onclick="oqCond(${i},this)">${esc(t)}</button>`).join('');
+  const opts=oqProdOptions();
   let h=`<div class="oq-wrap"><div class="oq-form">
-  <div class="oq-sec" style="margin-top:0"><span>Document</span><span class="oq-seg"><button class="${fac?'':'on'}" onclick="oqType('devis')">📄 Devis</button><button class="${fac?'on':''}" onclick="oqType('facture')">🧾 Facture</button></span></div>
+  <div class="oq-info">ℹ️ Commande de <b>${fiches.length} stand${fiches.length>1?'s':''}</b> · tarifs proposés : ${esc(prof)}. Tous les prix sont modifiables.</div>
+  <div class="oq-sec" style="margin-top:12px"><span>Document</span><span class="oq-seg"><button class="${fac?'':'on'}" onclick="oqType('devis')">📄 Devis</button><button class="${fac?'on':''}" onclick="oqType('facture')">🧾 Facture</button></span></div>
   <div class="oq-grid">${oqField('Date','date',q.date,'date')}${fac?oqField('N° de facture','number',q.number):oqField('Validité (jours)','validity',q.validity,'number')}
   <div class="form-group"><label class="form-label">TVA</label><select class="form-select" onchange="oqSet('tva',this.value)"><option value="20"${+q.tva===20?' selected':''}>20 %</option><option value="10"${+q.tva===10?' selected':''}>10 %</option><option value="0"${+q.tva===0?' selected':''}>Non applicable (0 %)</option></select></div></div>
   <div class="oq-perso"><div class="oq-perso-t">🎨 Personnaliser le document</div>
@@ -3989,15 +3906,12 @@ function oqRender(){
   </div>
   <details class="oq-det"><summary>👤 Destinataire : ${esc(q.bill.name||'—')}${q.bill.email?' · '+esc(q.bill.email):''}</summary>
   <div class="oq-grid" style="margin-top:8px">${oqField('Société','bill.name',q.bill.name)}${oqField('Contact','bill.contact',q.bill.contact)}${oqField('E-mail','bill.email',q.bill.email,'email')}${oqField('Téléphone','bill.phone',q.bill.phone,'tel')}${oqField('Adresse de facturation','bill.addr',q.bill.addr)}${oqField('SIRET / TVA','bill.siret',q.bill.siret)}</div></details>
-  <div class="oq-sec"><span>Lignes par client (prix modifiables)</span><button class="btn-xs" onclick="oqRegen()">🔄 Recalculer</button></div>`;
-  q.groups.forEach((g,gi)=>{ h+=`<div class="oq-grp"><div class="oq-gt"><span>${esc(g.title)}</span><span id="oqg-${gi}"></span></div>${g.lines.map((l,li)=>oqRow(gi,li,l)).join('')}<button class="btn-xs" onclick="oqAdd(${gi})">➕ Ligne</button></div>`; });
-  h+=`<div class="oq-sec"><span>Lignes générales (installation, remise…)</span></div><div class="oq-grp">${q.general.map((l,li)=>oqRow(-1,li,l)).join('')}<button class="btn-xs" onclick="oqAdd(-1)">➕ Ligne</button></div>
-  <div class="oq-grid two" style="margin-top:8px">${oqField('Remise globale (%)','discountPct',q.discountPct,'number')}${oqField('Frais de livraison (€ HT)','deliveryFee',q.deliveryFee,'number')}</div>
-  <div class="oq-tot"><div><span>Sous-total HT</span><span id="oq-sub"></span></div><div><span>Remise</span><span id="oq-disc"></span></div><div><span>Livraison</span><span id="oq-fee"></span></div><div><span>Total HT</span><span id="oq-ht"></span></div><div><span>TVA</span><span id="oq-tva"></span></div><div class="big"><span>Total TTC</span><span id="oq-ttc"></span></div></div>
-  <div class="oq-sec"><span>Message de l’e-mail et remarque</span></div>
-  <div class="form-group"><textarea class="form-textarea" style="min-height:70px" oninput="oqSet('intro',this.value)">${esc(q.intro)}</textarea></div>
-  <div class="form-group"><label class="form-label">Remarque affichée sur le document (facultatif)</label><textarea class="form-textarea" style="min-height:44px" oninput="oqSet('note',this.value)">${esc(q.note)}</textarea></div>
-  ${q.sentAt?`<div style="font-size:12px;color:var(--green2)">Marqué comme envoyé le ${new Date(q.sentAt).toLocaleString('fr-FR')}${q.sentTo?' à '+esc(q.sentTo):''}</div>`:''}
+  <div class="oq-sec"><span>Lignes par stand (prix modifiables)</span><button class="btn-xs" onclick="oqRegen()">🔄 Recalculer</button></div>`;
+  q.groups.forEach((g,gi)=>{ h+=`<div class="oq-grp"><div class="oq-gt"><span>${esc(g.title)}</span><span id="oqg-${gi}"></span></div>${g.lines.map((l,li)=>oqRow(gi,li,l)).join('')}<div class="oq-addrow"><button class="btn-xs" onclick="oqAdd(${gi})">➕ Ligne libre</button><select class="oq-pick" onchange="oqAddProduct(${gi},this.value);this.value=''">${opts}</select></div></div>`; });
+  h+=`<div class="oq-sec"><span>Lignes générales (installation, remise exceptionnelle…)</span></div><div class="oq-grp">${q.general.map((l,li)=>oqRow(-1,li,l)).join('')}<div class="oq-addrow"><button class="btn-xs" onclick="oqAdd(-1)">➕ Ligne libre</button><select class="oq-pick" onchange="oqAddProduct(-1,this.value);this.value=''">${opts}</select></div></div>
+  <div class="oq-grid" style="margin-top:8px">${oqField('Remise globale (%)','discountPct',q.discountPct,'number')}${oqField('Frais de livraison (€ HT)','deliveryFee',q.deliveryFee,'number')}${oqField('Acompte demandé (%)','deposit',q.deposit,'number')}</div>
+  <div class="oq-tot"><div><span>Sous-total HT</span><span id="oq-sub"></span></div><div><span>Remise</span><span id="oq-disc"></span></div><div><span>Livraison</span><span id="oq-fee"></span></div><div><span>Total HT</span><span id="oq-ht"></span></div><div><span>TVA</span><span id="oq-tva"></span></div><div class="big"><span>Total TTC</span><span id="oq-ttc"></span></div><div id="oq-depl" style="display:none"><span>Acompte</span><span id="oq-dep"></span></div></div>
+  <div class="form-group" style="margin-top:12px"><label class="form-label">Remarque affichée sur le document (facultatif)</label><textarea class="form-textarea" style="min-height:44px" oninput="oqSet('note',this.value)">${esc(q.note)}</textarea></div>
   </div><div class="oq-prev"><div class="oq-prev-h">👁 Aperçu en direct</div><iframe id="oq-frame" title="Aperçu du document"></iframe></div></div>`;
   document.getElementById('oq-body').innerHTML=h;
   oqRecalc(); oqPreview();
@@ -4008,48 +3922,22 @@ function oqRecalc(){
   q.general.forEach((l,li)=>{ const e=$('oqt--1-'+li); if(e) e.textContent=fmtEur((+l.qty||0)*(+l.unit||0)); });
   const set=(id,v)=>{ const e=$(id); if(e) e.textContent=v; };
   oqPreview(); set('oq-sub',fmtEur(c.sub)); set('oq-disc',c.disc?'−'+fmtEur(c.disc):'—'); set('oq-fee',c.fee?fmtEur(c.fee):'—'); set('oq-ht',fmtEur(c.ht)); set('oq-tva',+q.tva?fmtEur(c.tva):'—'); set('oq-ttc',fmtEur(c.ttc));
+  const dl=$('oq-depl'); if(dl){ dl.style.display=(+q.deposit)?'flex':'none'; set('oq-dep',fmtEur(c.dep)+' TTC'); }
 }
 async function oqSave(silent){
-  const fiches=orderFiches(oqKey); if(!fiches.length) return;
-  const q=oqState; q.updatedAt=Date.now(); const c=oqCalc(q), k=1-(+q.discountPct||0)/100;
-  const lead=fiches[0];
+  const fiches=commandeFiches(oqKey); if(!fiches.length) return;
+  const q=oqState; q.updatedAt=Date.now(); const c=oqCalc(q), k=1-(+q.discountPct||0)/100, lead=fiches[0];
   for(const ev of fiches){
     const g=q.groups.find(x=>x.evId===ev.id); let amt=0; if(g) g.lines.forEach(l=>{ amt+=(+l.qty||0)*(+l.unit||0); }); amt*=k;
-    const patch={amount:Math.round(amt*100)/100};
-    if(ev.id===lead.id){ patch.amount=Math.round((amt+q.general.reduce((a,l)=>a+(+l.qty||0)*(+l.unit||0),0)+(+q.deliveryFee||0))*100)/100; patch.orderQuote=JSON.parse(JSON.stringify(q)); }
-    else if(ev.orderQuote) patch.orderQuote=null;
+    const patch={amount:Math.round(amt*100)/100, orderQuote:null, quote:null};
+    if(ev.id===lead.id){ patch.amount=Math.round((amt+q.general.reduce((a,l)=>a+(+l.qty||0)*(+l.unit||0),0)+(+q.deliveryFee||0))*100)/100; patch.devis=JSON.parse(JSON.stringify(q)); }
+    else patch.devis=null;
     await persistUpdate(ev.id,patch);
   }
   if(!silent) showToast((q.docType==='facture'?'Facture':'Devis')+' enregistré ('+fmtEur(c.ttc)+' TTC)','success');
 }
-async function oqMarkSent(){
-  const q=oqState; if(!q) return;
-  const fac=q.docType==='facture';
-  if(!confirm(fac?'Marquer cette facture comme envoyée ? Le statut de la commande passera à « Non payé ».':'Marquer ce devis comme envoyé ? Le statut de toute la commande passera à « À livrer ».')) return;
-  q.sentAt=Date.now(); q.sentTo=q.bill.email||'';
-  await oqSave(true);
-  for(const ev of orderFiches(oqKey)){ const st=normStatus(ev.status); if(fac){ if(st!=='payé') await persistUpdate(ev.id,{status:'non_payé',paid:false}); } else if(st==='devis_a_envoyer') await persistUpdate(ev.id,{status:'a_livrer'}); }
-  showToast('Marqué comme envoyé','success'); closeOrderQuote();
-}
-function oqText(q,lead){
-  const c=oqCalc(q), fac=q.docType==='facture';
-  let t=q.intro+'\n\n';
-  t+=(lead.salon?lead.salon+' — ':'')+emFmtDate(lead.start)+' → '+emFmtDate(lead.end)+'\n\n';
-  q.groups.forEach(g=>{ let s=0; g.lines.forEach(l=>{ s+=(+l.qty||0)*(+l.unit||0); }); t+='• '+g.title+' : '+fmtEur(s)+' HT\n'; });
-  q.general.forEach(l=>{ t+='• '+l.label+' : '+fmtEur((+l.qty||0)*(+l.unit||0))+' HT\n'; });
-  if(c.disc) t+='• Remise : −'+fmtEur(c.disc)+'\n';
-  t+='\nTotal HT : '+fmtEur(c.ht)+(+q.tva?'\nTVA '+q.tva+' % : '+fmtEur(c.tva)+'\nTotal TTC : '+fmtEur(c.ttc):'')+'\n\n';
-  if(q.conds&&q.conds.length) t+='Conditions :\n'+q.conds.map(x=>'• '+x).join('\n')+'\n\n';
-  t+=fac?'La facture détaillée est jointe à ce message.':'Le devis détaillé est joint à ce message'+(q.validity?' (valable '+q.validity+' jours).':'.');
-  return t+'\n\nCordialement,\n'+EMITTER.name+'\n'+EMITTER.tel+' · '+EMITTER.mail;
-}
-function oqEmail(){
-  const q=oqState, lead=orderFiches(oqKey)[0]; if(!q||!lead) return;
-  const subj=(q.docType==='facture'?'Facture':'Devis')+' — '+(lead.salon||EMITTER.name);
-  window.location.href='mailto:'+encodeURIComponent(q.bill.email||'')+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(oqText(q,lead));
-}
 function oqHtml(q,lead,preview){
-  const th=OQ_THEMES[q.theme]||OQ_THEMES.eau, fac=q.docType==='facture', c=oqCalc(q), unitCol=q.showUnit!==false, cols=unitCol?4:3;
+  const th=OQ_THEMES[q.theme]||OQ_THEMES.eau, fac=q.docType==='facture', c=oqCalc(q), unitCol=q.showUnit!==false, cols=unitCol?4:3, cf=quoteCfg;
   const rows=ls=>ls.filter(l=>l.label||+l.unit).map(l=>`<tr><td class="d">${esc(l.label)}</td><td class="r">${+l.qty||0}</td>${unitCol?`<td class="r">${+l.unit?fmtEur(+l.unit):'Offert'}</td>`:''}<td class="r b">${+l.unit?fmtEur((+l.qty||0)*(+l.unit)):'—'}</td></tr>`).join('');
   let body='', nbStands=q.groups.filter(g=>g.lines.length).length;
   if(q.detail){ q.groups.forEach(g=>{ if(!g.lines.length) return; const st=g.lines.reduce((a,l)=>a+(+l.qty||0)*(+l.unit||0),0); body+=`<tr class="g"><td colspan="${cols-1}"><span class="dp"></span>${esc(g.title)}</td><td class="r">${fmtEur(st)}</td></tr>`+rows(g.lines); }); }
@@ -4059,7 +3947,10 @@ function oqHtml(q,lead,preview){
   const b=q.bill, venue=(lead.deliveryAddress||'').split(' — ')[0];
   const drop='<svg viewBox="0 0 24 24"><path d="M12 2.4c3.3 4.1 6.2 7.2 6.2 10.8a6.2 6.2 0 0 1-12.4 0C5.8 9.6 8.7 6.5 12 2.4z" fill="#fff"/><path d="M9 14.2a3.2 3.2 0 0 0 2.6 3" fill="none" stroke="'+th.b+'" stroke-width="1.6" stroke-linecap="round"/></svg>';
   const conds=(q.conds||[]).map(x=>`<li>${esc(x)}</li>`).join('');
-  const addr=EMITTER.addr.split(', ');
+  const addr=String(cf.addr||'').split(', ');
+  const brand=/^eauservice events$/i.test(cf.name)?'Eau<b>Service</b> Events':esc(cf.name);
+  const bank=(cf.iban?`<div><b>Règlement par virement</b>IBAN : ${esc(cf.iban)}${cf.bic?'<br>BIC : '+esc(cf.bic):''}</div>`:'');
+  const ids=[cf.siret?'SIRET '+esc(cf.siret):'',cf.tvaid?'TVA '+esc(cf.tvaid):''].filter(Boolean).join(' · ');
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${fac?'Facture':'Devis'} — ${esc(b.name)}</title>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"><style>
   @page{size:A4;margin:0}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -4083,33 +3974,168 @@ function oqHtml(q,lead,preview){
   .cond ul{list-style:none;margin:0 0 10px;padding:0}.cond li{padding-left:22px;position:relative;margin-bottom:4px}.cond li::before{content:'';position:absolute;left:2px;top:4px;width:11px;height:6px;border-left:2px solid ${th.b};border-bottom:2px solid ${th.b};transform:rotate(-45deg)}
   .val{display:inline-block;margin-top:4px;background:${th.t};color:${th.a};border-radius:20px;padding:5px 14px;font-weight:700;font-size:12px}
   .tot{flex:0 0 300px;background:${th.t};border-radius:14px;padding:14px 18px}.tot div{display:flex;justify-content:space-between;padding:3px 0}
-  .tot .big{margin:8px -8px -4px;padding:11px 14px;border-radius:12px;background:linear-gradient(120deg,${th.a},${th.b});color:#fff;font-family:Syne,'DM Sans',sans-serif;font-size:18px;font-weight:800}
+  .tot .big{margin:8px -8px 4px;padding:11px 14px;border-radius:12px;background:linear-gradient(120deg,${th.a},${th.b});color:#fff;font-family:Syne,'DM Sans',sans-serif;font-size:18px;font-weight:800}
+  .tot .dep{color:${th.a};font-weight:700}
   .ft{margin-top:30px;border-top:2px solid ${th.c};padding-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;font-size:11.5px;color:#3a4a5c}.ft b{display:block;color:${th.a};font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:2px}
+  .lg2{margin-top:14px;font-size:10.5px;color:#6b7b8c;line-height:1.45}
   .th{text-align:center;font-size:11px;color:${th.a};margin-top:16px;font-weight:700;letter-spacing:.5px}
   .noprint{text-align:center;padding:18px}.noprint button{background:${th.b};color:#fff;border:none;border-radius:10px;padding:13px 28px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
   @media print{body{background:#fff}.pg{box-shadow:none;max-width:none;min-height:0}.noprint{display:none}}
   @media(max-width:520px){.hd{padding:26px 20px 56px}.in{padding:4px 18px 24px}.cards{grid-template-columns:1fr}.ti{text-align:left}.tt{font-size:28px}.tot{flex:1 1 100%}.ft{grid-template-columns:1fr}td,th{padding:8px 7px;font-size:12px}}
   </style></head><body><div class="pg">
   <div class="hd"><div class="bub b1"></div><div class="bub b2"></div>
-    <div class="brand"><div class="lg">${drop}</div><div><div class="bn">Eau<b>Service</b> Events</div><div class="bs">${EMITTER.slogan.replace('&','&amp;')}</div></div></div>
+    <div class="brand"><div class="lg">${drop}</div><div><div class="bn">${brand}</div><div class="bs">${esc(cf.slogan||'')}</div></div></div>
     <div class="ti"><div class="tt">${fac?'FACTURE':'DEVIS'}</div><div class="td">${d}${fac&&q.number?' · N° '+esc(q.number):''}</div></div>
     <svg class="wave" viewBox="0 0 800 40" preserveAspectRatio="none"><path d="M0 22C90 4 170 40 270 22S440 2 540 22 720 38 800 14V40H0Z" fill="#fff"/></svg></div>
   <div class="in">
   <div class="cards"><div class="card"><h4>Destinataire</h4><b>${esc(b.name)}</b>${b.contact?'<div>'+esc(b.contact)+'</div>':''}${b.addr?'<div>'+esc(b.addr)+'</div>':''}${b.email||b.phone?'<div>'+esc([b.email,b.phone].filter(Boolean).join(' · '))+'</div>':''}${b.siret?'<div>SIRET / TVA : '+esc(b.siret)+'</div>':''}</div>
   <div class="card"><h4>Votre événement</h4><b>${esc(lead.salon||'')}</b>${venue?'<div>'+esc(venue)+'</div>':''}<div>Du ${emFmtDate(lead.start)} au ${emFmtDate(lead.end)}</div>${nbStands>1?'<div>'+nbStands+' stands</div>':''}</div></div>
   <table><thead><tr><th>Désignation</th><th class="r">Qté</th>${unitCol?'<th class="r">PU HT</th>':''}<th class="r">Total HT</th></tr></thead><tbody>${body}</tbody></table>
-  <div class="bt"><div class="cond">${conds?`<h4>Conditions</h4><ul>${conds}</ul>`:''}${q.note?`<div>${esc(q.note).replace(/\n/g,'<br>')}</div>`:''}${!fac&&q.validity?`<span class="val">Devis valable ${q.validity} jours</span>`:''}</div>
-    <div class="tot"><div><span>Sous-total HT</span><span>${fmtEur(c.sub)}</span></div>${c.disc?`<div><span>Remise ${+q.discountPct} %</span><span>−${fmtEur(c.disc)}</span></div>`:''}${c.fee?`<div><span>Livraison</span><span>${fmtEur(c.fee)}</span></div>`:''}<div><span>Total HT</span><span>${fmtEur(c.ht)}</span></div>${+q.tva?`<div><span>TVA ${+q.tva} %</span><span>${fmtEur(c.tva)}</span></div>`:'<div><span>TVA non applicable</span><span>—</span></div>'}<div class="big"><span>Total TTC</span><span>${fmtEur(c.ttc)}</span></div></div></div>
-  <div class="ft"><div><b>Adresse</b>${esc(addr[0])}<br>${esc(addr.slice(1).join(', '))}</div><div><b>Contact</b>${EMITTER.tel}<br>${EMITTER.mail}</div><div><b>Site</b>${EMITTER.web}</div></div>
+  <div class="bt"><div class="cond">${conds?`<h4>Conditions</h4><ul>${conds}</ul>`:''}${q.note?`<div>${esc(q.note).replace(/\n/g,'<br>')}</div>`:''}${!fac&&q.validity?`<span class="val">Devis valable ${q.validity} jours</span>`:''}${fac&&cf.payTerms?`<div style="margin-top:6px">${esc(cf.payTerms)}</div>`:''}</div>
+    <div class="tot"><div><span>Sous-total HT</span><span>${fmtEur(c.sub)}</span></div>${c.disc?`<div><span>Remise ${+q.discountPct} %</span><span>−${fmtEur(c.disc)}</span></div>`:''}${c.fee?`<div><span>Livraison</span><span>${fmtEur(c.fee)}</span></div>`:''}<div><span>Total HT</span><span>${fmtEur(c.ht)}</span></div>${+q.tva?`<div><span>TVA ${+q.tva} %</span><span>${fmtEur(c.tva)}</span></div>`:'<div><span>TVA non applicable</span><span>—</span></div>'}<div class="big"><span>Total TTC</span><span>${fmtEur(c.ttc)}</span></div>${+q.deposit?`<div class="dep"><span>Acompte ${+q.deposit} %</span><span>${fmtEur(c.dep)}</span></div><div><span>Reste à régler</span><span>${fmtEur(c.rest)}</span></div>`:''}</div></div>
+  <div class="ft"><div><b>Adresse</b>${esc(addr[0]||'')}<br>${esc(addr.slice(1).join(', '))}</div><div><b>Contact</b>${esc(cf.tel||'')}<br>${esc(cf.mail||'')}</div><div><b>Site</b>${esc(cf.web||'')}${ids?'<br>'+ids:''}</div>${bank}</div>
+  ${fac&&cf.legal?`<div class="lg2">${esc(cf.legal)}</div>`:''}
   <div class="th">Merci de votre confiance</div>
   </div>${preview?'':'<div class="noprint"><button onclick="window.print()">Télécharger / Imprimer (PDF)</button></div>'}</div></body></html>`;
 }
-function oqPdf(){
-  const q=oqState, lead=orderFiches(oqKey)[0]; if(!q||!lead) return;
-  const w=window.open('','_blank'); if(!w){ showToast('Autorise les pop-ups pour générer le PDF','error'); return; }
-  w.document.write(oqHtml(q,lead)); w.document.close();
-  oqSave(true);
+function oqOpenDoc(q,lead){
+  const w=window.open('','_blank'); if(!w){ showToast('Autorise les pop-ups pour générer le PDF','error'); return false; }
+  w.document.write(oqHtml(q,lead)); w.document.close(); return true;
 }
+function oqPdf(){
+  const q=oqState, lead=commandeFiches(oqKey)[0]; if(!q||!lead) return;
+  if(!oqOpenDoc(q,lead)) return;
+  q.generatedAt=Date.now(); oqSave(true);
+}
+function quickPdf(key){   // PDF direct depuis la liste (devis déjà enregistré)
+  const st=oqLoad(key), lead=commandeFiches(key)[0]; if(!st||!lead||!devisOf(key)){ openOrderQuote(key); return; }
+  oqOpenDoc(st,lead);
+}
+
+// ══════════════════════════════════════════════════════
+// ONGLET « DEVIS & FACTURES » : suivi de toutes les commandes
+// ══════════════════════════════════════════════════════
+let dvFilter='tous';
+function commandesList(){
+  const dm={}; events.forEach(e=>{ const d=e.devis||e.orderQuote; if(d){ const k=evKey(e); if(!dm[k]||(d.updatedAt||0)>(dm[k].updatedAt||0)) dm[k]=d; } });
+  return groupOrders(events.slice()).map(g=>{ const f=g.items[0], key=evKey(f), stage=stageOf(g); return {g,f,key,dv:dm[key]||null,stage,sid:STAGE_ORDER[stage]}; });
+}
+function cmdTTC(c){ if(c.dv) return oqCalc(c.dv).ttc; const ht=c.g.items.reduce((a,e)=>a+(parseFloat(e.amount)||0),0); return ht*(1+(+quoteCfg.vat||0)/100); }
+function cmdName(c){ return c.f.orderId?(c.f.organizer||c.f.billingName||c.f.client):(c.f.client||'—'); }
+function paidThisMonth(c){ const t=todayISO().slice(0,7); return c.g.items.some(e=>(e.paidAt?new Date(e.paidAt).toISOString().slice(0,7):(e.end||'').slice(0,7))===t); }
+function copyRelance(key){
+  const c=commandesList().find(x=>x.key===key); if(!c) return;
+  const txt=`Bonjour${c.f.organizerContact?' '+c.f.organizerContact:''},\n\nSauf erreur de notre part, la facture de ${fmtEur(cmdTTC(c))} TTC relative à « ${c.f.salon||'votre événement'} » reste à régler. Pourriez-vous nous confirmer la date de règlement ?\n\nMerci d’avance,\nCordialement,\n${quoteCfg.name} · ${quoteCfg.tel}`;
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>showToast('Message de relance copié ✓','success')).catch(()=>{ prompt('Copie ce message :',txt); });
+}
+function exportDevisCSV(){
+  const rows=[['Commande','Client / organisateur','Salon','Début','Fin','Nb stands','Document','Date document','Total HT','TVA','Total TTC','Statut commande']];
+  commandesList().forEach(c=>{ const k=c.dv?oqCalc(c.dv):null; rows.push([c.key,cmdName(c),c.f.salon||'',c.f.start||'',c.f.end||'',c.g.items.length,c.dv?(c.dv.docType==='facture'?'Facture':'Devis'):'',c.dv?c.dv.date:'',k?k.ht.toFixed(2).replace('.',','):'',k?k.tva.toFixed(2).replace('.',','):'',k?k.ttc.toFixed(2).replace('.',','):'',statusLabel(STAGE_ORDER[c.stage])]); });
+  const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download='devis-factures-'+todayISO()+'.csv'; document.body.appendChild(a); a.click(); a.remove(); showToast('Export CSV téléchargé ✓','success');
+}
+function setDvFilter(f){ dvFilter=f; renderDevisTab(); }
+function renderDevisTab(){
+  const el=document.getElementById('dv-list'); if(!el) return;
+  const cs=commandesList(), q=(document.getElementById('dv-search')||{value:''}).value.trim().toLowerCase();
+  const aPrep=cs.filter(c=>c.sid==='devis_a_envoyer'&&!c.dv), enCours=cs.filter(c=>c.dv&&c.dv.docType!=='facture'&&['devis_a_envoyer','a_livrer','livré'].includes(c.sid)),
+        aFact=cs.filter(c=>c.sid==='attente_facturation'), imp=cs.filter(c=>c.sid==='non_payé'), mois=cs.filter(c=>c.sid==='payé'&&paidThisMonth(c));
+  const sum=l=>l.reduce((a,c)=>a+cmdTTC(c),0);
+  document.getElementById('dv-kpis').innerHTML=[
+    ['📝','À préparer',aPrep.length,'commande'+(aPrep.length>1?'s':'')+' sans devis','var(--purple)','preparer'],
+    ['📄','Devis en cours',fmtEur(sum(enCours)),enCours.length+' devis TTC','var(--accent)','devis'],
+    ['🧾','À facturer',fmtEur(sum(aFact)),aFact.length+' commande'+(aFact.length>1?'s':''),'var(--orange)','afacturer'],
+    ['⏳','Impayés',fmtEur(sum(imp)),imp.length+' facture'+(imp.length>1?'s':''),'var(--red)','impaye'],
+    ['💶','Encaissé ce mois',fmtEur(sum(mois)),mois.length+' commande'+(mois.length>1?'s':''),'var(--green)','paye']
+  ].map(k=>`<button class="dv-k${dvFilter===k[5]?' on':''}" style="--c:${k[4]}" onclick="setDvFilter('${dvFilter===k[5]?'tous':k[5]}')"><span class="dv-k-i">${k[0]}</span><span class="dv-k-l">${k[1]}</span><b>${k[2]}</b><small>${k[3]}</small></button>`).join('');
+  const F={tous:()=>true,preparer:c=>c.sid==='devis_a_envoyer'&&!c.dv,devis:c=>c.dv&&c.dv.docType!=='facture'&&['devis_a_envoyer','a_livrer','livré'].includes(c.sid),afacturer:c=>c.sid==='attente_facturation',impaye:c=>c.sid==='non_payé',paye:c=>c.sid==='payé'&&paidThisMonth(c)};
+  let list=cs.filter(F[dvFilter]||F.tous).filter(c=>!q||[cmdName(c),c.f.salon,c.key,c.f.email].some(x=>(x||'').toLowerCase().includes(q)));
+  list.sort((a,b)=>dvFilter==='preparer'?(a.f.start||'').localeCompare(b.f.start||''):(b.f.start||'').localeCompare(a.f.start||''));
+  document.getElementById('dv-title-n').textContent=list.length+' commande'+(list.length>1?'s':'');
+  el.innerHTML=list.length?list.slice(0,120).map(c=>{
+    const dv=c.dv, fac=dv&&dv.docType==='facture', st=STAGE_ORDER[c.stage];
+    const doc=dv?`<span class="dv-doc ${fac?'fac':''}">${fac?'🧾 Facture':'📄 Devis'}${dv.generatedAt?' · PDF ✓':''}</span><b class="dv-amt">${fmtEur(oqCalc(dv).ttc)} <small>TTC</small></b>`:`<span class="dv-doc none">Pas de devis</span>${cmdTTC(c)>0?`<b class="dv-amt dim">≈ ${fmtEur(cmdTTC(c))} <small>TTC</small></b>`:''}`;
+    return `<div class="dv-row"><div class="dv-main"><b>${esc(cmdName(c))}</b><span>${esc(c.f.salon||'')} · ${formatDate(c.f.start)} → ${formatDate(c.f.end)}${c.g.items.length>1?' · '+c.g.items.length+' stands':''}</span></div>
+      <div class="dv-d">${doc}</div><div class="dv-s"><span class="badge ${statusBadge(st)}">${statusIcon(st)} ${statusLabel(st)}</span></div>
+      <div class="dv-a"><button class="btn-xs" style="border-color:var(--gold);color:var(--gold2)" onclick="openOrderQuote('${esc(c.key)}'${(st==='attente_facturation'||st==='non_payé')&&!dv?",'facture'":''})">${dv?'✏️ Ouvrir':'➕ Créer'}</button>${dv?`<button class="btn-xs" onclick="quickPdf('${esc(c.key)}')">📄 PDF</button>`:''}${st==='non_payé'?`<button class="btn-xs" onclick="copyRelance('${esc(c.key)}')">📣 Relance</button>`:''}${nextStatus(st)?`<button class="btn-next" onclick="advanceGroup('${esc(c.key)}')">→ ${statusLabel(nextStatus(st))}</button>`:''}</div></div>`;
+  }).join('')+(list.length>120?'<div style="text-align:center;color:var(--text3);font-size:12px;padding:10px">Affichage limité aux 120 premières — affine la recherche.</div>':''):'<div class="empty"><div class="empty-icon">📭</div><div class="empty-text">Aucune commande dans cette catégorie</div></div>';
+}
+
+
+// ══════════════════════════════════════════════════════
+// RACCOURCIS, « À FAIRE », ALERTES DE STOCK, RECHERCHE GLOBALE
+// ══════════════════════════════════════════════════════
+function goStage(id){ showTab('events'); const sel=document.getElementById('filter-status'); if(sel) sel.value=id; evLimit=40; applyFilters(); }
+function goDevis(f){ dvFilter=f; showTab('devis'); }
+function gotoCommande(key){
+  showTab('events'); const sel=document.getElementById('filter-status'); if(sel) sel.value='all'; const q=document.getElementById('search-input'); if(q) q.value=''; 
+  evView='orders'; openOrd.add(key); saveOpenOrd(); evLimit=1000; applyFilters();
+  setTimeout(()=>{ const el=document.querySelector('.og[data-key="'+key+'"]'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); },80);
+}
+// Stock : détecte les jours où le matériel réservé (à livrer / livré) dépasse le stock, sur les 60 prochains jours
+function stockConflicts(){
+  const t=todayISO(), horizon=new Date(Date.now()+60*864e5).toISOString().slice(0,10), use={};
+  events.forEach(e=>{
+    const st=normStatus(e.status); if(st!=='a_livrer'&&st!=='livré') return; if(!e.start||!e.end) return;
+    const a=e.start<t?t:e.start, b=e.end>horizon?horizon:e.end; if(a>b) return;
+    Object.entries(expandMaterial(e.material)).forEach(([id,q])=>{
+      if(isConsumableId(id)) return; const m=use[id]=use[id]||{};
+      for(let d=new Date(a+'T12:00:00'); ; d.setDate(d.getDate()+1)){ const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); if(k>b) break; m[k]=(m[k]||0)+(parseInt(q)||0); }
+    });
+  });
+  const out=[];
+  Object.entries(use).forEach(([id,m])=>{ const cap=STOCK_DEFAULTS[id]; if(cap===undefined||cap<=0) return; let w=null; Object.entries(m).forEach(([d,q])=>{ if(q>cap&&(!w||d<w.d)) w={d,q}; }); if(w){ const si=STOCK_META.find(x=>x.id===id); out.push({id,label:si?si.label:id,date:formatDate(w.d),need:w.q,have:cap}); } });
+  return out;
+}
+let todoAll=false;
+function todoItems(){
+  const t=todayISO(), items=[], dd=d=>d?Math.round((new Date(d+'T12:00:00')-new Date(t+'T12:00:00'))/864e5):0;
+  commandesList().forEach(c=>{
+    const name=cmdName(c), k=esc(c.key), s=c.sid, start=c.g.items.map(e=>e.start||'').sort()[0], end=c.g.items.map(e=>e.end||'').sort().pop(), ns=nextStatus(s);
+    const open=['Ouvrir',`gotoCommande('${k}')`];
+    if(s==='a_livrer'){ const n=dd(start);
+      if(n<0) items.push({p:1,i:'🚨',t:`${name} — à livrer depuis ${-n} j`,sub:c.f.salon,b:[['→ Livré',`advanceGroup('${k}')`],open]});
+      else if(n<=1) items.push({p:2,i:'🚚',t:`${name} — livraison ${n===0?'aujourd’hui':'demain'}`,sub:`${c.f.salon||''} · ${c.g.items.length} stand(s)`,b:[open,['→ Livré',`advanceGroup('${k}')`]]});
+      else if(n<=3) items.push({p:3,i:'📦',t:`${name} — à préparer (dans ${n} j)`,sub:c.f.salon,b:[open]}); }
+    if(s==='devis_a_envoyer'&&!c.dv){ const n=dd(start); items.push({p:n<=3?2:4,i:'📝',t:`${name} — devis à préparer`,sub:`${c.f.salon||''} · début ${formatDate(start)}`,b:[['Créer le devis',`openOrderQuote('${k}')`],open]}); }
+    if(s==='livré'&&dd(end)<=0) items.push({p:2,i:'🏁',t:`${name} — location terminée`,sub:`${c.f.salon||''} · fin ${formatDate(end)}`,b:[['→ À facturer',`advanceGroup('${k}')`],open]});
+    if(s==='attente_facturation') items.push({p:3,i:'🧾',t:`${name} — à facturer`,sub:c.f.salon,b:[['Créer la facture',`openOrderQuote('${k}','facture')`],['→ Non payé',`advanceGroup('${k}')`]]});
+    if(s==='non_payé'){ const late=-dd(end); items.push({p:late>=7?2:4,i:'⏳',t:`${name} — impayé${late>0?' depuis '+late+' j':''}`,sub:`${fmtEur(cmdTTC(c))} TTC · ${c.f.salon||''}`,b:[['📣 Relance',`copyRelance('${k}')`],['→ Payé',`advanceGroup('${k}')`]]}); }
+  });
+  stockConflicts().forEach(x=>items.unshift({p:1,i:'⚠️',t:`Stock insuffisant : ${x.label}`,sub:`Le ${x.date} : besoin de ${x.need}, ${x.have} en stock`,b:[['Voir le stock',"showTab('stock')"]]}));
+  return items.sort((a,b)=>a.p-b.p);
+}
+function renderTodo(){
+  const el=document.getElementById('todo-panel'); if(!el) return;
+  const all=todoItems(), urgent=all.filter(x=>x.p<=2).length, shown=todoAll?all:all.slice(0,6);
+  const col={1:'var(--red)',2:'var(--orange)',3:'var(--accent)',4:'var(--text3)'};
+  el.innerHTML=`<div class="todo"><div class="todo-h"><span>✅ À faire</span><span class="todo-n${urgent?' hot':''}">${all.length?(urgent?urgent+' urgent'+(urgent>1?'s':'')+' · ':'')+all.length+' au total':'rien à signaler'}</span></div>`+
+    (all.length?shown.map(x=>`<div class="todo-r" style="--c:${col[x.p]}"><span class="todo-i">${x.i}</span><div class="todo-t"><b>${x.t}</b><small>${esc(x.sub||'')}</small></div><div class="todo-b">${x.b.map((b,i)=>`<button class="${i===0?'btn-next':'btn-xs'}" onclick="${b[1]}">${b[0]}</button>`).join('')}</div></div>`).join('')+(all.length>6?`<button class="btn btn-ghost todo-more" onclick="todoAll=!todoAll;renderTodo()">${todoAll?'Réduire':'Voir les '+(all.length-6)+' autres'}</button>`:''):'<div class="todo-ok">🎉 Tout est à jour — aucune action urgente.</div>')+`</div>`;
+}
+// Recherche globale (Ctrl/Cmd + K)
+let gsItems=[], gsSel=0;
+function openSearch(){ const o=document.getElementById('gs-overlay'); o.classList.add('open'); const i=document.getElementById('gs-input'); i.value=''; gsRender(); setTimeout(()=>i.focus(),30); }
+function closeSearch(){ document.getElementById('gs-overlay').classList.remove('open'); }
+function gsRender(){
+  const q=document.getElementById('gs-input').value.trim().toLowerCase(), box=document.getElementById('gs-res'); gsItems=[];
+  const cs=commandesList().filter(c=>!q||[cmdName(c),c.f.salon,c.key,c.f.email,c.f.orderId,...c.g.items.map(e=>(e.clientCompany||'')+' '+(e.stand||''))].some(x=>(x||'').toLowerCase().includes(q)));
+  cs.sort((a,b)=>(b.f.start||'').localeCompare(a.f.start||'')).slice(0,q?8:5).forEach(c=>gsItems.push({i:'🗂️',t:cmdName(c),s:`${c.f.salon||''} · ${formatDate(c.f.start)}${c.g.items.length>1?' · '+c.g.items.length+' stands':''}`,tag:statusLabel(STAGE_ORDER[c.stage]),go:`gotoCommande('${esc(c.key)}')`}));
+  if(q) (clients||[]).filter(c=>[c.company,c.email,c.contact].some(x=>(x||'').toLowerCase().includes(q))).slice(0,4).forEach(c=>gsItems.push({i:'👥',t:c.company||'Client',s:'Profil client & tarifs',tag:'Client',go:"showTab('clients')"}));
+  const act=[['➕','Nouvel événement','openAddModal()'],['📄','Devis & Factures',"showTab('devis')"],['📦','Stock',"showTab('stock')"],['⚙️','Paramètres des devis','openQuoteSettings()']].filter(a=>!q||a[1].toLowerCase().includes(q));
+  act.forEach(a=>gsItems.push({i:a[0],t:a[1],s:'Action rapide',tag:'',go:a[2]}));
+  gsSel=0; box.innerHTML=gsItems.length?gsItems.map((x,i)=>`<div class="gs-r${i===0?' on':''}" data-i="${i}" onclick="gsGo(${i})" onmouseenter="gsHover(${i})"><span class="gs-i">${x.i}</span><div><b>${esc(x.t)}</b><small>${esc(x.s)}</small></div>${x.tag?`<span class="badge badge-gray">${esc(x.tag)}</span>`:''}</div>`).join(''):'<div class="gs-none">Aucun résultat</div>';
+}
+function gsHover(i){ gsSel=i; document.querySelectorAll('.gs-r').forEach((r,j)=>r.classList.toggle('on',j===i)); }
+function gsGo(i){ const x=gsItems[i]; if(!x) return; closeSearch(); try{ new Function(x.go)(); }catch(e){ console.error(e); } }
+function gsKey(e){
+  if(e.key==='Escape'){ closeSearch(); return; }
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); gsHover(Math.max(0,Math.min(gsItems.length-1,gsSel+(e.key==='ArrowDown'?1:-1)))); const r=document.querySelector('.gs-r.on'); if(r) r.scrollIntoView({block:'nearest'}); }
+  if(e.key==='Enter'){ e.preventDefault(); gsGo(gsSel); }
+}
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){ e.preventDefault(); openSearch(); }
+  else if(e.key==='/'&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')){ e.preventDefault(); openSearch(); }
+});
 
 function todayISO(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 
@@ -4121,7 +4147,7 @@ function quickStatus(id,val){
   const ev=findEv(id); const oldStatus=ev?statusLabel(ev.status):'';
   const patch={status:val};
   // Synchronise l'indicateur de paiement avec les statuts payé / non payé
-  if(val==='payé') patch.paid=true;
+  if(val==='payé'){ patch.paid=true; patch.paidAt=Date.now(); }
   if(val==='non_payé') patch.paid=false;
   persistUpdate(id,patch);
   showToast('Statut : '+statusLabel(val),'success');
@@ -4324,7 +4350,7 @@ function showTab(n,el){
   document.querySelectorAll('.nav-item,.bottom-nav-item').forEach(x=>x.classList.remove('active'));
   const sec=document.getElementById('tab-'+n); if(sec) sec.classList.add('active');
   document.querySelectorAll('[data-tab="'+n+'"]').forEach(x=>x.classList.add('active'));
-  const T={calendar:'📅 Calendrier',events:'🗂️ Événements',stock:'📦 Stock',catalogue:'🛠️ Catalogue produits',clients:'👥 Clients & Tarifs',planning:'⏱️ Planning / Heures',stats:'📊 Statistiques',activity:'📋 Activité',config:'⚙️ Configuration'};
+  const T={calendar:'📅 Calendrier',events:'🗂️ Événements',devis:'📄 Devis & Factures',stock:'📦 Stock',catalogue:'🛠️ Catalogue produits',clients:'👥 Clients & Tarifs',planning:'⏱️ Planning / Heures',stats:'📊 Statistiques',activity:'📋 Activité',config:'⚙️ Configuration'};
   const pt=document.getElementById('page-title'); if(pt) pt.textContent=T[n]||n;
   const sr=document.getElementById('stats-row'); if(sr) sr.style.display=(n==='calendar'||n==='events'||n==='stock')?'':'none';
   // Surligne le bouton "PLUS" (mobile + desktop) quand on est sur un onglet secondaire
@@ -4334,6 +4360,7 @@ function showTab(n,el){
   closeSidebar();
   if(n==='stock')renderStock();
   if(n==='events')applyFilters();
+  if(n==='devis')renderDevisTab();
   if(n==='clients')renderClients();
   if(n==='catalogue')renderCatalogue();
   if(n==='config')renderConfig();
@@ -4480,5 +4507,7 @@ registerServiceWorker();
 setTimeout(bootApp, 800);
 </script>
 
+<!-- RECHERCHE GLOBALE -->
+<div class="gs-overlay" id="gs-overlay" onclick="if(event.target===this)closeSearch()"><div class="gs-box"><input id="gs-input" autocomplete="off" placeholder="Rechercher une commande, un client, un salon…" oninput="gsRender()" onkeydown="gsKey(event)"><div id="gs-res"></div><div class="gs-hint">↑ ↓ naviguer · Entrée ouvrir · Échap fermer</div></div></div>
 </body>
 </html>

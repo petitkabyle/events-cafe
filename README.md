@@ -38,10 +38,20 @@ de base, sinon des tarifs de référence (`REF_PRICES` dans `index.html`). **PDF
 (pas de numéro de devis ni de signature ; numéro facultatif pour une facture), **Ouvrir l'e-mail** prépare le
 message, **Marquer envoyé** met la commande à jour. Tout est enregistré sur la commande.
 
-### Devis personnalisé
-Le bouton **Devis / Facture** ouvre un éditeur avec aperçu en direct : couleurs du document (bleu eau, bleu nuit,
-orange café), prix unitaires affichés ou non, détail par stand, conditions à cocher (livraison, acompte…), remarque.
-Le document PDF est aux couleurs EauService Events, sans numéro de devis ni signature.
+### Devis & factures (système unique)
+Un seul éditeur pour **toutes** les commandes : celles reçues du formulaire (un devis pour tout l'organisateur,
+même avec 10 stands) comme les événements créés dans le dashboard. Ouvrir via **Événements** (bouton Devis),
+la fiche d'un événement, l'onglet **Devis & Factures**, ou le panneau « À faire ».
+- Prix proposés : profil du client (Clients & Tarifs) > tarif de base > tarifs de référence (`REF_PRICES`). Tout est modifiable ligne par ligne ;
+  on peut ajouter des produits du catalogue, des lignes libres, une remise, la livraison, un acompte.
+- Aperçu en direct, 3 jeux de couleurs, conditions à cocher, **PDF** aux couleurs EauService Events (sans numéro de devis ni signature).
+- **Aucun envoi depuis le dashboard** : on télécharge le PDF et on l'envoie à la main.
+- Paramètres (entreprise, SIRET, TVA, IBAN, mentions légales) : bouton ⚙️ de l'onglet Devis & Factures, synchronisés avec Firebase (`config/quote`).
+- L'onglet Devis & Factures suit tout : à préparer, devis en cours, à facturer, impayés (avec message de relance à copier), encaissé du mois, export CSV.
+
+### Tableau de bord
+Indicateurs cliquables, panneau **À faire** (retards, livraisons du jour, devis à préparer, locations terminées, factures, impayés,
+**alertes de stock par date** sur 60 jours) et **recherche globale** (Ctrl/Cmd+K ou bouton 🔍).
 
 ### Accusé de réception au client
 Désactivé pour l'instant : dans `formulaire.html`, `SEND_CLIENT_ACK=false`. Passer à `true` pour le réactiver.
